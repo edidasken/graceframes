@@ -4,6 +4,8 @@ Public handoff repository for the **Stronger by Grace** and **Frequent Suspicion
 
 It exists so a Grok assistant that can only reach public repositories can see the current on-air look and add new generated visuals that match it.
 
+Hosted landing and live pages from this repository (`index.html`, `landing.html`, `landing/`, `live.html`, and `live/`) automatically forward visitors to `https://www.strongerbygrace.com/live`. The GitHub repository page at `https://github.com/edidasken/graceframes` stays a normal repository page and cannot HTTP-redirect.
+
 ## What is here
 
 | Path | What it is |
