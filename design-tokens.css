@@ -1,0 +1,109 @@
+/* graceframes design tokens — Stronger by Grace / Frequent Suspicion OBS visuals.
+   Dark broadcast theme. Extracted from the live overlay stylesheet and sanitized.
+   Fonts: Barlow Condensed and Inter are on Google Fonts (https://fonts.google.com); Georgia is a system serif. */
+
+:root {
+  color-scheme: dark;
+
+  /* Canvas */
+  --canvas-landscape-width: 1920px;
+  --canvas-landscape-height: 1080px;
+  --canvas-vertical-width: 1080px;
+  --canvas-vertical-height: 1920px;
+
+  /* Background */
+  --ground: #1e3038;
+  --ground-end: #0d171e;
+  --black: #0a0b0d;
+  --background-gradient: linear-gradient(160deg, #1e3038 0%, #0d171e 55%, #0a0b0d 100%);
+
+  /* Text */
+  --ink: #f5f5f2;            /* primary text */
+  --muted: #bdc9c9;          /* secondary text */
+  --white: #ffffff;
+
+  /* Accent */
+  --brand: #831D16;          /* accent */
+  --accent-soft: #b65e52;
+  --crimson: #c1121f;        /* SUSPICION red in the wordmark */
+  --frequent-wordmark: #ffffff;
+  --suspicion-wordmark: #c1121f;
+
+  /* Highlights */
+  --highlight: #ffe7a3;
+  --highlight-gold: #f4c66b;
+  --pathway-scripture: #ffe7a3;
+  --pathway-world: #ffd0a6;
+  --pathway-care: #c9d0ff;
+  --good: #9bd8bd;
+  --warn: #f2c288;
+
+  /* Surfaces and lines */
+  --solid: #24353e;
+  --card: #3a5866;
+  --glass: #ffffff0d;
+  --glass-raised: #ffffff14;
+  --line: #ffffff26;
+  --line-bright: #ffffff45;
+  --clear: transparent;
+
+  /* Type */
+  --heading: "Barlow Condensed", Barlow, "Arial Narrow", sans-serif;   /* headings 400–600 */
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* body 400–500 */
+  --font-scripture: Georgia, "Times New Roman", serif;
+  --weight-heading-light: 400;
+  --weight-heading-regular: 500;
+  --weight-heading-medium: 600;
+  --weight-body: 400;
+  --weight-body-medium: 500;
+  --tracking: .14em;
+
+  /* Shape and spacing */
+  --radius: 24px;
+  --radius-small: 20px;
+  --pill: 999px;
+  --circle: 50%;
+  --blur: 20px;
+  --s2: 8px;
+  --s5: 20px;
+  --s6: 24px;
+
+  /* Daily Discipleship overlay */
+  --obs-daily-glass: #0a10145c;
+  --obs-daily-glass-line: #ffffff2e;
+  --obs-daily-veil: #070b1070;
+  --obs-daily-veil-soft: #070b1034;
+  --obs-daily-chip: #15252d8a;
+  --obs-daily-frame: #ffe7a3;
+  --obs-daily-sunrise: #ffb347;
+  --obs-daily-gold: #ffe08a;
+  --obs-daily-ember: #ff6b4a;
+  --obs-daily-wine: #831D16;
+  --obs-daily-sanctuary: #1a2744;
+  --obs-daily-nave: #2a4068;
+  --obs-daily-panel: #132038;
+  --obs-daily-ink: #fff8ea;
+  --obs-daily-dawn: #ffd27a;
+  --obs-daily-sky: #6eb6ff;
+  --obs-daily-rose: #ff8fb3;
+  --obs-daily-leaf: #5ed6a8;
+  --obs-daily-parchment: #fff3d0;
+  --obs-daily-parchment-ink: #5a1c16;
+  --obs-daily-beam: #ffe9a8;
+  --obs-daily-cross: #fff4cc;
+
+  /* Weather overlay */
+  --weather-sun: #f4c66b;
+  --weather-rain: #7ec4f8;
+  --weather-storm: #f2a96e;
+  --weather-range: #8fd3e8;
+  --weather-moon: #d7e3ff;
+  --weather-cloud-mix: #9db0c8;
+  --hq-sky-clear-day-top: #3d7ec4;
+  --hq-sky-clear-day-mid: #1f4f86cc;
+  --hq-sky-clear-day-bot: #0d2138f0;
+  --hq-sky-clear-night-top: #1a2548;
+  --hq-sky-clear-night-mid: #121a35cc;
+  --hq-sky-clear-night-bot: #070b18f2;
+  --hq-sky-cloudy-top: #4a5b70;
+}

@@ -1,0 +1,4136 @@
+/* graceframes: OBS overlay styles for the live broadcast browser sources.
+   Sanitized copy of the live overlay stylesheet. Load design-tokens.css first
+   so the var(--...) tokens below resolve. Pages are authored for a 1920x1080 canvas. */
+
+html:has(body[data-page="obs"]),
+body.camera-view-bare[data-page="obs"],
+body[data-page="obs"] {
+  margin: 0;
+  min-width: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: var(--black);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+body[data-page="obs"] .saf-main-column,
+body[data-page="obs"] .saf-main {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+body[data-page="obs"] .saf-skip,
+body[data-page="obs"] .sv-float,
+body[data-page="obs"] .suite-footer {
+  display: none;
+}
+
+.obs-stage {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 1.4vh 1.6vw 1.6vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.2vh;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.obs-kicker,
+.obs-devotion-label,
+.obs-badge,
+.obs-reading-label,
+.obs-daily-show,
+.obs-wx-radar-label,
+.obs-wx-gauge-label,
+.obs-forecast-name {
+  font-weight: 500;
+}
+
+.obs-title,
+.obs-readings-title,
+.obs-temp,
+.obs-reading-ref {
+  font-weight: 600;
+}
+
+.obs-scripture,
+.obs-scripture-cite,
+.obs-body,
+.obs-question,
+.obs-prayer,
+.obs-meta,
+.obs-theme,
+.obs-condition,
+.obs-wx-hilow,
+.obs-forecast-temps,
+.obs-forecast-cond,
+.obs-forecast-precip {
+  font-weight: 400;
+}
+
+.obs-stage[data-obs-view="index"] {
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.1vh;
+  padding-bottom: 3.6vh;
+}
+
+.obs-stage[data-obs-view="index"] .obs-title {
+  font-size: clamp(2.2rem, 5.2vh, 4.2rem);
+}
+
+.obs-stage[data-obs-view="index"] .obs-index {
+  gap: 1.1vh;
+  min-height: 0;
+  height: 100%;
+  align-content: stretch;
+  grid-auto-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="index"] .obs-index li {
+  padding: 1.15vh 1.2vw;
+  align-content: center;
+}
+
+.obs-head {
+  display: grid;
+  gap: 0.4vh;
+}
+
+.obs-head-weather {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1vw;
+}
+
+.obs-kicker {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(0.95rem, 2.1vh, 1.45rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pathway-scripture);
+}
+
+.obs-title {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(2.2rem, 5.6vh, 4.6rem);
+  line-height: 0.95;
+  font-weight: 600;
+}
+
+.obs-meta,
+.obs-theme {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vh, 1.5rem);
+  color: var(--muted);
+}
+
+.obs-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s6);
+  align-content: start;
+}
+
+.obs-index li {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s5) var(--s6);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+}
+
+.obs-index-label {
+  font-family: var(--heading);
+  font-size: clamp(1.4rem, 3.2vh, 2.4rem);
+  line-height: 1;
+}
+
+.obs-index-url {
+  font-size: clamp(1rem, 2.1vh, 1.45rem);
+  color: var(--pathway-scripture);
+}
+
+.obs-stage[data-obs-view="weather"] {
+  background:
+    radial-gradient(120% 90% at 12% 8%, color-mix(in srgb, var(--weather-sun) 28%, transparent), transparent 52%),
+    linear-gradient(165deg, var(--ground) 0%, var(--ground-end) 58%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-sky="clear"] {
+  background:
+    radial-gradient(90% 80% at 18% 0%, color-mix(in srgb, var(--weather-sun) 42%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, var(--weather-sun)) 0%, var(--ground) 46%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-sky="night"] {
+  background:
+    radial-gradient(70% 60% at 82% 8%, color-mix(in srgb, var(--weather-moon) 28%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--black) 0%, var(--ground-end) 55%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-sky="cloud"] {
+  background:
+    radial-gradient(80% 70% at 70% 0%, color-mix(in srgb, var(--weather-cloud-mix) 34%, transparent), transparent 58%),
+    linear-gradient(180deg, var(--solid) 0%, var(--ground-end) 60%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-sky="fog"] {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-cloud-mix) 40%, var(--ground)) 0%, var(--ground-end) 100%);
+}
+
+.obs-stage[data-obs-sky="rain"] {
+  background:
+    radial-gradient(90% 70% at 20% 0%, color-mix(in srgb, var(--weather-rain) 30%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--ground) 0%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-sky="snow"] {
+  background:
+    radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--weather-moon) 36%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--solid) 0%, var(--ground-end) 100%);
+}
+
+.obs-stage[data-obs-sky="storm"] {
+  background:
+    radial-gradient(80% 60% at 60% 0%, color-mix(in srgb, var(--weather-storm) 32%, transparent), transparent 52%),
+    linear-gradient(180deg, var(--black) 0%, var(--ground-end) 48%, var(--black) 100%);
+}
+
+.obs-weather {
+  display: grid;
+  grid-template-rows: minmax(0, 1.15fr) auto minmax(0, 0.92fr) minmax(0, 0.95fr);
+  gap: 0.8vh;
+  min-height: 0;
+  height: 100%;
+}
+
+.obs-wx-hero {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.15fr) minmax(16rem, 0.78fr);
+  gap: 1vw;
+  align-items: center;
+  min-height: 0;
+}
+
+.obs-wx-art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  height: 100%;
+}
+
+.obs-wx-art-svg {
+  width: min(100%, 11vh);
+  height: min(100%, 11vh);
+  display: block;
+}
+
+.obs-wx-art-svg-lg {
+  width: min(100%, 22vh);
+  height: min(100%, 22vh);
+}
+
+.obs-wx-sun-halo { fill: var(--weather-sun); fill-opacity: 0.22; }
+.obs-wx-sun { fill: var(--weather-sun); stroke: var(--white); stroke-width: 2.4; }
+.obs-wx-sun-core { fill: color-mix(in srgb, var(--weather-sun) 55%, var(--white)); }
+.obs-wx-sun-ray { stroke: var(--weather-sun); stroke-width: 3.2; stroke-linecap: round; }
+.obs-wx-moon { fill: var(--weather-moon); }
+.obs-wx-cloud { fill: var(--weather-cloud-mix); }
+.obs-wx-cloud-back { fill: color-mix(in srgb, var(--weather-cloud-mix) 70%, var(--ink)); }
+.obs-wx-cloud-storm { fill: color-mix(in srgb, var(--weather-cloud-mix) 55%, var(--black)); }
+.obs-wx-fog { stroke: var(--weather-cloud-mix); stroke-width: 4; stroke-linecap: round; }
+.obs-wx-rain { stroke: var(--weather-rain); stroke-width: 3.4; stroke-linecap: round; }
+.obs-wx-snow { fill: var(--weather-moon); }
+.obs-wx-storm { fill: none; stroke: var(--weather-storm); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+.obs-weather-current {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "temp condition"
+    "temp hilow"
+    "temp metrics";
+  gap: 0.35vh 1.2vw;
+  align-items: center;
+  min-height: 0;
+}
+
+.obs-weather-current-solo {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "art temp condition"
+    "art temp hilow"
+    "art temp metrics";
+  height: 100%;
+}
+
+.obs-weather-current-solo .obs-wx-art {
+  grid-area: art;
+}
+
+.obs-temp {
+  grid-area: temp;
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(4.4rem, 14.5vh, 9.2rem);
+  line-height: 0.85;
+  font-weight: 600;
+}
+
+.obs-condition {
+  grid-area: condition;
+  margin: 0;
+  font-size: clamp(1.6rem, 3.6vh, 2.8rem);
+  font-family: var(--heading);
+}
+
+.obs-wx-hilow {
+  grid-area: hilow;
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vh, 1.8rem);
+  color: var(--pathway-scripture);
+}
+
+.obs-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8vw;
+  margin: 0;
+}
+
+.obs-weather-current .obs-metrics {
+  grid-area: metrics;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.obs-weather-current-solo .obs-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.obs-wx-radar {
+  margin: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.4vh;
+  padding: 0.6vh 0.5vw;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+  overflow: hidden;
+}
+
+.obs-wx-radar[hidden] {
+  display: none;
+}
+
+.obs-wx-radar-label {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(0.85rem, 1.8vh, 1.15rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pathway-scripture);
+}
+
+.obs-wx-radar-map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+
+.obs-wx-radar-cell {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.obs-wx-radar-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obs-wx-radar-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.78;
+}
+
+.obs-wx-gauges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 0.7fr)) minmax(0, 1.35fr);
+  gap: 0.6vw;
+  min-height: 0;
+}
+
+.obs-wx-gauge {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5vw;
+  padding: 0.45vh 0.55vw;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+  min-width: 0;
+}
+
+.obs-wx-gauge-sun {
+  grid-template-columns: minmax(0, 1.4fr) auto;
+}
+
+.obs-wx-gauge-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.obs-wx-dial {
+  width: 7.2vh;
+  height: 7.2vh;
+  display: block;
+}
+
+.obs-wx-dial-track {
+  fill: none;
+  stroke: var(--line-bright);
+  stroke-width: 6;
+}
+
+.obs-wx-dial-fill-rain,
+.obs-wx-dial-fill-sun,
+.obs-wx-dial-fill-range {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.obs-wx-dial-fill-rain { stroke: var(--weather-rain); }
+.obs-wx-dial-fill-sun { stroke: var(--weather-sun); }
+.obs-wx-dial-fill-range { stroke: var(--weather-range); }
+
+.obs-wx-dial-n {
+  fill: var(--muted);
+  font-size: 8px;
+  font-family: var(--heading);
+}
+
+.obs-wx-wind-arrow { fill: var(--weather-range); }
+
+.obs-wx-gauge figcaption {
+  display: grid;
+  gap: 0.15vh;
+  min-width: 0;
+}
+
+.obs-wx-gauge-label {
+  font-size: clamp(0.72rem, 1.5vh, 0.98rem);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.obs-wx-gauge strong,
+.obs-wx-gauge-sun figcaption {
+  font-family: var(--heading);
+  font-size: clamp(0.95rem, 2.1vh, 1.45rem);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.obs-wx-sun-arc {
+  width: 100%;
+  height: 7.4vh;
+  display: block;
+}
+
+.obs-wx-arc-horizon { stroke: var(--line-bright); stroke-width: 2; }
+.obs-wx-arc-track { fill: none; stroke: var(--line); stroke-width: 3; }
+.obs-wx-arc-elapsed { fill: none; stroke: var(--weather-sun); stroke-width: 3.4; }
+.obs-wx-arc-sun { fill: var(--weather-sun); }
+.obs-wx-arc-night { fill: var(--weather-moon); }
+
+.obs-wx-hourly {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.3vh 0.4vw 0.2vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+}
+
+.obs-wx-hourly-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.obs-wx-chart-grid { stroke: var(--line); stroke-width: 1; }
+.obs-wx-chart-area { fill: var(--weather-sun); fill-opacity: 0.16; }
+.obs-wx-chart-line { fill: none; stroke: var(--weather-sun); stroke-width: 3.2; stroke-linecap: round; }
+.obs-wx-chart-dot { fill: var(--weather-sun); stroke: var(--ground); stroke-width: 1.4; }
+.obs-wx-chart-bar { fill: var(--weather-rain); fill-opacity: 0.7; }
+.obs-wx-chart-temp,
+.obs-wx-chart-hour {
+  fill: var(--ink);
+  font-family: var(--heading);
+  font-size: 13px;
+}
+.obs-wx-chart-hour { fill: var(--muted); font-size: 12px; }
+
+.obs-metrics-wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.obs-metrics-dossier {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.obs-metrics [hidden] {
+  display: none;
+}
+
+.obs-metrics div {
+  padding: 0.8vh 0.7vw;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+  min-width: 0;
+}
+
+.obs-metrics dt {
+  font-size: clamp(0.78rem, 1.6vh, 1.05rem);
+  color: var(--muted);
+}
+
+.obs-metrics dd {
+  margin: 0.3vh 0 0;
+  font-family: var(--heading);
+  font-size: clamp(1.15rem, 2.6vh, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.obs-forecast {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.7vw;
+  min-height: 0;
+}
+
+.obs-forecast-day {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35vh;
+  padding: 0.55vh 0.35vw;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-small);
+  background: var(--glass);
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.obs-forecast-art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.obs-forecast-range {
+  width: 86%;
+  height: 1.3vh;
+  display: block;
+}
+
+.obs-forecast-range-track { fill: var(--line); }
+.obs-forecast-range-fill { fill: var(--weather-range); }
+
+.obs-forecast-name,
+.obs-forecast-cond,
+.obs-forecast-precip {
+  margin: 0;
+}
+
+.obs-forecast-name {
+  font-family: var(--heading);
+  font-size: clamp(1rem, 2.2vh, 1.5rem);
+}
+
+.obs-forecast-cond {
+  font-size: clamp(0.85rem, 1.8vh, 1.2rem);
+  color: var(--muted);
+}
+
+.obs-forecast-temps {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: clamp(1.25rem, 2.8vh, 2.2rem);
+}
+
+.obs-forecast-precip {
+  font-size: clamp(0.85rem, 1.8vh, 1.2rem);
+  color: var(--pathway-scripture);
+}
+
+.obs-stage[data-obs-view="daily-discipleship"],
+.obs-stage[data-obs-view="world-missions"],
+.obs-stage[data-obs-view="weather-current"],
+.obs-stage[data-obs-view="weather-7day"] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.obs-stage[data-obs-view="weather"] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* Weather OBS: full-frame 1840x844 broadcast scale. Daily and missions stay on their own workers. */
+.obs-stage[data-obs-view="weather"],
+.obs-stage[data-obs-view="weather-current"],
+.obs-stage[data-obs-view="weather-7day"] {
+  padding: 0.7vh 1.1vw 1.1vh;
+  gap: 0.7vh;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-kicker,
+.obs-stage[data-obs-view="weather-current"] .obs-kicker,
+.obs-stage[data-obs-view="weather-7day"] .obs-kicker,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label,
+.obs-stage[data-obs-view="weather"] .obs-forecast-cond,
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip,
+.obs-stage[data-obs-view="weather-7day"] .obs-forecast-cond,
+.obs-stage[data-obs-view="weather-7day"] .obs-forecast-precip,
+.obs-stage[data-obs-view="weather-current"] .obs-metrics dt {
+  font-size: clamp(1.375rem, 2.7vh, 1.75rem);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-title,
+.obs-stage[data-obs-view="weather-current"] .obs-title,
+.obs-stage[data-obs-view="weather-7day"] .obs-title {
+  font-size: clamp(3.5rem, 7.4vh, 4.5rem);
+  line-height: 1.16;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-meta,
+.obs-stage[data-obs-view="weather-current"] .obs-meta,
+.obs-stage[data-obs-view="weather-7day"] .obs-meta,
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow,
+.obs-stage[data-obs-view="weather"] .obs-condition,
+.obs-stage[data-obs-view="weather-current"] .obs-condition,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-forecast-name,
+.obs-stage[data-obs-view="weather-7day"] .obs-forecast-name,
+.obs-stage[data-obs-view="weather-current"] .obs-metrics dd {
+  font-size: clamp(2rem, 3.6vh, 2.75rem);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption {
+  white-space: normal;
+  line-height: 1.05;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-temp,
+.obs-stage[data-obs-view="weather-current"] .obs-temp {
+  font-size: clamp(5.2rem, 15vh, 8.4rem);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps,
+.obs-stage[data-obs-view="weather-7day"] .obs-forecast-temps {
+  font-size: clamp(2rem, 3.8vh, 2.75rem);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  line-height: 1.15;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg,
+.obs-stage[data-obs-view="weather-current"] .obs-wx-art-svg-lg {
+  width: min(100%, 30vh);
+  height: min(100%, 30vh);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg,
+.obs-stage[data-obs-view="weather-7day"] .obs-forecast-art .obs-wx-art-svg {
+  width: min(100%, 13.5vh);
+  height: min(100%, 13.5vh);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 11.2vh;
+  height: 11.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-n {
+  font-size: 1.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-temp {
+  font-size: 2rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-hour {
+  font-size: 1.5rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-arc {
+  height: 10.5vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-weather {
+  grid-template-rows: minmax(0, 1.22fr) auto minmax(0, 1.05fr) minmax(0, 1.12fr);
+  gap: 0.7vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge,
+.obs-stage[data-obs-view="weather"] .obs-wx-radar,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  background: var(--glass-raised);
+}
+
+/* Weatherwall: full-color sky, oversized art, compass and barometer, rich chart. */
+.obs-stage[data-obs-view="weather"] {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.obs-wx-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.obs-wx-sky-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head,
+.obs-stage[data-obs-view="weather"] .obs-weather {
+  position: relative;
+  z-index: 2;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather {
+  z-index: 4;
+  padding: 0.2vh 0.2vw 0.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-kicker,
+.obs-stage[data-obs-view="weather"] .obs-title,
+.obs-stage[data-obs-view="weather"] .obs-meta {
+  color: var(--ink);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-meta {
+  white-space: nowrap;
+  justify-self: end;
+  padding-right: 0.4vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-title,
+.obs-stage[data-obs-view="weather"] .obs-temp,
+.obs-stage[data-obs-view="weather"] .obs-condition,
+.obs-stage[data-obs-view="weather"] .obs-kicker,
+.obs-stage[data-obs-view="weather"] .obs-meta,
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow {
+  text-shadow: 0 2px 10px color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="clear"],
+.obs-stage[data-obs-view="weather"]:not([data-obs-sky]) {
+  background:
+    radial-gradient(46% 42% at 16% 14%, color-mix(in srgb, var(--weather-sun) 88%, var(--white)), transparent 48%),
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-rain) 78%, var(--hq-sky-clear-day-top)) 0%, var(--hq-sky-clear-day-top) 34%, color-mix(in srgb, var(--weather-range) 62%, var(--weather-rain)) 68%, color-mix(in srgb, var(--weather-sun) 48%, var(--weather-range)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="cloud"] {
+  background:
+    radial-gradient(60% 50% at 70% 8%, color-mix(in srgb, var(--weather-cloud-mix) 70%, var(--white)), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-cloud-mix) 55%, var(--hq-sky-cloudy-top)) 0%, var(--hq-sky-cloudy-top) 48%, color-mix(in srgb, var(--weather-range) 40%, var(--weather-cloud-mix)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="rain"] {
+  background:
+    radial-gradient(70% 55% at 20% 0%, color-mix(in srgb, var(--weather-rain) 70%, var(--white)), transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-rain) 42%, var(--hq-sky-clear-day-top)) 0%, var(--hq-sky-clear-day-mid) 55%, color-mix(in srgb, var(--weather-rain) 35%, var(--hq-sky-clear-day-bot)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="storm"] {
+  background:
+    radial-gradient(60% 48% at 62% 8%, color-mix(in srgb, var(--weather-storm) 55%, var(--weather-rain)), transparent 50%),
+    linear-gradient(180deg, var(--hq-sky-clear-night-top) 0%, color-mix(in srgb, var(--weather-storm) 28%, var(--hq-sky-clear-day-top)) 52%, var(--hq-sky-clear-day-bot) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] {
+  background:
+    radial-gradient(42% 38% at 20% 16%, color-mix(in srgb, var(--weather-moon) 78%, transparent), transparent 52%),
+    radial-gradient(48% 36% at 72% 8%, color-mix(in srgb, var(--weather-rain) 40%, transparent), transparent 64%),
+    radial-gradient(70% 34% at 40% 48%, color-mix(in srgb, var(--weather-moon) 28%, transparent), transparent 72%),
+    radial-gradient(90% 30% at 60% 78%, color-mix(in srgb, var(--weather-range) 34%, transparent), transparent 74%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-night-top) 40%, var(--black)) 0%, var(--hq-sky-clear-night-top) 22%, color-mix(in srgb, var(--hq-sky-clear-night-mid) 72%, var(--weather-rain)) 48%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 62%, var(--weather-range)) 74%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 48%, var(--black)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="fog"],
+.obs-stage[data-obs-view="weather"][data-obs-sky="snow"] {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-moon) 55%, var(--weather-cloud-mix)) 0%, color-mix(in srgb, var(--weather-cloud-mix) 40%, var(--hq-sky-cloudy-top)) 100%);
+}
+
+.obs-wx-sky-zenith { fill: color-mix(in srgb, var(--hq-sky-clear-day-top) 70%, var(--black)); fill-opacity: 0.42; }
+.obs-wx-sky-horizon { fill: var(--weather-sun); fill-opacity: 0.28; }
+.obs-wx-sky-horizon-glow { fill: color-mix(in srgb, var(--weather-sun) 70%, var(--white)); fill-opacity: 0.34; }
+.obs-wx-sky-cirrus { fill: var(--white); fill-opacity: 0.62; }
+.obs-wx-sky-haze { fill: var(--white); fill-opacity: 0.22; }
+.obs-wx-sky-ridge { fill: none; stroke: color-mix(in srgb, var(--weather-sun) 55%, var(--white)); stroke-width: 3; stroke-opacity: 0.45; }
+.obs-wx-sky-cloud-far { fill: color-mix(in srgb, var(--white) 78%, var(--hq-sky-clear-day-top)); fill-opacity: 0.7; }
+.obs-wx-sky-shaft { fill: var(--weather-sun); fill-opacity: 0.32; }
+.obs-wx-sky-glow { fill: var(--weather-sun); fill-opacity: 0.5; }
+.obs-wx-sky-orb { fill: var(--weather-sun); fill-opacity: 0.96; }
+.obs-wx-sky-ray { stroke: var(--weather-sun); stroke-width: 10; stroke-linecap: round; stroke-opacity: 0.85; }
+.obs-wx-sky-glow-moon { fill: var(--weather-moon); fill-opacity: 0.38; }
+.obs-wx-sky-moon { fill: var(--weather-moon); fill-opacity: 0.95; }
+.obs-wx-sky-star { fill: var(--weather-moon); }
+.obs-wx-sky-cloud { fill: var(--white); fill-opacity: 0.94; }
+.obs-wx-sky-cloud-lit { fill: color-mix(in srgb, var(--weather-sun) 35%, var(--white)); fill-opacity: 0.72; }
+.obs-wx-sky-cloud-shade { fill: color-mix(in srgb, var(--weather-cloud-mix) 70%, var(--hq-sky-clear-day-top)); fill-opacity: 0.62; }
+.obs-wx-sky-cloud-storm { fill: var(--weather-cloud-mix); fill-opacity: 0.7; }
+.obs-wx-sky-rain { stroke: var(--weather-rain); stroke-width: 4; stroke-linecap: round; stroke-opacity: 0.8; }
+.obs-wx-sky-snow { fill: var(--white); fill-opacity: 0.9; }
+.obs-wx-sky-bolt { fill: none; stroke: var(--weather-storm); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+.obs-wx-sky-hill-far { fill: color-mix(in srgb, var(--hq-sky-clear-day-bot) 48%, var(--weather-rain)); fill-opacity: 0.82; }
+.obs-wx-sky-hill-back { fill: color-mix(in srgb, var(--hq-sky-clear-day-bot) 36%, var(--weather-range)); fill-opacity: 0.9; }
+.obs-wx-sky-hill { fill: color-mix(in srgb, var(--hq-sky-clear-night-bot) 55%, var(--weather-range)); fill-opacity: 0.94; }
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.05fr) minmax(22rem, 1.05fr);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero,
+.obs-stage[data-obs-view="weather"] .obs-wx-art {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: 26vh;
+  height: 26vh;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 10px 22px color-mix(in srgb, var(--black) 40%, transparent));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-halo {
+  fill-opacity: 0.55;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  color: var(--ink);
+  font-size: 1.75rem;
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-ray {
+  stroke-width: 4.4;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  border-radius: var(--radius-small);
+  outline: 3px solid color-mix(in srgb, var(--white) 55%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  min-height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 16.5vh;
+  height: 16.5vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-face {
+  fill: color-mix(in srgb, var(--black) 48%, var(--hq-sky-clear-day-top));
+  stroke: var(--white);
+  stroke-width: 3.5;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-rain,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-sun,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-range,
+.obs-stage[data-obs-view="weather"] .obs-wx-baro-arc {
+  stroke-width: 11;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-n {
+  fill: var(--ink);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.obs-wx-compass-tick { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.obs-wx-compass-tick-major { stroke-width: 2.6; }
+.obs-wx-compass-hub { fill: var(--weather-sun); }
+.obs-wx-wind-arrow { fill: var(--weather-storm); }
+.obs-wx-wind-tail { fill: var(--weather-moon); }
+.obs-wx-humidity-shell { fill: color-mix(in srgb, var(--white) 18%, transparent); stroke: var(--white); stroke-width: 3.4; }
+.obs-wx-humidity-fill { fill: var(--weather-rain); fill-opacity: 1; }
+.obs-wx-baro-arc { fill: none; stroke: var(--weather-range); stroke-linecap: round; }
+.obs-wx-baro-needle { fill: var(--weather-storm); }
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge {
+  padding: 0.55vh 0.6vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-plate {
+  fill: color-mix(in srgb, var(--hq-sky-clear-day-top) 35%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.62;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--weather-sun);
+  stroke-width: 6;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-dot {
+  r: 5;
+  fill: var(--white);
+  stroke: var(--weather-sun);
+  stroke-width: 3;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track {
+  fill: color-mix(in srgb, var(--weather-rain) 28%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar {
+  fill: var(--weather-rain);
+  fill-opacity: 0.95;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-heavy {
+  fill: var(--weather-storm);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-pop {
+  fill: var(--ink);
+  font-family: var(--heading);
+  font-size: 1.375rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-temp {
+  fill: var(--ink);
+  font-size: 2.6rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-hour {
+  fill: var(--ink);
+  font-size: 1.85rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-pop {
+  font-size: 1.6rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art {
+  min-height: 7.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 7vh;
+  height: 7vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-cond,
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: clamp(1.375rem, 2.6vh, 1.75rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-range {
+  width: 92%;
+  height: 1.8vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="sun"] .obs-forecast-temps {
+  color: color-mix(in srgb, var(--weather-sun) 35%, var(--ink));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-weather {
+  grid-template-rows: minmax(0, 1.38fr) minmax(0, 0.88fr) minmax(0, 1.08fr) minmax(0, 1.46fr);
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  background: color-mix(in srgb, var(--hq-sky-clear-day-bot) 82%, var(--black));
+  border-radius: var(--radius-small);
+  padding: 0.5vh 0.4vw 0.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name,
+.obs-stage[data-obs-view="weather"] .obs-forecast-cond,
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps,
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  color: var(--ink);
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--black) 70%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  grid-template-columns: minmax(7rem, 0.7fr) minmax(13.5rem, 1.3fr);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption {
+  font-size: 1.7rem;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-range {
+  display: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day {
+  align-content: start;
+  gap: 0.12vh;
+  padding: 0.35vh 0.25vw 0.85vh;
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  overflow: hidden;
+  align-items: center;
+  min-height: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge {
+  overflow: hidden;
+  max-height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  line-height: 1.2;
+  padding: 0.1vh 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather {
+  background: color-mix(in srgb, var(--black) 38%, transparent);
+  border-radius: var(--radius-small);
+  padding: 0.35vh 0.8vw 0.45vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  grid-template-columns: minmax(15rem, 0.82fr) minmax(0, 0.95fr) minmax(30rem, 1.28fr);
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero,
+.obs-stage[data-obs-view="weather"] .obs-wx-art {
+  overflow: hidden;
+  max-height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(26vh, 100%);
+  height: min(26vh, 100%);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) minmax(0, 0.78fr) minmax(0, 1.05fr) minmax(0, 1.7fr);
+  align-items: stretch;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge strong {
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  align-items: stretch;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  min-height: 0;
+  height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.8vh;
+  height: 13.8vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  justify-self: start;
+  padding: 0.1vh 0.45vw;
+  background: color-mix(in srgb, var(--black) 48%, transparent);
+  border-radius: var(--radius-small);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  font-size: 1.85rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-compass-tick {
+  stroke: var(--white);
+  stroke-width: 2.8;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-compass-tick-major {
+  stroke-width: 4;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-humidity-shell {
+  fill: color-mix(in srgb, var(--weather-rain) 35%, transparent);
+  stroke: var(--white);
+  stroke-width: 4.2;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-arc {
+  height: 11.5vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-arc-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-arc-elapsed {
+  stroke-width: 7;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-arc-horizon {
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption {
+  display: grid;
+  gap: 0.35vh;
+  font-size: 2.05rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45vw;
+  white-space: nowrap;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong {
+  font-size: 2.05rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  background: color-mix(in srgb, var(--hq-sky-clear-day-bot) 88%, var(--black));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-plate {
+  fill: color-mix(in srgb, var(--black) 18%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="clear"],
+.obs-stage[data-obs-view="weather"]:not([data-obs-sky]) {
+  background:
+    radial-gradient(42% 50% at 10% 16%, color-mix(in srgb, var(--weather-sun) 96%, var(--white)), transparent 52%),
+    radial-gradient(55% 36% at 62% 8%, color-mix(in srgb, var(--white) 42%, transparent), transparent 62%),
+    radial-gradient(80% 28% at 50% 62%, color-mix(in srgb, var(--weather-sun) 38%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-day-top) 55%, var(--black)) 0%, var(--hq-sky-clear-day-top) 26%, color-mix(in srgb, var(--weather-rain) 28%, var(--hq-sky-clear-day-top)) 52%, color-mix(in srgb, var(--weather-sun) 62%, var(--weather-range)) 78%, color-mix(in srgb, var(--hq-sky-clear-day-bot) 70%, var(--weather-range)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather {
+  background: transparent;
+  padding: 0.1vh 0.2vw 0.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-weather {
+  grid-template-columns: minmax(0, 1.22fr) minmax(32rem, 0.88fr);
+  grid-template-rows: minmax(0, 1.02fr) minmax(0, 1.1fr) minmax(0, 0.96fr) minmax(0, 1.22fr);
+  grid-template-areas:
+    "hero radar"
+    "gauges radar"
+    "hourly hourly"
+    "forecast forecast";
+  gap: 0.55vh 0.8vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  grid-area: hero;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.2fr);
+  align-items: center;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  grid-area: radar;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+  padding: 0.35vh 0.35vw 0.4vh;
+  background: color-mix(in srgb, var(--black) 72%, var(--hq-sky-clear-day-bot));
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  position: relative;
+  z-index: 3;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  background: color-mix(in srgb, var(--black) 80%, var(--hq-sky-clear-day-top));
+  outline: 2px solid color-mix(in srgb, var(--white) 40%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img:not(.obs-wx-radar-layer) {
+  filter: contrast(1.28) brightness(1.08);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-layer {
+  opacity: 0.92;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  grid-area: gauges;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  text-align: center;
+  padding: 0.15vh 0.2vw;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) figcaption {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.35vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  padding: 0.15vh 0.25vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(10rem, 0.7fr) minmax(16rem, 1fr);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.2vh;
+  height: 13.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  grid-area: hourly;
+  background: transparent;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  grid-area: forecast;
+  background: transparent;
+  padding: 0;
+  gap: 0.55vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  padding: 0.3vh 0.3vw 0.85vh;
+  align-content: start;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-day-top) 82%, var(--white)), color-mix(in srgb, var(--weather-range) 48%, var(--hq-sky-clear-day-top)));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="sun"] {
+  background:
+    radial-gradient(80% 55% at 50% 28%, color-mix(in srgb, var(--weather-sun) 78%, var(--white)), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-day-top) 88%, var(--white)) 0%, color-mix(in srgb, var(--weather-sun) 42%, var(--hq-sky-clear-day-top)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="sun-cloud"],
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="cloud"],
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="fog"] {
+  background:
+    radial-gradient(70% 40% at 50% 24%, color-mix(in srgb, var(--white) 55%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-cloud-mix) 70%, var(--hq-sky-cloudy-top)) 0%, color-mix(in srgb, var(--weather-cloud-mix) 40%, var(--hq-sky-clear-day-bot)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="rain"],
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="drizzle"],
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="storm"] {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--weather-rain) 55%, var(--hq-sky-clear-day-top)) 0%, color-mix(in srgb, var(--hq-sky-clear-day-bot) 70%, var(--black)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 7vh;
+  height: 7vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name,
+.obs-stage[data-obs-view="weather"] .obs-forecast-cond,
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps,
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  color: var(--white);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 72%, transparent);
+}
+
+.obs-stage[data-obs-view="weather"] {
+  display: block;
+  position: relative;
+  padding: 0;
+  gap: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather {
+  position: absolute;
+  top: 2.8vh;
+  left: 1.8vw;
+  right: auto;
+  width: 40vw;
+  z-index: 6;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3vh;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-kicker,
+.obs-stage[data-obs-view="weather"] .obs-title {
+  overflow: visible;
+  line-height: 1.2;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather .obs-meta {
+  position: fixed;
+  top: 6.4vh;
+  right: 2.2vw;
+  left: auto;
+  justify-self: end;
+  padding-right: 0;
+  z-index: 6;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-weather {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  position: absolute;
+  top: 15.6vh;
+  left: 1.4vw;
+  width: 44vw;
+  height: 19.4vh;
+  z-index: 4;
+  grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1.3fr);
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow {
+  white-space: nowrap;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(19.2vh, 100%);
+  height: min(19.2vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  position: absolute;
+  top: 7.6vh;
+  left: 45.5vw;
+  right: 0;
+  width: 54.5vw;
+  height: 54vh;
+  min-height: 0;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  z-index: 1;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  position: absolute;
+  top: 0.6vh;
+  right: 3.2vw;
+  white-space: nowrap;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  color: var(--white);
+  font-size: 1.85rem;
+  text-shadow: 0 2px 8px var(--black);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  position: relative;
+  height: 100%;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 54% 48%, var(--black) 48%, transparent 86%);
+  mask-image: radial-gradient(ellipse 78% 74% at 54% 48%, var(--black) 48%, transparent 86%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img {
+  object-fit: fill;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img:not(.obs-wx-radar-layer) {
+  filter: contrast(1.7) brightness(2.15) saturate(1.25);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-layer {
+  opacity: 1;
+  filter: brightness(1.55) saturate(2.6) contrast(1.4);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-labels text {
+  fill: var(--white);
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: 2.25rem;
+  paint-order: stroke fill;
+  stroke: var(--black);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  position: absolute;
+  top: 35.4vh;
+  left: 0.6vw;
+  width: 44.5vw;
+  height: 25.4vh;
+  z-index: 4;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto;
+  justify-items: start;
+  text-align: left;
+  align-items: center;
+  gap: 0.45vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  position: fixed;
+  top: 32.1vh;
+  left: 16.8vw;
+  width: 28vw;
+  height: 3.2vh;
+  z-index: 5;
+  grid-column: auto;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-art {
+  display: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption {
+  display: flex;
+  flex-direction: row;
+  gap: 1vw;
+  align-items: baseline;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label {
+  white-space: nowrap;
+  overflow: visible;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  position: absolute;
+  top: 58.6vh;
+  left: 0.8vw;
+  right: 0.8vw;
+  width: auto;
+  height: 20.4vh;
+  background: transparent;
+  z-index: 4;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-temp {
+  font-size: 3.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-hour {
+  font-size: 2.8rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-pop {
+  font-size: 2.55rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--weather-sun);
+  stroke-width: 10;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.78;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-temp {
+  fill: var(--weather-sun);
+  font-size: 2.7rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour {
+  fill: var(--white);
+  font-size: 2.55rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  fill: color-mix(in srgb, var(--weather-rain) 25%, var(--white));
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track {
+  fill: color-mix(in srgb, var(--weather-rain) 55%, var(--white));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar {
+  fill: var(--weather-rain);
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  position: absolute;
+  left: 0.4vw;
+  right: 0.4vw;
+  bottom: 0.4vh;
+  height: 18.6vh;
+  background: transparent;
+  padding: 0;
+  gap: 0;
+  z-index: 4;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art {
+  width: 6.2vh;
+  height: 6.2vh;
+  border-radius: 50%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="sun"] .obs-forecast-art {
+  background: radial-gradient(circle, color-mix(in srgb, var(--weather-sun) 82%, var(--white)), transparent 68%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="sun-cloud"] .obs-forecast-art,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="cloud"] .obs-forecast-art,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="fog"] .obs-forecast-art {
+  background: radial-gradient(circle, color-mix(in srgb, var(--white) 55%, transparent), transparent 70%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="rain"] .obs-forecast-art,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="drizzle"] .obs-forecast-art,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind="storm"] .obs-forecast-art {
+  background: radial-gradient(circle, color-mix(in srgb, var(--weather-rain) 62%, transparent), transparent 70%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind] {
+  border-radius: 0;
+  background: transparent;
+  padding: 0.2vh 0.2vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 7vh;
+  height: 7vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-cond {
+  display: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--weather-rain) 30%, var(--white));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  width: 100%;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--weather-sun);
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day {
+  align-content: start;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-range {
+  display: none;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="clear"],
+.obs-stage[data-obs-view="weather"]:not([data-obs-sky]) {
+  background:
+    radial-gradient(38% 46% at 9% 18%, color-mix(in srgb, var(--weather-sun) 92%, var(--white)), transparent 46%),
+    radial-gradient(70% 42% at 72% 12%, color-mix(in srgb, var(--white) 36%, transparent), transparent 64%),
+    radial-gradient(90% 34% at 48% 58%, color-mix(in srgb, var(--weather-sun) 42%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-day-top) 42%, var(--black)) 0%, color-mix(in srgb, var(--weather-rain) 22%, var(--hq-sky-clear-day-top)) 28%, var(--hq-sky-clear-day-top) 52%, color-mix(in srgb, var(--weather-sun) 34%, var(--hq-sky-clear-day-bot)) 74%, color-mix(in srgb, var(--hq-sky-clear-day-bot) 55%, var(--weather-range)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 15.2vh;
+  height: 19.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(19.4vh, 100%);
+  height: min(19.4vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 6.6vh;
+  left: 45.2vw;
+  width: 54.8vw;
+  height: 46.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  top: 1.1vh;
+  left: 1.4vw;
+  right: auto;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 24%, var(--black) 86%, transparent 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 62%, transparent 100%),
+    radial-gradient(ellipse 88% 84% at 58% 46%, var(--black) 54%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 24%, var(--black) 86%, transparent 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 62%, transparent 100%),
+    radial-gradient(ellipse 88% 84% at 58% 46%, var(--black) 54%, transparent 97%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img:not(.obs-wx-radar-layer) {
+  filter: contrast(1.52) brightness(2.2) saturate(1.2);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-layer {
+  opacity: 1;
+  mix-blend-mode: screen;
+  filter: brightness(1.42) saturate(2.4) contrast(1.3);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 35.2vh;
+  left: 0.4vw;
+  width: 44.6vw;
+  height: 18.6vh;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  text-align: center;
+  gap: 0.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 1.45rem;
+  line-height: 1.05;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 31.8vh;
+  left: 16.8vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 55.2vh;
+  left: 0.8vw;
+  right: 0.8vw;
+  height: 18.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-grid {
+  stroke: transparent;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-heavy {
+  fill-opacity: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill-opacity: 0.28;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-temp,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  font-size: 2.55rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour {
+  fill: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  fill: color-mix(in srgb, var(--weather-rain) 18%, var(--white));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 1.2vh;
+  height: 20.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day {
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n+1) {
+  transform: translateY(-1.1vh);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n+2) {
+  transform: translateY(0.2vh);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n) {
+  transform: translateY(-0.45vh);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 7.2vh;
+  height: 7.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  font-size: 1.95rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud,
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-far {
+  fill: color-mix(in srgb, var(--weather-moon) 55%, var(--white));
+  fill-opacity: 0.78;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-shade {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-mid) 70%, var(--black));
+  fill-opacity: 0.7;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-lit {
+  fill: color-mix(in srgb, var(--weather-moon) 70%, var(--white));
+  fill-opacity: 0.8;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-head-weather .obs-meta {
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: var(--white);
+  text-shadow: 0 2px 10px var(--black);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 16.2vh;
+  height: 22.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(23vh, 100%);
+  height: min(23vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 34.4vh;
+  left: 14.8vw;
+  width: 31vw;
+  height: 6.4vh;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-label {
+  font-size: 2.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--white);
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 6.2vh;
+  left: 46vw;
+  width: 54vw;
+  height: 45.5vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 22%, var(--black) 84%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, var(--black) 14%, var(--black) 74%, transparent 100%),
+    radial-gradient(ellipse 86% 80% at 56% 46%, var(--black) 58%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 22%, var(--black) 84%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, var(--black) 14%, var(--black) 74%, transparent 100%),
+    radial-gradient(ellipse 86% 80% at 56% 46%, var(--black) 58%, transparent 96%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img:not(.obs-wx-radar-layer) {
+  filter: contrast(1.28) brightness(0.9) saturate(1.25);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-layer {
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: brightness(1.2) saturate(3.2) contrast(1.45);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-labels text {
+  font-size: 2.45rem;
+  stroke-width: 7px;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 39.2vh;
+  left: 0.5vw;
+  width: 44.8vw;
+  height: 28.4vh;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto;
+  justify-items: start;
+  align-items: center;
+  text-align: left;
+  gap: 0.5vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.6vh;
+  height: 13.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 1.85rem;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 53.6vh;
+  left: 47.2vw;
+  right: 0.6vw;
+  width: auto;
+  height: 21.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-heavy {
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track {
+  fill: color-mix(in srgb, var(--weather-rain) 35%, var(--white));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar {
+  fill: var(--weather-rain);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.42;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke-width: 12;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-temp {
+  fill: var(--weather-sun);
+  font-size: 2.85rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  font-size: 2.7rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour {
+  fill: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  fill: color-mix(in srgb, var(--weather-rain) 20%, var(--white));
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 0.6vh;
+  height: 22.8vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n+1),
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n+2),
+.obs-stage[data-obs-view="weather"] .obs-forecast-day:nth-child(3n) {
+  transform: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 8.6vh;
+  height: 8.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  font-size: 2.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: 1.95rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 5.4vh;
+  left: 43vw;
+  width: 57vw;
+  height: 43vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 10%, var(--black) 94%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, var(--black) 8%, var(--black) 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 10%, var(--black) 94%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, var(--black) 8%, var(--black) 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-canvas {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-cell img:not(.obs-wx-radar-layer),
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-layer {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-labels text {
+  font-size: 2.7rem;
+  stroke-width: 8px;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 15.4vh;
+  height: 22vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(24vh, 100%);
+  height: min(24vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 33.2vh;
+  left: 16.4vw;
+  width: 26vw;
+  height: 6.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 40.2vh;
+  left: 0.6vw;
+  width: 38vw;
+  height: 30.4vh;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.2vh;
+  height: 13.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 2rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 48.6vh;
+  left: 43.4vw;
+  right: 0.8vw;
+  width: auto;
+  height: 24.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-temp {
+  font-size: 3.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  font-size: 3.05rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 2.8vh;
+  height: 23.2vh;
+  background: transparent;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 7.8vh;
+  height: 7.8vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  font-size: 2.45rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  font-size: 2.7rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-kicker {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow,
+.obs-stage[data-obs-view="weather"] .obs-condition {
+  font-size: 2.55rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-label {
+  font-size: 2.45rem;
+  font-weight: 600;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 0;
+  left: 32vw;
+  width: 68vw;
+  height: 52vh;
+  z-index: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 18%, var(--black) 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 62%, transparent 100%),
+    radial-gradient(ellipse 92% 88% at 62% 42%, var(--black) 64%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 18%, var(--black) 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 62%, transparent 100%),
+    radial-gradient(ellipse 92% 88% at 62% 42%, var(--black) 64%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 17.4vh;
+  left: 1vw;
+  width: 42vw;
+  height: 22vh;
+  grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1.58fr);
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow {
+  white-space: nowrap;
+  overflow: visible;
+  font-size: 2.25rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(22vh, 100%);
+  height: min(22vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 38.6vh;
+  left: 1.2vw;
+  width: 34vw;
+  height: 6.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 44.6vh;
+  left: 0.4vw;
+  width: 37vw;
+  height: 29.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong {
+  line-height: 1.2;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 15.6vh;
+  height: 15.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-rain,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-sun,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-range {
+  stroke-width: 9;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 2.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 52.6vh;
+  left: 39.2vw;
+  right: 0.6vw;
+  width: auto;
+  height: 22.2vh;
+  z-index: 5;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.72;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--weather-sun);
+  stroke-width: 14;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-heavy {
+  fill: var(--weather-rain);
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track {
+  fill: color-mix(in srgb, var(--weather-rain) 42%, var(--white));
+  fill-opacity: 0.9;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 5.4vh;
+  height: 20.6vh;
+  background: transparent;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  line-height: 1.25;
+  overflow: visible;
+}
+
+.obs-wx-sky-zenith { fill-opacity: 0.55; }
+.obs-wx-sky-haze { fill-opacity: 0.34; }
+.obs-wx-sky-horizon { fill-opacity: 0.36; }
+.obs-wx-sky-hill-far { fill-opacity: 0.28; }
+.obs-wx-sky-hill-back { fill-opacity: 0.32; }
+.obs-wx-sky-hill { fill-opacity: 0.38; }
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud,
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-far {
+  fill-opacity: 0.38;
+}
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-shade {
+  fill-opacity: 0.28;
+}
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-lit {
+  fill-opacity: 0.34;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-kicker {
+  font-size: 2.85rem;
+  letter-spacing: 0.14em;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-condition {
+  font-size: 2.7rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow,
+.obs-stage[data-obs-view="weather"] .obs-condition {
+  color: var(--white);
+  text-shadow: 0 2px 8px var(--black), 0 0 18px var(--black);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hilow {
+  font-size: 2.45rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-label {
+  font-size: 2.7rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 19.2vh;
+  width: 43vw;
+  height: 19.6vh;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(19.2vh, 100%);
+  height: min(19.2vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 0;
+  left: 28vw;
+  width: 72vw;
+  height: 54vh;
+  z-index: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-label {
+  top: 1.1vh;
+  right: 2.4vw;
+  left: auto;
+  font-size: 2.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 14%, var(--black) 96%, transparent 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 72%, transparent 100%),
+    radial-gradient(ellipse 104% 92% at 64% 36%, var(--black) 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 14%, var(--black) 96%, transparent 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 72%, transparent 100%),
+    radial-gradient(ellipse 104% 92% at 64% 36%, var(--black) 70%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 38.9vh;
+  left: 1.1vw;
+  width: 36vw;
+  height: 5.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 44.6vh;
+  left: 0.3vw;
+  width: 35.2vw;
+  height: 26.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.6vh;
+  height: 13.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-face {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-top) 55%, var(--black));
+  stroke: var(--weather-sun);
+  stroke-width: 4.5;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-rain,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-sun,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-range,
+.obs-stage[data-obs-view="weather"] .obs-wx-baro-arc {
+  stroke-width: 12;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 2.25rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 49.2vh;
+  left: 37.2vw;
+  right: 0.5vw;
+  height: 22.6vh;
+  z-index: 5;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.95;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line-back {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 26;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--weather-sun);
+  stroke-width: 16;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-dot {
+  r: 8;
+  fill: var(--white);
+  stroke: var(--weather-sun);
+  stroke-width: 4;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-track {
+  fill: color-mix(in srgb, var(--weather-rain) 55%, var(--white));
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar,
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-bar-heavy {
+  fill: var(--weather-rain);
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-temp,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-hour,
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly .obs-wx-chart-pop {
+  paint-order: stroke fill;
+  stroke: var(--black);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 5.6vh;
+  height: 20.4vh;
+  background: transparent;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 6.5vh;
+  height: 6.5vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  font-size: 2.25rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: 2.05rem;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] {
+  background:
+    radial-gradient(28% 32% at 10% 28%, color-mix(in srgb, var(--weather-moon) 42%, transparent), transparent 62%),
+    radial-gradient(52% 36% at 78% 8%, color-mix(in srgb, var(--weather-rain) 46%, transparent), transparent 64%),
+    radial-gradient(70% 28% at 48% 46%, color-mix(in srgb, var(--weather-sun) 22%, transparent), transparent 70%),
+    radial-gradient(90% 34% at 50% 88%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 55%, var(--black)), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-night-top) 18%, var(--black)) 0%, var(--hq-sky-clear-night-top) 22%, color-mix(in srgb, var(--hq-sky-clear-night-mid) 62%, var(--weather-rain)) 48%, color-mix(in srgb, var(--weather-sun) 34%, var(--hq-sky-clear-night-bot)) 70%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 36%, var(--black)) 100%);
+}
+
+.obs-wx-sky-moon { fill-opacity: 1; }
+.obs-wx-sky-star { fill-opacity: 0.95; }
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-cloud-far {
+  fill: color-mix(in srgb, var(--weather-moon) 40%, var(--white));
+  fill-opacity: 0.22;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-zenith {
+  fill-opacity: 0.28;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-haze {
+  fill-opacity: 0.18;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-label {
+  font-size: 3.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 2.7rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 18.8vh;
+  left: 1vw;
+  width: 44vw;
+  height: 19.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 0;
+  left: 36vw;
+  width: 64vw;
+  height: 42vh;
+  z-index: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 12%, var(--black) 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, var(--black) 12%, var(--black) 100%),
+    linear-gradient(180deg, var(--black) 0%, var(--black) 78%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 37.6vh;
+  left: 1vw;
+  width: 36vw;
+  height: 6.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 44.4vh;
+  left: 0.4vw;
+  width: 39.4vw;
+  height: 27.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 15.2vh;
+  height: 15.2vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-rain,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-sun,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-range,
+.obs-stage[data-obs-view="weather"] .obs-wx-baro-arc {
+  stroke-width: 13;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 44.2vh;
+  left: 41.4vw;
+  right: 0.8vw;
+  height: 28.4vh;
+  z-index: 5;
+  padding: 0.6vh 0.5vw 0.4vh;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--hq-sky-clear-night-top) 62%, var(--black));
+  border-radius: 1.1rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-plate {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-mid) 35%, var(--black));
+  fill-opacity: 0.92;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: var(--weather-sun);
+  fill-opacity: 0.9;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--weather-sun);
+  stroke-width: 14;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  bottom: 6.6vh;
+  height: 20.4vh;
+  padding-top: 2.8vh;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+/* one weatherwall, chart off the radar, large gauges, full-canvas night air. */
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] {
+  background:
+    radial-gradient(22% 26% at 8% 30%, color-mix(in srgb, var(--weather-moon) 38%, transparent), transparent 64%),
+    radial-gradient(46% 34% at 74% 6%, color-mix(in srgb, var(--weather-rain) 42%, transparent), transparent 68%),
+    radial-gradient(80% 30% at 50% 52%, color-mix(in srgb, var(--weather-sun) 16%, transparent), transparent 74%),
+    radial-gradient(100% 36% at 50% 92%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 70%, var(--black)), transparent 76%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hq-sky-clear-night-top) 22%, var(--black)) 0%, color-mix(in srgb, var(--hq-sky-clear-night-top) 78%, var(--black)) 26%, color-mix(in srgb, var(--hq-sky-clear-night-mid) 70%, var(--weather-rain)) 52%, color-mix(in srgb, var(--weather-sun) 22%, var(--hq-sky-clear-night-bot)) 74%, color-mix(in srgb, var(--hq-sky-clear-night-bot) 42%, var(--black)) 100%);
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-zenith {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-top) 35%, var(--black));
+  fill-opacity: 0.62;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-haze {
+  fill: color-mix(in srgb, var(--weather-rain) 46%, var(--weather-moon));
+  fill-opacity: 0.2;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-horizon {
+  fill: color-mix(in srgb, var(--weather-sun) 55%, var(--hq-sky-clear-night-bot));
+  fill-opacity: 0.28;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-horizon-glow {
+  fill: color-mix(in srgb, var(--weather-sun) 62%, var(--weather-moon));
+  fill-opacity: 0.26;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-hill-far {
+  fill: color-mix(in srgb, var(--weather-rain) 28%, var(--hq-sky-clear-night-bot));
+  fill-opacity: 0.55;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-hill-back,
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-hill {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-bot) 42%, var(--black));
+  fill-opacity: 0.7;
+}
+
+.obs-stage[data-obs-view="weather"][data-obs-sky="night"] .obs-wx-sky-ridge {
+  stroke: color-mix(in srgb, var(--weather-sun) 40%, var(--weather-moon));
+  stroke-opacity: 0.35;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hero {
+  top: 19.2vh;
+  left: 0.7vw;
+  width: 44vw;
+  height: 19.4vh;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-art-svg-lg {
+  width: min(19.2vh, 100%);
+  height: min(19.2vh, 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar {
+  top: 0;
+  left: 30vw;
+  width: 70vw;
+  height: 38.5vh;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar[hidden] {
+  display: none;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-radar-map {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--black) 6%, var(--black) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, var(--black) 6%, var(--black) 100%);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun {
+  top: 38.8vh;
+  left: 0.8vw;
+  width: 41vw;
+  height: 6.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun figcaption,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time,
+.obs-stage[data-obs-view="weather"] .obs-wx-sun-time strong,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-sun .obs-wx-gauge-label {
+  font-size: 3.15rem;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauges {
+  top: 45.2vh;
+  left: 0.4vw;
+  width: 39.2vw;
+  height: 28.4vh;
+  overflow: visible;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.35vh 0.4vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) {
+  overflow: visible;
+  max-height: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0.1vh 0.15vw;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto;
+  justify-items: start;
+  text-align: left;
+  align-items: center;
+  align-content: center;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) figcaption {
+  align-items: flex-start;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial {
+  width: 13.6vh;
+  height: 13.6vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-face {
+  fill: color-mix(in srgb, var(--hq-sky-clear-night-mid) 55%, var(--black));
+  stroke: var(--weather-sun);
+  stroke-width: 5;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track {
+  stroke: var(--weather-sun);
+  stroke-opacity: 0.72;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-track,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-rain,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-sun,
+.obs-stage[data-obs-view="weather"] .obs-wx-dial-fill-range,
+.obs-stage[data-obs-view="weather"] .obs-wx-baro-arc {
+  stroke-width: 14;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge-label,
+.obs-stage[data-obs-view="weather"] .obs-wx-gauge:not(.obs-wx-gauge-sun) strong {
+  font-size: 2.7rem;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-hourly {
+  top: 40.2vh;
+  left: 42.4vw;
+  right: 0.6vw;
+  height: 33.2vh;
+  z-index: 5;
+  padding: 0.45vh 0.4vw 0.3vh;
+  box-sizing: border-box;
+  background: var(--hq-sky-clear-night-top);
+  border-radius: 0;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-plate {
+  fill: var(--hq-sky-clear-night-top);
+  fill-opacity: 1;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-area {
+  fill: color-mix(in srgb, var(--weather-sun) 70%, var(--weather-rain));
+  fill-opacity: 0.55;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-column {
+  fill: var(--weather-sun);
+  fill-opacity: 0.94;
+  stroke: var(--black);
+  stroke-width: 3;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line-back {
+  stroke-width: 38;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-wx-chart-line {
+  stroke: var(--white);
+  stroke-width: 26;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast {
+  left: 0.5vw;
+  right: 0.5vw;
+  bottom: 1.8vh;
+  height: 22.2vh;
+  padding-top: 0;
+  box-sizing: border-box;
+  background: transparent;
+  gap: 0.4vw;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-day,
+.obs-stage[data-obs-view="weather"] .obs-forecast-day[data-wmo-kind] {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.2vh 0.1vw 0.15vh;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  justify-items: center;
+  gap: 0.15vh;
+  height: 100%;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art {
+  width: 6.4vh;
+  height: 6.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-art .obs-wx-art-svg {
+  width: 6.4vh;
+  height: 6.4vh;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  line-height: 1.2;
+  margin: 0;
+  overflow: visible;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-name {
+  font-size: 2.05rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-temps {
+  font-size: 2.45rem;
+  line-height: 1.15;
+}
+
+.obs-stage[data-obs-view="weather"] .obs-forecast-precip {
+  font-size: 2.15rem;
+  line-height: 1.1;
+}
+
+body[data-page="obs"]:has(.obs-stage[data-obs-view="daily-discipleship"]) {
+  background: var(--ground-end);
+}
+
+.obs-stage[data-obs-view="daily-discipleship"] {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+  background: var(--ground-end);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.obs-daily {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+}
+
+.obs-daily-atmosphere,
+.obs-daily-valley,
+.obs-daily-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.obs-daily-valley {
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) blur(1.8px) contrast(0.9);
+}
+
+.obs-daily-veil {
+  background:
+    linear-gradient(180deg, var(--obs-daily-veil) 0%, var(--obs-daily-veil-soft) 42%, var(--obs-daily-veil) 100%),
+    linear-gradient(90deg, var(--obs-daily-veil-soft), var(--clear) 28%, var(--clear) 72%, var(--obs-daily-veil-soft));
+}
+
+.obs-daily-top,
+.obs-daily-board,
+.obs-daily-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.obs-daily-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2vw;
+  padding: 2.2vh 2.4vw 1.2vh;
+}
+
+.obs-daily-brand {
+  display: grid;
+  gap: 0.25vh;
+}
+
+.obs-daily-show {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.15rem, 2.4vh, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.obs-daily-top-meta {
+  display: flex;
+  gap: 0.55vw;
+  align-items: center;
+}
+
+.obs-daily .obs-badge {
+  margin: 0;
+  padding: 0.7vh 0.9vw;
+  border-radius: var(--pill);
+  border: 1px solid var(--obs-daily-glass-line);
+  background: var(--obs-daily-chip);
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.8vh, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.obs-daily .obs-badge-theme:empty {
+  display: none;
+}
+
+.obs-daily .obs-badge-live {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink);
+}
+
+.obs-daily-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding: 0.4vh 2.4vw 1.2vh;
+}
+
+.obs-daily-cards {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+}
+
+.obs-daily-cards > .obs-card {
+  z-index: 1;
+}
+
+.obs-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: stretch;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease;
+  background: transparent;
+}
+
+.obs-daily[data-obs-card="1"] .obs-card[data-obs-card-panel="1"],
+.obs-daily[data-obs-card="2"] .obs-card[data-obs-card-panel="2"],
+.obs-daily[data-obs-card="3"] .obs-card[data-obs-card-panel="3"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.obs-daily .obs-card {
+  padding: 0;
+  gap: 1.4vh;
+}
+
+.obs-daily-glass {
+  min-height: 0;
+  padding: 2.4vh 1.8vw;
+  border: 1px solid var(--obs-daily-glass-line);
+  border-radius: var(--radius);
+  background: var(--obs-daily-glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.obs-stage[data-obs-view="daily-discipleship"] .obs-kicker,
+.obs-daily .obs-devotion-label {
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.7vh, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  text-shadow: none;
+}
+
+.obs-daily-top .obs-kicker {
+  color: var(--muted);
+}
+
+.obs-devotion {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.4vw;
+}
+
+.obs-daily-scripture-panel,
+.obs-daily-reflect {
+  display: grid;
+  align-content: center;
+  gap: 1.1vh;
+  overflow: hidden;
+}
+
+.obs-response {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 1vh;
+}
+
+.obs-devotion .obs-title,
+.obs-response .obs-title,
+.obs-daily .obs-readings-title {
+  font-family: var(--font);
+  font-size: clamp(2.6rem, 5.6vh, 3.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.obs-response .obs-title-compact {
+  font-size: clamp(2.1rem, 4.4vh, 3rem);
+}
+
+.obs-daily-rule {
+  width: 4.6rem;
+  height: 2px;
+  background: var(--brand);
+}
+
+.obs-daily-quote,
+.obs-daily-quote-copy {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 1vh;
+  min-width: 0;
+  min-height: 0;
+}
+
+.obs-daily .obs-scripture-cite {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.05rem, 2vh, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-shadow: none;
+}
+
+.obs-daily .obs-scripture {
+  margin: 0;
+  min-height: 0;
+  font-family: var(--font-scripture);
+  font-size: clamp(1.7rem, 3.6vh, 2.55rem);
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.obs-daily .obs-body,
+.obs-daily .obs-question,
+.obs-daily .obs-prayer {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(1.25rem, 2.5vh, 1.7rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.obs-daily .obs-title,
+.obs-daily .obs-readings-title {
+  padding-right: 0;
+  margin: 0;
+}
+
+.obs-daily-split {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2vh;
+  min-height: 0;
+}
+
+.obs-daily-callout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.8vh;
+  align-content: stretch;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.obs-readings {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: 1.2vh;
+}
+
+.obs-readings-title {
+  margin: 0;
+}
+
+.obs-reading-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1.2vh 1.2vw;
+  min-height: 0;
+}
+
+.obs-reading-list li {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0.6vh;
+  min-height: 0;
+}
+
+.obs-daily .obs-reading-label {
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.7vh, 1.15rem);
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: none;
+}
+
+.obs-daily .obs-reading-ref {
+  font-family: var(--font);
+  font-size: clamp(1.7rem, 3.4vh, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* Daily Discipleship copy fit steps for 1920x1080 fill without clip. */
+.obs-daily .obs-title[data-obs-fit="0"],
+.obs-daily .obs-readings-title[data-obs-fit="0"] { font-size: 2.1rem; }
+.obs-daily .obs-scripture[data-obs-fit="0"] { font-size: 1.45rem; }
+.obs-daily .obs-body[data-obs-fit="0"],
+.obs-daily .obs-question[data-obs-fit="0"],
+.obs-daily .obs-prayer[data-obs-fit="0"] { font-size: 1.1rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="0"] { font-size: 0.95rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="0"] { font-size: 1.35rem; }
+.obs-daily .obs-title[data-obs-fit="1"],
+.obs-daily .obs-readings-title[data-obs-fit="1"] { font-size: 2.25rem; }
+.obs-daily .obs-scripture[data-obs-fit="1"] { font-size: 1.55rem; }
+.obs-daily .obs-body[data-obs-fit="1"],
+.obs-daily .obs-question[data-obs-fit="1"],
+.obs-daily .obs-prayer[data-obs-fit="1"] { font-size: 1.18rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="1"] { font-size: 1.0rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="1"] { font-size: 1.45rem; }
+.obs-daily .obs-title[data-obs-fit="2"],
+.obs-daily .obs-readings-title[data-obs-fit="2"] { font-size: 2.4rem; }
+.obs-daily .obs-scripture[data-obs-fit="2"] { font-size: 1.7rem; }
+.obs-daily .obs-body[data-obs-fit="2"],
+.obs-daily .obs-question[data-obs-fit="2"],
+.obs-daily .obs-prayer[data-obs-fit="2"] { font-size: 1.26rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="2"] { font-size: 1.05rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="2"] { font-size: 1.55rem; }
+.obs-daily .obs-title[data-obs-fit="3"],
+.obs-daily .obs-readings-title[data-obs-fit="3"] { font-size: 2.55rem; }
+.obs-daily .obs-scripture[data-obs-fit="3"] { font-size: 1.85rem; }
+.obs-daily .obs-body[data-obs-fit="3"],
+.obs-daily .obs-question[data-obs-fit="3"],
+.obs-daily .obs-prayer[data-obs-fit="3"] { font-size: 1.34rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="3"] { font-size: 1.1rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="3"] { font-size: 1.65rem; }
+.obs-daily .obs-title[data-obs-fit="4"],
+.obs-daily .obs-readings-title[data-obs-fit="4"] { font-size: 2.7rem; }
+.obs-daily .obs-scripture[data-obs-fit="4"] { font-size: 2.0rem; }
+.obs-daily .obs-body[data-obs-fit="4"],
+.obs-daily .obs-question[data-obs-fit="4"],
+.obs-daily .obs-prayer[data-obs-fit="4"] { font-size: 1.42rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="4"] { font-size: 1.15rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="4"] { font-size: 1.75rem; }
+.obs-daily .obs-title[data-obs-fit="5"],
+.obs-daily .obs-readings-title[data-obs-fit="5"] { font-size: 2.9rem; }
+.obs-daily .obs-scripture[data-obs-fit="5"] { font-size: 2.15rem; }
+.obs-daily .obs-body[data-obs-fit="5"],
+.obs-daily .obs-question[data-obs-fit="5"],
+.obs-daily .obs-prayer[data-obs-fit="5"] { font-size: 1.5rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="5"] { font-size: 1.2rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="5"] { font-size: 1.9rem; }
+.obs-daily .obs-title[data-obs-fit="6"],
+.obs-daily .obs-readings-title[data-obs-fit="6"] { font-size: 3.1rem; }
+.obs-daily .obs-scripture[data-obs-fit="6"] { font-size: 2.3rem; }
+.obs-daily .obs-body[data-obs-fit="6"],
+.obs-daily .obs-question[data-obs-fit="6"],
+.obs-daily .obs-prayer[data-obs-fit="6"] { font-size: 1.58rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="6"] { font-size: 1.25rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="6"] { font-size: 2.05rem; }
+.obs-daily .obs-title[data-obs-fit="7"],
+.obs-daily .obs-readings-title[data-obs-fit="7"] { font-size: 3.3rem; }
+.obs-daily .obs-scripture[data-obs-fit="7"] { font-size: 2.45rem; }
+.obs-daily .obs-body[data-obs-fit="7"],
+.obs-daily .obs-question[data-obs-fit="7"],
+.obs-daily .obs-prayer[data-obs-fit="7"] { font-size: 1.66rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="7"] { font-size: 1.3rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="7"] { font-size: 2.2rem; }
+.obs-daily .obs-title[data-obs-fit="8"],
+.obs-daily .obs-readings-title[data-obs-fit="8"] { font-size: 3.5rem; }
+.obs-daily .obs-scripture[data-obs-fit="8"] { font-size: 2.6rem; }
+.obs-daily .obs-body[data-obs-fit="8"],
+.obs-daily .obs-question[data-obs-fit="8"],
+.obs-daily .obs-prayer[data-obs-fit="8"] { font-size: 1.74rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="8"] { font-size: 1.35rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="8"] { font-size: 2.35rem; }
+.obs-daily .obs-title[data-obs-fit="9"],
+.obs-daily .obs-readings-title[data-obs-fit="9"] { font-size: 3.7rem; }
+.obs-daily .obs-scripture[data-obs-fit="9"] { font-size: 2.75rem; }
+.obs-daily .obs-body[data-obs-fit="9"],
+.obs-daily .obs-question[data-obs-fit="9"],
+.obs-daily .obs-prayer[data-obs-fit="9"] { font-size: 1.82rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="9"] { font-size: 1.4rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="9"] { font-size: 2.5rem; }
+.obs-daily .obs-title[data-obs-fit="10"],
+.obs-daily .obs-readings-title[data-obs-fit="10"] { font-size: 3.9rem; }
+.obs-daily .obs-scripture[data-obs-fit="10"] { font-size: 2.9rem; }
+.obs-daily .obs-body[data-obs-fit="10"],
+.obs-daily .obs-question[data-obs-fit="10"],
+.obs-daily .obs-prayer[data-obs-fit="10"] { font-size: 1.9rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="10"] { font-size: 1.45rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="10"] { font-size: 2.65rem; }
+.obs-daily .obs-title[data-obs-fit="11"],
+.obs-daily .obs-readings-title[data-obs-fit="11"] { font-size: 4.05rem; }
+.obs-daily .obs-scripture[data-obs-fit="11"] { font-size: 3.05rem; }
+.obs-daily .obs-body[data-obs-fit="11"],
+.obs-daily .obs-question[data-obs-fit="11"],
+.obs-daily .obs-prayer[data-obs-fit="11"] { font-size: 1.98rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="11"] { font-size: 1.5rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="11"] { font-size: 2.8rem; }
+.obs-daily .obs-title[data-obs-fit="12"],
+.obs-daily .obs-readings-title[data-obs-fit="12"] { font-size: 4.2rem; }
+.obs-daily .obs-scripture[data-obs-fit="12"] { font-size: 3.2rem; }
+.obs-daily .obs-body[data-obs-fit="12"],
+.obs-daily .obs-question[data-obs-fit="12"],
+.obs-daily .obs-prayer[data-obs-fit="12"] { font-size: 2.06rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="12"] { font-size: 1.55rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="12"] { font-size: 2.95rem; }
+.obs-daily .obs-title[data-obs-fit="13"],
+.obs-daily .obs-readings-title[data-obs-fit="13"] { font-size: 4.35rem; }
+.obs-daily .obs-scripture[data-obs-fit="13"] { font-size: 3.35rem; }
+.obs-daily .obs-body[data-obs-fit="13"],
+.obs-daily .obs-question[data-obs-fit="13"],
+.obs-daily .obs-prayer[data-obs-fit="13"] { font-size: 2.14rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="13"] { font-size: 1.6rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="13"] { font-size: 3.1rem; }
+.obs-daily .obs-title[data-obs-fit="14"],
+.obs-daily .obs-readings-title[data-obs-fit="14"] { font-size: 4.5rem; }
+.obs-daily .obs-scripture[data-obs-fit="14"] { font-size: 3.5rem; }
+.obs-daily .obs-body[data-obs-fit="14"],
+.obs-daily .obs-question[data-obs-fit="14"],
+.obs-daily .obs-prayer[data-obs-fit="14"] { font-size: 2.22rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="14"] { font-size: 1.65rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="14"] { font-size: 3.25rem; }
+.obs-daily .obs-title[data-obs-fit="15"],
+.obs-daily .obs-readings-title[data-obs-fit="15"] { font-size: 4.65rem; }
+.obs-daily .obs-scripture[data-obs-fit="15"] { font-size: 3.65rem; }
+.obs-daily .obs-body[data-obs-fit="15"],
+.obs-daily .obs-question[data-obs-fit="15"],
+.obs-daily .obs-prayer[data-obs-fit="15"] { font-size: 2.3rem; }
+.obs-daily .obs-scripture-cite[data-obs-fit="15"] { font-size: 1.7rem; }
+.obs-daily .obs-reading-ref[data-obs-fit="15"] { font-size: 3.4rem; }
+.obs-daily .obs-title[data-obs-fit="16"],
+.obs-daily .obs-readings-title[data-obs-fit="16"] { font-size: 4.8rem; }
+.obs-daily .obs-title[data-obs-fit="17"],
+.obs-daily .obs-readings-title[data-obs-fit="17"] { font-size: 4.95rem; }
+
+.obs-daily-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1vw;
+  align-items: center;
+  padding: 0.6vh 2.4vw 1.8vh;
+}
+
+.obs-daily-steps {
+  display: flex;
+  gap: 1.1vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obs-daily-step {
+  font-family: var(--font);
+  font-size: clamp(0.9rem, 1.6vh, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.obs-daily[data-obs-card="1"] .obs-daily-step-1,
+.obs-daily[data-obs-card="2"] .obs-daily-step-2,
+.obs-daily[data-obs-card="3"] .obs-daily-step-3 {
+  color: var(--ink);
+}
+
+.obs-daily .obs-card-indicator {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.7vh, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.obs-stage[data-obs-view="world-missions"] {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+  background:
+    radial-gradient(70% 60% at 8% 0%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 58%),
+    radial-gradient(60% 50% at 100% 8%, color-mix(in srgb, var(--pathway-scripture) 28%, transparent), transparent 52%),
+    linear-gradient(180deg, var(--ground) 0%, var(--ground-end) 100%);
+}
+
+.obs-missions {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 0.7vh;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.obs-wm-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ground) 55%, var(--ground-end));
+}
+
+.obs-wm-map > .obs-kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.obs-wm-map-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.obs-wm-map-host,
+.obs-wm-map-host .obs-wm-map-svg,
+.obs-wm-world-inset .obs-wm-map-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+}
+
+.obs-wm-globe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--pathway-scripture) 16%, transparent), transparent 38%),
+    radial-gradient(circle at 50% 50%, transparent 48%, color-mix(in srgb, var(--ground-end) 62%, transparent) 100%);
+  box-shadow:
+    inset 0 0 7vh color-mix(in srgb, var(--pathway-scripture) 42%, transparent),
+    inset 0 0 18vh color-mix(in srgb, var(--ground-end) 70%, transparent);
+}
+
+.obs-wm-world-inset {
+  position: absolute;
+  top: 26.4vh;
+  right: 1.1vw;
+  z-index: 5;
+  width: 32vw;
+  height: 34vh;
+  padding: 0.35vh;
+  border: 3px solid var(--pathway-scripture);
+  border-radius: var(--radius);
+  background: var(--ground-end);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--brand) 70%, transparent),
+    0 0 3.8vh color-mix(in srgb, var(--pathway-scripture) 72%, transparent);
+  overflow: hidden;
+}
+
+.obs-missions.obs-wm-east .obs-wm-world-inset {
+  right: auto;
+  left: 1.1vw;
+}
+
+.obs-wm-close-kicker {
+  position: absolute;
+  top: 23.2vh;
+  right: 1.1vw;
+  z-index: 6;
+  box-sizing: border-box;
+  width: 32vw;
+  margin: 0;
+  padding: 0.28vh 0.6vw;
+  overflow: visible;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--heading);
+  font-size: clamp(1.25rem, 2.5vh, 1.55rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ground-end);
+  background: var(--pathway-scripture);
+}
+
+.obs-missions.obs-wm-east .obs-wm-close-kicker {
+  right: auto;
+  left: 1.1vw;
+}
+
+.obs-wm-map-ocean {
+  fill: color-mix(in srgb, var(--card) 55%, var(--ground-end));
+}
+
+.obs-wm-map-svg[data-obs-map-role="world"] .obs-wm-map-ocean { fill: url(#obs-wm-ocean-world); }
+.obs-wm-map-svg[data-obs-map-role="close"] .obs-wm-map-ocean { fill: url(#obs-wm-ocean-close); }
+.obs-wm-map-svg[data-obs-map-role="detail"] .obs-wm-map-ocean { fill: url(#obs-wm-ocean-detail); }
+
+.obs-wm-ocean-stop-core { stop-color: color-mix(in srgb, var(--card) 36%, var(--good)); }
+.obs-wm-ocean-stop-mid { stop-color: color-mix(in srgb, var(--ground) 64%, var(--card)); }
+.obs-wm-ocean-stop-edge { stop-color: var(--ground-end); }
+
+.obs-wm-close-map .obs-wm-ocean-stop-core { stop-color: color-mix(in srgb, var(--card) 48%, var(--good)); }
+.obs-wm-close-map .obs-wm-ocean-stop-mid { stop-color: color-mix(in srgb, var(--ground) 78%, var(--card)); }
+.obs-wm-close-map .obs-wm-ocean-stop-edge { stop-color: var(--ground-end); }
+
+.obs-wm-grid-line {
+  stroke: color-mix(in srgb, var(--pathway-scripture) 46%, transparent);
+  stroke-width: 0.8;
+}
+
+.obs-wm-land {
+  fill: color-mix(in srgb, var(--good) 70%, var(--card));
+  stroke: color-mix(in srgb, var(--ink) 72%, transparent);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--pathway-scripture) 42%, transparent));
+}
+
+.obs-wm-land.obs-wm-af { fill: color-mix(in srgb, var(--warn) 78%, var(--brand)); }
+.obs-wm-land.obs-wm-eu { fill: color-mix(in srgb, var(--pathway-care) 74%, var(--card)); }
+.obs-wm-land.obs-wm-as { fill: color-mix(in srgb, var(--pathway-scripture) 82%, var(--warn)); }
+.obs-wm-land.obs-wm-am { fill: color-mix(in srgb, var(--good) 78%, var(--pathway-world)); }
+.obs-wm-land.obs-wm-oc { fill: color-mix(in srgb, var(--pathway-world) 78%, var(--warn)); }
+
+.obs-wm-land.is-on,
+.obs-wm-bump {
+  fill: var(--pathway-scripture);
+  stroke: var(--white);
+  stroke-width: 2.8;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px var(--white)) drop-shadow(0 0 14px var(--pathway-scripture)) drop-shadow(0 0 28px var(--pathway-world));
+}
+
+.obs-wm-world-inset .obs-wm-land {
+  stroke: color-mix(in srgb, var(--ink) 82%, transparent);
+  stroke-width: 1.4;
+  filter: none;
+}
+
+.obs-wm-world-inset .obs-wm-land.is-on {
+  fill: var(--pathway-scripture);
+  stroke: var(--white);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 6px var(--pathway-scripture));
+}
+
+.obs-wm-detail-label {
+  fill: var(--pathway-scripture);
+  stroke: var(--ground-end);
+  stroke-width: 6px;
+  paint-order: stroke fill;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.obs-wm-detail-label-on {
+  fill: var(--ground-end);
+  stroke: var(--pathway-scripture);
+  stroke-width: 4px;
+}
+
+.obs-wm-locus {
+  fill: color-mix(in srgb, var(--pathway-scripture) 18%, transparent);
+  stroke: var(--white);
+  stroke-width: 2.6;
+}
+
+.obs-wm-beacon {
+  fill: none;
+  stroke: var(--pathway-scripture);
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: obs-wm-pulse 2.4s ease-out infinite;
+}
+
+.obs-wm-world-inset .obs-wm-beacon {
+  stroke-width: 1.3;
+}
+
+.obs-wm-beacon-b {
+  stroke: var(--brand);
+  animation-delay: 0.7s;
+}
+
+@keyframes obs-wm-pulse {
+  0% { transform: scale(0.45); opacity: 0.95; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+.obs-wm-pin-halo {
+  fill: var(--brand);
+  fill-opacity: 0.5;
+}
+
+.obs-wm-pin {
+  fill: var(--pathway-scripture);
+  stroke: var(--brand);
+  stroke-width: 1.6;
+}
+
+.obs-wm-head {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.5vw;
+  align-items: center;
+  min-width: 0;
+  padding: 0.7vh 1vw 0.4vh;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ground-end) 42%, transparent), transparent 88%);
+  box-shadow: none;
+}
+
+.obs-wm-flag-wrap {
+  display: grid;
+  place-items: center;
+  width: 26vh;
+  height: 16.5vh;
+  padding: 0.4vh;
+  border: 4px solid var(--pathway-scripture);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--ink) 88%, var(--pathway-scripture));
+  box-shadow:
+    0 0 0 2px var(--brand),
+    0 0 2.8vh color-mix(in srgb, var(--pathway-scripture) 62%, transparent);
+}
+
+.obs-wm-flag {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  border-radius: calc(var(--radius-small) - 8px);
+}
+
+.obs-wm-flag[hidden] {
+  display: none;
+}
+
+.obs-missions-id {
+  display: grid;
+  gap: 0.15vh;
+  min-width: 0;
+  padding-left: 0.35vw;
+}
+
+.obs-stage[data-obs-view="world-missions"] .obs-kicker {
+  font-size: clamp(1.5rem, 3.2vh, 1.85rem);
+  color: var(--pathway-scripture);
+}
+
+.obs-missions .obs-title {
+  font-size: clamp(3.6rem, 8.8vh, 5.2rem);
+  line-height: 0.88;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-shadow: 0 0 1.2vh var(--black), 0 0 2.6vh var(--black);
+}
+
+.obs-stage[data-obs-view="world-missions"] .obs-theme {
+  font-size: clamp(1.6rem, 3.4vh, 2rem);
+  color: var(--pathway-world);
+}
+
+.obs-wm-head-meta {
+  display: grid;
+  justify-items: end;
+  gap: 0.25vh;
+}
+
+.obs-wm-chip {
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  gap: 0.05vh;
+}
+
+.obs-wm-chip[hidden],
+.obs-wm-stat[hidden],
+.obs-wm-gauge[hidden],
+.obs-wm-bar[hidden] {
+  display: none;
+}
+
+.obs-wm-chip span,
+.obs-wm-stat span,
+.obs-wm-gauge figcaption span,
+.obs-wm-bar span {
+  font-family: var(--heading);
+  font-size: clamp(1.4rem, 2.9vh, 1.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pathway-scripture);
+}
+
+.obs-wm-chip strong,
+.obs-wm-stat strong,
+.obs-wm-bar strong {
+  font-family: var(--heading);
+  font-size: clamp(2.2rem, 5.2vh, 3.4rem);
+  line-height: 1;
+  color: var(--ground-end);
+}
+
+.obs-flag {
+  margin: 0;
+}
+
+.obs-wm-cards {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.obs-wm-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 0.7vh;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.obs-missions[data-obs-card="1"] .obs-wm-card[data-obs-card-panel="1"],
+.obs-missions[data-obs-card="2"] .obs-wm-card[data-obs-card-panel="2"],
+.obs-missions[data-obs-card="3"] .obs-wm-card[data-obs-card-panel="3"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.obs-wm-card[data-obs-card-panel="1"] {
+  align-content: end;
+  justify-items: start;
+  padding: 0 1vw 1.2vh;
+}
+
+.obs-missions.obs-wm-east .obs-wm-card[data-obs-card-panel="1"] {
+  justify-items: end;
+}
+
+.obs-wm-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7vw;
+  width: min(64vw, 58rem);
+  min-width: 0;
+}
+
+.obs-wm-stat {
+  margin: 0;
+  display: grid;
+  align-content: end;
+  gap: 0.15vh;
+  min-height: 12vh;
+  padding: 0.4vh 0.2vw 0.2vh;
+  border: 0;
+  border-top: 0.45vh solid var(--pathway-scripture);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.obs-wm-stat span {
+  color: var(--pathway-scripture);
+  text-shadow: 0 0 1.2vh var(--black);
+}
+
+.obs-wm-stat strong {
+  font-size: clamp(3.2rem, 7.4vh, 4.8rem);
+  color: var(--ink);
+  text-shadow: 0 0 1.4vh var(--black), 0 0 2.4vh color-mix(in srgb, var(--black) 80%, transparent);
+}
+
+.obs-wm-card[data-obs-card-panel="2"] {
+  grid-template-rows: auto auto auto;
+  align-content: end;
+  padding: 0 1vw 1vh;
+  background: none;
+}
+
+.obs-wm-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7vw;
+  min-height: 0;
+}
+
+.obs-wm-gauge {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8vw;
+  min-height: 16vh;
+  padding: 0.45vh 0.7vw;
+  border: 0;
+  border-top: 0.4vh solid var(--pathway-scripture);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.obs-wm-dial {
+  width: 16.5vh;
+  height: 16.5vh;
+  display: block;
+}
+
+.obs-wm-dial-core {
+  fill: color-mix(in srgb, var(--ground-end) 82%, var(--black));
+  stroke: color-mix(in srgb, var(--pathway-scripture) 55%, transparent);
+  stroke-width: 2;
+}
+
+.obs-wm-dial-wedge {
+  fill: none;
+  stroke: var(--pathway-world);
+  stroke-width: 36;
+  stroke-linecap: butt;
+}
+
+.obs-wm-dial-wedge-gold {
+  stroke: var(--pathway-scripture);
+}
+
+.obs-wm-dial-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ground-end) 70%, var(--black));
+  stroke-width: 16;
+}
+
+.obs-wm-dial-fill {
+  fill: none;
+  stroke: var(--pathway-world);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.obs-wm-dial-fill-gold {
+  stroke: var(--pathway-scripture);
+}
+
+.obs-wm-gauge figcaption {
+  display: grid;
+  gap: 0.25vh;
+  min-width: 0;
+}
+
+.obs-wm-gauge figcaption span,
+.obs-wm-bar span {
+  color: var(--pathway-scripture);
+  text-shadow: 0 0 1.1vh var(--black);
+}
+
+.obs-wm-gauge figcaption strong {
+  font-family: var(--heading);
+  font-size: clamp(3rem, 7.2vh, 4.6rem);
+  line-height: 0.9;
+  color: var(--ink);
+  text-shadow: 0 0 1.4vh var(--black);
+}
+
+.obs-wm-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55vh 0.6vw;
+  min-height: 0;
+}
+
+.obs-wm-bar {
+  display: grid;
+  align-content: center;
+  gap: 0.3vh;
+  min-height: 9vh;
+  padding: 0.55vh 0.65vw;
+  border: 0;
+  border-top: 0.35vh solid var(--pathway-world);
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+.obs-wm-bar span,
+.obs-wm-bar strong {
+  color: var(--ink);
+  text-shadow: 0 0 1.1vh var(--black);
+}
+
+.obs-wm-bar-svg {
+  width: 100%;
+  height: 3.4vh;
+  display: block;
+}
+
+.obs-wm-bars:has(.obs-wm-bar[data-obs-metric="persecution"][hidden]):has(.obs-wm-bar[data-obs-metric="bible"][hidden]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.obs-wm-bar-track {
+  fill: color-mix(in srgb, var(--ground-end) 78%, var(--black));
+}
+
+.obs-wm-bar-fill {
+  fill: var(--pathway-world);
+}
+
+.obs-wm-bar-fill-gold {
+  fill: var(--pathway-scripture);
+}
+
+.obs-wm-card[data-obs-card-panel="3"] {
+  align-content: end;
+  align-items: end;
+  justify-items: stretch;
+  padding: 0 1vw 1.2vh;
+  background: linear-gradient(180deg, transparent 0%, transparent 62%, color-mix(in srgb, var(--ground-end) 82%, transparent) 74%, color-mix(in srgb, var(--ground-end) 94%, transparent) 100%);
+}
+
+.obs-missions.obs-wm-east .obs-wm-card[data-obs-card-panel="3"] {
+  justify-items: stretch;
+}
+
+.obs-wm-card[data-obs-card-panel="3"]:has(.obs-missions-summary[hidden]),
+.obs-wm-card[data-obs-card-panel="3"]:has(.obs-missions-prayers[hidden]) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.obs-missions-summary,
+.obs-missions-prayers {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.45vh;
+}
+
+.obs-missions-summary[hidden],
+.obs-missions-prayers[hidden] {
+  display: none;
+}
+
+.obs-summary {
+  margin: 0;
+  padding: 0.4vh 0.2vw;
+  border-top: 0.4vh solid var(--pathway-scripture);
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(2.2rem, 4.6vh, 3rem);
+  line-height: 1.16;
+  overflow: hidden;
+  color: var(--ink);
+  text-shadow: 0 0 1.2vh var(--black);
+}
+
+.obs-prayers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7vw;
+  overflow: hidden;
+  counter-reset: obs-prayer;
+}
+
+.obs-prayers li {
+  counter-increment: obs-prayer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.25vh 0.7vw;
+  align-content: start;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 0.35vh 0.2vw 0.2vh;
+  border: 0;
+  border-top: 0.45vh solid var(--pathway-scripture);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: clamp(2rem, 4.2vh, 2.5rem);
+  line-height: 1.18;
+  color: var(--white);
+  text-shadow: 0 0 0.8vh var(--black), 0 0.2vh 1.4vh var(--black);
+}
+
+.obs-prayers li::before {
+  content: counter(obs-prayer);
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 5.8vh;
+  height: 5.8vh;
+  border-radius: var(--circle);
+  background: var(--pathway-scripture);
+  color: var(--ground-end);
+  font-family: var(--heading);
+  font-size: clamp(2rem, 4vh, 2.6rem);
+  font-weight: 600;
+}
+
+.obs-prayers li strong {
+  font-family: var(--heading);
+  font-size: clamp(2.35rem, 4.5vh, 3rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pathway-scripture);
+  text-shadow: 0 0 1.1vh var(--black);
+}
+
+.obs-prayers li span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(2rem, 4.2vh, 2.5rem);
+  line-height: 1.18;
+  color: var(--white);
+}
+
+.obs-stage[data-obs-view="world-missions"] .obs-card-indicator {
+  position: static;
+  font-size: clamp(1.4rem, 2.9vh, 1.75rem);
+  color: var(--pathway-scripture);
+}
+
+.obs-wm-progress {
+  position: relative;
+  z-index: 3;
+  height: 0.7vh;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  overflow: hidden;
+}
+
+.obs-wm-progress span {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--pathway-scripture), var(--good));
+}
+
+.obs-missions[data-obs-card="2"] .obs-wm-progress span {
+  width: 66.666%;
+}
+
+.obs-missions[data-obs-card="3"] .obs-wm-progress span {
+  width: 100%;
+}
+
+.obs-theme[hidden] {
+  display: none;
+}
+
+/* Keep overlay type thin after view-specific size rules. */
+body[data-page="obs"] .obs-kicker,
+body[data-page="obs"] .obs-devotion-label,
+body[data-page="obs"] .obs-badge,
+body[data-page="obs"] .obs-reading-label,
+body[data-page="obs"] .obs-daily-show,
+body[data-page="obs"] .obs-wx-radar-label,
+body[data-page="obs"] .obs-wx-gauge-label,
+body[data-page="obs"] .obs-forecast-name,
+body[data-page="obs"] .obs-wm-chip span,
+body[data-page="obs"] .obs-wm-stat span,
+body[data-page="obs"] .obs-wm-gauge figcaption span,
+body[data-page="obs"] .obs-wm-bar span,
+body[data-page="obs"] .obs-prayers li strong {
+  font-weight: 500;
+}
+
+body[data-page="obs"] .obs-title,
+body[data-page="obs"] .obs-readings-title,
+body[data-page="obs"] .obs-temp,
+body[data-page="obs"] .obs-reading-ref,
+body[data-page="obs"] .obs-wm-chip strong,
+body[data-page="obs"] .obs-wm-stat strong,
+body[data-page="obs"] .obs-wm-bar strong,
+body[data-page="obs"] .obs-wm-gauge figcaption strong {
+  font-weight: 600;
+}
+
+body[data-page="obs"] .obs-scripture,
+body[data-page="obs"] .obs-scripture-cite,
+body[data-page="obs"] .obs-body,
+body[data-page="obs"] .obs-question,
+body[data-page="obs"] .obs-prayer,
+body[data-page="obs"] .obs-meta,
+body[data-page="obs"] .obs-theme,
+body[data-page="obs"] .obs-condition,
+body[data-page="obs"] .obs-wx-hilow,
+body[data-page="obs"] .obs-forecast-temps,
+body[data-page="obs"] .obs-forecast-cond,
+body[data-page="obs"] .obs-forecast-precip,
+body[data-page="obs"] .obs-wx-chart-temp,
+body[data-page="obs"] .obs-wx-chart-hour,
+body[data-page="obs"] .obs-wx-chart-pop,
+body[data-page="obs"] .obs-wx-sun-time,
+body[data-page="obs"] .obs-wx-sun-time strong,
+body[data-page="obs"] .obs-wx-gauge strong,
+body[data-page="obs"] .obs-prayers li,
+body[data-page="obs"] .obs-nation-summary {
+  font-weight: 400;
+}
+
+body[data-page="obs"] .obs-daily .obs-title,
+body[data-page="obs"] .obs-daily .obs-readings-title,
+body[data-page="obs"] .obs-daily .obs-reading-ref {
+  font-weight: 500;
+}
