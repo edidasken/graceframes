@@ -14,6 +14,7 @@ Hosted landing and live pages from this repository (`index.html`, `landing.html`
 | `A Simple Invitation - end card 9x16.png` | Vertical (1080×1920) end card for the release *A Simple Invitation*. |
 | `design-tokens.css` | Colors, fonts, weights, canvas sizes, and overlay tokens as CSS custom properties. |
 | `obs-overlays.css` | The stylesheet that draws the live OBS browser-source overlays. Load `design-tokens.css` before it. |
+| `promo-catalog/` | Public catalog of the work, plus briefs for the longer promo slide video, the new overnight show assets, a fresh original replacement invitation, and one prompt for the assistant doing that work. |
 
 ### Reference frames
 
