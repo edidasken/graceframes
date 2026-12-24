@@ -53,7 +53,7 @@ A shorter cut of about 60 to 90 seconds can be made from the same slides: openin
 
 - Match the existing graceframes look: the reference frames, `design-tokens.css`, and the clean slides in `generated/slides/`.
 - Dark broadcast background, crimson accents, gold highlights where the reference frames use them.
-- Header with STRONGER BY GRACE (white / red) and FREQUENT SUSPICION (white FREQUENT, red SUSPICION); www.strongerbygrace.com in the footer.
+- Headerless videos: Do not put a header bar on these videos. No STRONGER BY GRACE or FREQUENT SUSPICION header across the top of the frame.
 - Large, clean, thinner type (Barlow Condensed headings, Inter body, Georgia for Scripture). Never heavy, rubber-stamp bold.
 - Highly graphical and full frame: illustrations, icons, maps, gauges, atmospheric night skies. Fill the whole canvas. No plain text walls or bare tables.
 - Keep text short and readable on a phone and on a TV.

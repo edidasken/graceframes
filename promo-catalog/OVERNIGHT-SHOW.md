@@ -29,7 +29,7 @@ Use the current scenes as the starting list. Match or refresh each one in the ne
 | Testimony / music | 1920×1080 | Frame for FrequentSuspicion songs and artwork. Song artwork stays still. |
 | Break Time and Be Right Back | 1920×1080 | Intermission cards. |
 | Overnight title cards | 1920×1080 | Optional cards such as "Overnight Prayer," "Night Watch," or a Scripture card for the late hours. |
-| Shared header and footer | 1920×1080 | STRONGER BY GRACE upper left, FREQUENT SUSPICION upper right, www.strongerbygrace.com lower right. |
+| Headerless videos | 1920×1080 | Do not put a header bar on new videos. No STRONGER BY GRACE or FREQUENT SUSPICION header across the top of the frame. |
 | Vertical promos | 1080×1920 | Optional Shorts or social cards announcing the overnight show. |
 
 Frames have transparent areas wherever live content goes (camera, scrolling or rotating sources), so the frame can sit over that content.
