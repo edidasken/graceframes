@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Afghanistan Prayer Watch Slideshow — NYE 2027</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0a0b0d;
+  }
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms ease;
+    will-change: opacity;
+  }
+  .slide.active {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage" aria-label="Afghanistan Prayer Watch Slideshow">
+    <img class="slide active" src="slide-01-entering-2027.png" alt="Afghanistan entering 2027 at 11:30 AM PT" />
+    <img class="slide" src="slide-02-bible-access-score.png" alt="Bible access restrictions score 94.47 out of 100" />
+    <img class="slide" src="slide-03-population-and-shortage.png" alt="Population ~43.8M and 58 of 58 unreached people groups" />
+    <img class="slide" src="slide-04-how-to-pray.png" alt="Afghanistan prayer watch focus points" />
+    <img class="slide" src="slide-05-closing-watch.png" alt="Lord, remember Afghanistan in 2027" />
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const params = new URLSearchParams(window.location.search);
+    const durationSec = Math.max(4, Number(params.get('duration')) || 12);
+    const paused = params.get('paused') === '1';
+    let idx = Math.max(0, Math.min(slides.length - 1, Number(params.get('index')) || 0));
+
+    function show(next) {
+      idx = ((next % slides.length) + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+
+    show(idx);
+
+    if (!paused) {
+      setInterval(() => show(idx + 1), durationSec * 1000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    document.getElementById('stage').addEventListener('click', () => show(idx + 1));
+  </script>
+</body>
+</html>

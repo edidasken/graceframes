@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Global New Year Weather Flashes — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #c8d2d2;
+    --soft: rgba(245, 245, 242, 0.72);
+    --brand: #831D16;
+    --crimson: #c43025;
+    --gold: #ffe7a3;
+    --gold-line: rgba(255, 231, 163, 0.32);
+    --glass: rgba(12, 16, 24, 0.66);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  body.has-bg {
+    background:
+      radial-gradient(ellipse 62% 50% at 22% 24%, rgba(131, 29, 22, 0.38), transparent 65%),
+      radial-gradient(ellipse 52% 44% at 82% 76%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 22, 0.72), rgba(8, 10, 14, 0.88)),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+
+  /* ── Default Card Layout (Center, safe inside nye-2026-theme-frame.html) ── */
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 152px 120px 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    width: 100%;
+    max-width: 1420px;
+    border-radius: 32px;
+    padding: 52px 66px;
+    background: var(--glass);
+    border: 1.5px solid var(--gold-line);
+    backdrop-filter: blur(24px) saturate(145%);
+    box-shadow:
+      0 26px 70px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 231, 163, 0.24);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card.spotlight {
+    border-color: rgba(196, 48, 37, 0.62);
+    background: linear-gradient(145deg, rgba(64, 18, 18, 0.72) 0%, rgba(12, 16, 24, 0.76) 100%);
+  }
+  .card.fading {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .eyebrow-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .badge {
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(131, 29, 22, 0.46);
+    border: 1px solid rgba(255, 231, 163, 0.34);
+    white-space: nowrap;
+  }
+  .badge.live-2027 {
+    background: rgba(255, 231, 163, 0.18);
+    border-color: rgba(255, 231, 163, 0.62);
+    color: var(--gold);
+  }
+  .pt-time {
+    font-size: 21px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .main-grid.no-weather {
+    grid-template-columns: 1fr;
+  }
+  .city-name {
+    font-family: var(--heading);
+    font-size: 112px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 0.94;
+  }
+  .country-line {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+  .clock-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .local-clock {
+    font-family: var(--heading);
+    font-size: 62px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .local-meta {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .ny-countdown-wrap {
+    margin-top: 20px;
+  }
+  .ny-countdown-label {
+    font-size: 20px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ny-countdown {
+    font-family: var(--heading);
+    font-size: 74px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .ny-countdown.is-live {
+    color: var(--gold);
+    text-shadow: 0 0 28px rgba(255, 231, 163, 0.42);
+  }
+  .weather-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 34px 36px;
+    border-radius: 26px;
+    background: rgba(8, 12, 18, 0.56);
+    border: 1px solid rgba(255, 231, 163, 0.22);
+  }
+  .weather-box[hidden] {
+    display: none;
+  }
+  .wx-icon {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 10px;
+  }
+  .temp-main {
+    font-family: var(--heading);
+    font-size: 98px;
+    font-weight: 400;
+    line-height: 0.96;
+    color: var(--ink);
+  }
+  .temp-alt {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--gold);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+  .condition {
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .metrics {
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 20px;
+    color: var(--soft);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(200, 210, 210, 0.78);
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .dot.active {
+    width: 24px;
+    background: var(--gold);
+  }
+
+  /* ── Compact Lower-Corner Chip Mode (?layout=chip) ── */
+  body.layout-chip .stage {
+    padding: 0;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  body.layout-chip .card {
+    position: absolute;
+    right: 48px;
+    bottom: 120px;
+    width: auto;
+    min-width: 620px;
+    max-width: 860px;
+    border-radius: 26px;
+    padding: 22px 30px;
+  }
+  body.layout-chip .top-row {
+    margin-bottom: 10px;
+    flex-wrap: nowrap;
+  }
+  body.layout-chip .eyebrow-group {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  body.layout-chip .badge {
+    font-size: 20px;
+    padding: 6px 16px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  body.layout-chip .pt-time {
+    display: none;
+  }
+  body.layout-chip .main-grid {
+    grid-template-columns: 1fr auto;
+    gap: 28px;
+  }
+  body.layout-chip .main-grid.no-weather {
+    grid-template-columns: 1fr;
+  }
+  body.layout-chip .city-name { font-size: 56px; }
+  body.layout-chip .country-line { font-size: 21px; margin-top: 2px; }
+  body.layout-chip .clock-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 14px;
+  }
+  body.layout-chip .local-clock { font-size: 34px; }
+  body.layout-chip .local-meta { font-size: 20px; }
+  body.layout-chip .ny-countdown-wrap { margin-top: 6px; }
+  body.layout-chip .ny-countdown-label { display: none; }
+  body.layout-chip .ny-countdown { font-size: 32px; }
+  body.layout-chip .weather-box {
+    padding: 14px 22px;
+    border-radius: 18px;
+  }
+  body.layout-chip .wx-icon { width: 44px; height: 44px; margin-bottom: 2px; }
+  body.layout-chip .temp-main { font-size: 48px; }
+  body.layout-chip .temp-alt { font-size: 20px; }
+  body.layout-chip .condition { font-size: 20px; margin-top: 2px; }
+  body.layout-chip .metrics,
+  body.layout-chip .footer-meta { display: none; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card spotlight" id="card">
+      <div class="top-row">
+        <div class="eyebrow-group">
+          <span class="badge" id="city-badge">Spotlight Country</span>
+          <span class="badge live-2027" id="ny-status" hidden>Welcome to 2027!</span>
+        </div>
+        <div class="pt-time" id="pt-window">Enters 2027 · 11:30 AM PT</div>
+      </div>
+
+      <div class="main-grid no-weather" id="main-grid">
+        <div>
+          <div class="city-name" id="city-name">Kabul</div>
+          <div class="country-line" id="country-name">Afghanistan · AFT (UTC+4:30)</div>
+          <div class="clock-row">
+            <div class="local-clock" id="local-clock">--:--:--</div>
+            <div class="local-meta" id="local-date">Loading local time…</div>
+          </div>
+          <div class="ny-countdown-wrap">
+            <div class="ny-countdown-label" id="ny-countdown-label">Countdown to 2027</div>
+            <div class="ny-countdown" id="ny-countdown">--:--:--</div>
+          </div>
+        </div>
+
+        <div class="weather-box" id="weather-box" hidden>
+          <div class="wx-icon" id="wx-icon"></div>
+          <div class="temp-main" id="temp-main">--°</div>
+          <div class="temp-alt" id="temp-alt">--°C</div>
+          <div class="condition" id="condition"></div>
+          <div class="metrics">
+            <span id="wind">Wind --</span>
+            <span>·</span>
+            <span id="humidity">Humidity --%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>Live Weather · Rolling New Year’s Watch</span>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Kabul pinned #1 as Spotlight Country, then rolling New Year's celebration cities worldwide.
+const CITIES = [
+  {
+    name: "Kabul",
+    country: "Afghanistan",
+    tz: "Asia/Kabul",
+    tzLabel: "AFT (UTC+4:30)",
+    offset: "+04:30",
+    lat: 34.5553,
+    lng: 69.2075,
+    entersPT: "11:30 AM PT · Dec 31",
+    badge: "Spotlight Country: Afghanistan",
+    spotlight: true,
+  },
+  {
+    name: "Sydney",
+    country: "Australia",
+    tz: "Australia/Sydney",
+    tzLabel: "AEDT (UTC+11)",
+    offset: "+11:00",
+    lat: -33.8688,
+    lng: 151.2093,
+    entersPT: "5:00 AM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Tokyo",
+    country: "Japan",
+    tz: "Asia/Tokyo",
+    tzLabel: "JST (UTC+9)",
+    offset: "+09:00",
+    lat: 35.6762,
+    lng: 139.6503,
+    entersPT: "7:00 AM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Manila",
+    country: "Philippines",
+    tz: "Asia/Manila",
+    tzLabel: "PHT (UTC+8)",
+    offset: "+08:00",
+    lat: 14.5995,
+    lng: 120.9842,
+    entersPT: "8:00 AM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Bangkok",
+    country: "Thailand",
+    tz: "Asia/Bangkok",
+    tzLabel: "ICT (UTC+7)",
+    offset: "+07:00",
+    lat: 13.7563,
+    lng: 100.5018,
+    entersPT: "9:00 AM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "New Delhi",
+    country: "India",
+    tz: "Asia/Kolkata",
+    tzLabel: "IST (UTC+5:30)",
+    offset: "+05:30",
+    lat: 28.6139,
+    lng: 77.2090,
+    entersPT: "10:30 AM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Dubai",
+    country: "United Arab Emirates",
+    tz: "Asia/Dubai",
+    tzLabel: "GST (UTC+4)",
+    offset: "+04:00",
+    lat: 25.2048,
+    lng: 55.2708,
+    entersPT: "12:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Jerusalem",
+    country: "Israel",
+    tz: "Asia/Jerusalem",
+    tzLabel: "IST (UTC+2)",
+    offset: "+02:00",
+    lat: 31.7683,
+    lng: 35.2137,
+    entersPT: "2:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Paris",
+    country: "France",
+    tz: "Europe/Paris",
+    tzLabel: "CET (UTC+1)",
+    offset: "+01:00",
+    lat: 48.8566,
+    lng: 2.3522,
+    entersPT: "3:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "London",
+    country: "United Kingdom",
+    tz: "Europe/London",
+    tzLabel: "GMT (UTC+0)",
+    offset: "+00:00",
+    lat: 51.5072,
+    lng: -0.1276,
+    entersPT: "4:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "São Paulo",
+    country: "Brazil",
+    tz: "America/Sao_Paulo",
+    tzLabel: "BRT (UTC-3)",
+    offset: "-03:00",
+    lat: -23.5505,
+    lng: -46.6333,
+    entersPT: "7:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "New York",
+    country: "United States",
+    tz: "America/New_York",
+    tzLabel: "EST (UTC-5)",
+    offset: "-05:00",
+    lat: 40.7128,
+    lng: -74.0060,
+    entersPT: "9:00 PM PT · Dec 31",
+    badge: "Global New Year Watch",
+  },
+  {
+    name: "Los Angeles",
+    country: "United States",
+    tz: "America/Los_Angeles",
+    tzLabel: "PST (UTC-8)",
+    offset: "-08:00",
+    lat: 34.0522,
+    lng: -118.2437,
+    entersPT: "12:00 AM PT · Jan 1",
+    badge: "Pacific Midnight Finale",
+  },
+];
+
+const params = new URLSearchParams(window.location.search);
+const layout = params.get("layout") === "chip" ? "chip" : "card";
+const intervalMs = Math.max(3000, parseInt(params.get("interval") || "8000", 10));
+const startIdx = parseInt(params.get("index") || "0", 10);
+const isStatic = params.get("static") === "1";
+const showBg = params.get("bg") === "1";
+const unit = (params.get("unit") || "both").toUpperCase();
+
+if (layout === "chip") document.body.classList.add("layout-chip");
+if (showBg) document.body.classList.add("has-bg");
+
+const weatherCache = new Array(CITIES.length).fill(null);
+
+function wmoToInfo(code, isDay) {
+  if (code === 0) return { label: isDay ? "Clear Sky" : "Clear Night", icon: isDay ? "sun" : "moon" };
+  if (code === 1 || code === 2) return { label: "Partly Cloudy", icon: isDay ? "partly" : "moon" };
+  if (code === 3) return { label: "Overcast", icon: "cloud" };
+  if (code === 45 || code === 48) return { label: "Fog", icon: "cloud" };
+  if (code >= 51 && code <= 67) return { label: "Rain", icon: "rain" };
+  if (code >= 71 && code <= 77) return { label: "Snow", icon: "snow" };
+  if (code >= 80 && code <= 82) return { label: "Rain Showers", icon: "rain" };
+  if (code >= 85 && code <= 86) return { label: "Snow Showers", icon: "snow" };
+  if (code >= 95) return { label: "Thunderstorm", icon: "rain" };
+  return { label: "Clear", icon: isDay ? "sun" : "moon" };
+}
+
+function iconSvg(kind) {
+  const stroke = "#ffe7a3";
+  if (kind === "sun") {
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="32" cy="32" r="11" fill="rgba(255,231,163,0.18)"/>
+      <path d="M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5"/>
+    </svg>`;
+  }
+  if (kind === "moon") {
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 38a16 16 0 0 1-18-22 18 18 0 1 0 18 22z" fill="rgba(255,231,163,0.14)"/>
+    </svg>`;
+  }
+  if (kind === "partly") {
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="8" fill="rgba(255,231,163,0.16)"/>
+      <path d="M22 46h24a9 9 0 0 0 1-17.9A12 12 0 0 0 24 27a8 8 0 0 0-2 19z" fill="rgba(255,255,255,0.08)" stroke="#f5f5f2"/>
+    </svg>`;
+  }
+  if (kind === "rain") {
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="#f5f5f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 36h28a9 9 0 0 0 1-17.9A12 12 0 0 0 24 17a8 8 0 0 0-6 19z" fill="rgba(255,255,255,0.08)"/>
+      <path d="M24 44l-3 8M34 44l-3 8M44 44l-3 8" stroke="${stroke}"/>
+    </svg>`;
+  }
+  if (kind === "snow") {
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="#f5f5f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 36h28a9 9 0 0 0 1-17.9A12 12 0 0 0 24 17a8 8 0 0 0-6 19z" fill="rgba(255,255,255,0.08)"/>
+      <circle cx="24" cy="46" r="2.2" fill="${stroke}" stroke="none"/>
+      <circle cx="34" cy="50" r="2.2" fill="${stroke}" stroke="none"/>
+      <circle cx="44" cy="46" r="2.2" fill="${stroke}" stroke="none"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 64 64" fill="none" stroke="#f5f5f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 44h32a10 10 0 0 0 1-19.9A13 13 0 0 0 24 22a9 9 0 0 0-8 22z" fill="rgba(255,255,255,0.08)"/>
+  </svg>`;
+}
+
+let retryTimer = null;
+let hasAnyWeather = false;
+
+async function fetchWeatherAll() {
+  if (retryTimer) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+  try {
+    const lats = CITIES.map((c) => c.lat).join(",");
+    const lngs = CITIES.map((c) => c.lng).join(",");
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : [data];
+    let got = 0;
+    list.forEach((item, i) => {
+      if (item && item.current && i < CITIES.length) {
+        weatherCache[i] = item.current;
+        got++;
+      }
+    });
+    if (got === 0) throw new Error("Empty weather payload");
+    hasAnyWeather = true;
+    renderWeather(currentIdx);
+  } catch (err) {
+    console.warn("Weather fetch failed:", err);
+    renderWeather(currentIdx);
+    if (!hasAnyWeather) {
+      retryTimer = setTimeout(fetchWeatherAll, 25000);
+    }
+  }
+}
+
+const card = document.getElementById("card");
+const mainGrid = document.getElementById("main-grid");
+const weatherBox = document.getElementById("weather-box");
+const cityBadge = document.getElementById("city-badge");
+const nyStatus = document.getElementById("ny-status");
+const nyCountdownLabel = document.getElementById("ny-countdown-label");
+const nyCountdown = document.getElementById("ny-countdown");
+const ptWindow = document.getElementById("pt-window");
+const cityName = document.getElementById("city-name");
+const countryName = document.getElementById("country-name");
+const localClock = document.getElementById("local-clock");
+const localDate = document.getElementById("local-date");
+const wxIcon = document.getElementById("wx-icon");
+const tempMain = document.getElementById("temp-main");
+const tempAlt = document.getElementById("temp-alt");
+const condition = document.getElementById("condition");
+const windEl = document.getElementById("wind");
+const humidityEl = document.getElementById("humidity");
+const dotsEl = document.getElementById("dots");
+
+// Build indicator dots
+CITIES.forEach((_, i) => {
+  const d = document.createElement("span");
+  d.className = "dot" + (i === 0 ? " active" : "");
+  dotsEl.appendChild(d);
+});
+
+let currentIdx = ((startIdx % CITIES.length) + CITIES.length) % CITIES.length;
+
+function renderWeather(i) {
+  const wx = weatherCache[i];
+  if (!wx) {
+    weatherBox.hidden = true;
+    mainGrid.classList.add("no-weather");
+    return;
+  }
+  weatherBox.hidden = false;
+  mainGrid.classList.remove("no-weather");
+  const f = Math.round(wx.temperature_2m);
+  const c = Math.round(((wx.temperature_2m - 32) * 5) / 9);
+  const info = wmoToInfo(wx.weather_code, wx.is_day === 1);
+  wxIcon.innerHTML = iconSvg(info.icon);
+  if (unit === "C") {
+    tempMain.textContent = `${c}°C`;
+    tempAlt.textContent = `${f}°F`;
+  } else {
+    tempMain.textContent = `${f}°F`;
+    tempAlt.textContent = `${c}°C`;
+  }
+  condition.textContent = info.label;
+  windEl.textContent = `Wind ${Math.round(wx.wind_speed_10m)} mph`;
+  humidityEl.textContent = `Humidity ${Math.round(wx.relative_humidity_2m)}%`;
+}
+
+function updateClock(i) {
+  const c = CITIES[i];
+  const now = new Date();
+  const timeFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: c.tz,
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+  const dateFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: c.tz,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+  localClock.textContent = timeFmt.format(now);
+  localDate.textContent = dateFmt.format(now);
+  const targetMs = new Date(`2027-01-01T00:00:00${c.offset}`).getTime();
+  const diff = targetMs - now.getTime();
+  if (diff <= 0) {
+    nyStatus.textContent = "Welcome to 2027!";
+    nyStatus.classList.add("live-2027");
+    nyStatus.hidden = false;
+    nyCountdownLabel.textContent = "New Year Status";
+    nyCountdown.textContent = "Welcome to 2027!";
+    nyCountdown.classList.add("is-live");
+  } else {
+    const totalSec = Math.floor(diff / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    nyStatus.hidden = true;
+    nyStatus.classList.remove("live-2027");
+    nyCountdownLabel.textContent = "2027 in";
+    const formatted = d > 0
+      ? `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`
+      : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    nyCountdown.textContent = layout === "chip" ? `2027 in ${formatted}` : formatted;
+    nyCountdown.classList.remove("is-live");
+  }
+}
+
+function renderCity(i) {
+  const c = CITIES[i];
+  card.classList.toggle("spotlight", Boolean(c.spotlight));
+  cityBadge.textContent = c.badge;
+  ptWindow.textContent = `Enters 2027 · ${c.entersPT}`;
+  cityName.textContent = c.name;
+  countryName.textContent = `${c.country} · ${c.tzLabel}`;
+  Array.from(dotsEl.children).forEach((el, idx) => {
+    el.classList.toggle("active", idx === i);
+  });
+  renderWeather(i);
+  updateClock(i);
+}
+
+renderCity(currentIdx);
+fetchWeatherAll();
+setInterval(fetchWeatherAll, 10 * 60 * 1000);
+setInterval(() => updateClock(currentIdx), 1000);
+
+if (!isStatic) {
+  setInterval(() => {
+    card.classList.add("fading");
+    setTimeout(() => {
+      currentIdx = (currentIdx + 1) % CITIES.length;
+      renderCity(currentIdx);
+      card.classList.remove("fading");
+    }, 560);
+  }, intervalMs);
+}
+</script>
+</body>
+</html>

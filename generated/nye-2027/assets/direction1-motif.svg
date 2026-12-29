@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+  <defs>
+    <radialGradient id="horizonGlow" cx="50%" cy="66%" r="52%">
+      <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#c47a3b" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="fruitGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#d44b40" />
+      <stop offset="48%" stop-color="#831D16" />
+      <stop offset="100%" stop-color="#360907" />
+    </radialGradient>
+    <radialGradient id="leafGrad" cx="30%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#5d2320" />
+      <stop offset="65%" stop-color="#2c1214" />
+      <stop offset="100%" stop-color="#14090b" />
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="bigGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle warm golden horizon bloom -->
+  <ellipse cx="960" cy="700" rx="920" ry="300" fill="url(#horizonGlow)" />
+
+  <!-- Curved planetary horizon arc -->
+  <path d="M-80 735 Q960 595 2000 735" stroke="#ffe7a3" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Faint world map grid arcs -->
+  <g stroke="#ffe7a3" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 800 Q960 660 1920 800" />
+    <path d="M0 890 Q960 760 1920 890" />
+    <path d="M0 985 Q960 880 1920 985" />
+    <path d="M240 1080 Q430 820 580 680" />
+    <path d="M620 1080 Q730 820 790 660" />
+    <path d="M960 1080 L960 650" />
+    <path d="M1300 1080 Q1190 820 1130 660" />
+    <path d="M1680 1080 Q1490 820 1340 680" />
+  </g>
+
+  <!-- Faint world map continent silhouettes & golden lights -->
+  <g fill="#ffe7a3" fill-opacity="0.06" stroke="#ffe7a3" stroke-opacity="0.14" stroke-width="1">
+    <!-- North America -->
+    <path d="M210 770 L280 738 L370 726 L440 742 L475 776 L442 820 L405 846 L390 888 L345 872 L310 830 L255 812 Z" />
+    <!-- South America -->
+    <path d="M415 896 L480 906 L538 948 L518 1006 L468 1054 L430 1018 L420 956 Z" />
+    <!-- Europe -->
+    <path d="M840 728 L930 714 L1018 724 L1026 760 L968 784 L895 790 L842 768 Z" />
+    <!-- Africa -->
+    <path d="M845 810 L965 802 L1052 840 L1076 912 L1015 998 L948 1012 L902 952 L855 882 Z" />
+    <!-- Asia / Middle East -->
+    <path d="M1035 724 L1185 712 L1340 724 L1475 752 L1520 792 L1445 838 L1358 848 L1288 886 L1212 868 L1132 826 L1044 804 Z" />
+    <!-- Australia -->
+    <path d="M1480 946 L1595 940 L1665 980 L1642 1030 L1525 1028 L1485 992 Z" />
+  </g>
+
+  <!-- Glowing city / prayer light nodes across the globe -->
+  <g filter="url(#softGlow)" fill="#ffe7a3">
+    <!-- Americas -->
+    <circle cx="290" cy="792" r="2.2" opacity="0.5" /><circle cx="348" cy="784" r="2.6" opacity="0.58" />
+    <circle cx="408" cy="774" r="3.0" opacity="0.72" /><circle cx="432" cy="792" r="2.4" opacity="0.62" />
+    <circle cx="468" cy="952" r="2.2" opacity="0.48" /><circle cx="508" cy="974" r="2.6" opacity="0.55" />
+    <!-- Europe -->
+    <circle cx="888" cy="752" r="2.5" opacity="0.62" /><circle cx="928" cy="744" r="2.8" opacity="0.65" />
+    <circle cx="968" cy="758" r="2.4" opacity="0.58" /><circle cx="998" cy="748" r="2.0" opacity="0.45" />
+    <!-- Africa -->
+    <circle cx="955" cy="836" r="2.0" opacity="0.46" /><circle cx="905" cy="874" r="2.2" opacity="0.48" />
+    <circle cx="1018" cy="890" r="2.4" opacity="0.52" /><circle cx="968" cy="976" r="2.2" opacity="0.46" />
+    <!-- Middle East / Afghanistan spotlight node -->
+    <circle cx="1116" cy="792" r="2.8" opacity="0.68" /><circle cx="1178" cy="778" r="2.6" opacity="0.64" />
+    <circle cx="1216" cy="772" r="4.0" fill="#ffd98a" opacity="0.92" filter="url(#bigGlow)" />
+    <!-- South & East Asia -->
+    <circle cx="1256" cy="818" r="2.8" opacity="0.64" /><circle cx="1312" cy="828" r="2.2" opacity="0.5" />
+    <circle cx="1396" cy="788" r="2.8" opacity="0.6" /><circle cx="1456" cy="782" r="3.0" opacity="0.66" />
+    <circle cx="1428" cy="842" r="2.2" opacity="0.48" />
+    <!-- Australia -->
+    <circle cx="1618" cy="1008" r="2.4" opacity="0.54" /><circle cx="1552" cy="1006" r="1.8" opacity="0.4" />
+  </g>
+
+  <!-- Subtle seed-planting arc from North America to Afghanistan -->
+  <path d="M408 774 Q812 590 1216 772" stroke="#ffe7a3" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="6 8" />
+
+  <!-- Subtle crimson orchard branch sweeping from top-left edge (stays clear of center text) -->
+  <g opacity="0.62">
+    <!-- Main branch & twigs -->
+    <path d="M-24 220 C70 175, 165 112, 265 92 C355 74, 430 62, 515 74" stroke="#3a1714" stroke-width="10" stroke-linecap="round" />
+    <path d="M-24 220 C70 175, 165 112, 265 92 C355 74, 430 62, 515 74" stroke="#5b2520" stroke-width="3" stroke-linecap="round" />
+    <path d="M120 156 C105 225, 118 282, 148 338" stroke="#381613" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M238 98 C258 148, 298 182, 344 202" stroke="#381613" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M352 78 C382 110, 422 134, 466 138" stroke="#381613" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Dark orchard leaves -->
+    <g fill="url(#leafGrad)" stroke="#6d2a25" stroke-opacity="0.4" stroke-width="0.9">
+      <path d="M88 158 C56 122, 62 72, 108 58 C126 98, 120 136, 88 158 Z" />
+      <path d="M172 122 C164 70, 198 34, 242 38 C238 82, 212 112, 172 122 Z" />
+      <path d="M268 88 C294 42, 344 28, 382 48 C354 84, 314 96, 268 88 Z" />
+      <path d="M402 68 C438 38, 488 38, 520 64 C484 86, 442 86, 402 68 Z" />
+      <path d="M114 236 C68 232, 38 262, 42 298 C82 294, 108 272, 114 236 Z" />
+      <path d="M134 294 C168 282, 206 300, 218 334 C180 344, 148 326, 134 294 Z" />
+      <path d="M294 166 C324 148, 366 154, 388 182 C356 202, 316 196, 294 166 Z" />
+      <path d="M428 126 C462 118, 498 134, 514 164 C480 174, 446 158, 428 126 Z" />
+    </g>
+
+    <!-- Crimson pomegranate fruits -->
+    <g>
+      <circle cx="96" cy="202" r="24" fill="url(#fruitGrad)" />
+      <path d="M90 225 L94 233 L98 226 L102 233 L106 225" fill="#4f120e" />
+      <circle cx="152" cy="186" r="28" fill="url(#fruitGrad)" />
+      <path d="M145 213 L149 221 L153 214 L157 221 L161 213" fill="#4f120e" />
+      <circle cx="244" cy="154" r="30" fill="url(#fruitGrad)" />
+      <path d="M236 183 L240 192 L245 184 L250 192 L254 183" fill="#4f120e" />
+      <circle cx="128" cy="306" r="22" fill="url(#fruitGrad)" />
+      <path d="M122 327 L126 334 L130 328 L134 334 L137 327" fill="#4f120e" />
+      <circle cx="344" cy="128" r="23" fill="url(#fruitGrad)" />
+      <path d="M338 150 L342 157 L346 151 L350 157 L353 150" fill="#4f120e" />
+      <circle cx="426" cy="112" r="19" fill="url(#fruitGrad)" />
+      <path d="M421 130 L424 136 L427 131 L430 136 L433 130" fill="#4f120e" />
+    </g>
+
+    <!-- Delicate highlight glints on fruit -->
+    <g fill="#ffb09f" fill-opacity="0.28">
+      <ellipse cx="87" cy="193" rx="6" ry="9" transform="rotate(-24 87 193)" />
+      <ellipse cx="141" cy="175" rx="7" ry="11" transform="rotate(-24 141 175)" />
+      <ellipse cx="232" cy="142" rx="8" ry="12" transform="rotate(-24 232 142)" />
+      <ellipse cx="120" cy="298" rx="5" ry="8" transform="rotate(-24 120 298)" />
+      <ellipse cx="336" cy="120" rx="6" ry="9" transform="rotate(-24 336 120)" />
+    </g>
+  </g>
+</svg>

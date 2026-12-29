@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>NYE 2026 Primary Theme Frame — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #d0d7dc;
+    --brand: #831D16;
+    --crimson: #b82920;
+    --gold: #ffe7a3;
+    --gold-soft: rgba(255, 231, 163, 0.38);
+    --brand-soft: rgba(131, 29, 22, 0.48);
+    --glass-bg: rgba(12, 16, 24, 0.48);
+    --glass-border: rgba(255, 231, 163, 0.24);
+    --body: 'Inter', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  .frame {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  /* Subtle razor-thin glowing crimson-to-gold perimeter rim (no heavy bars) */
+  .rim {
+    position: absolute;
+    inset: 14px;
+    border-radius: 26px;
+    padding: 2px;
+    background: linear-gradient(
+      135deg,
+      rgba(131, 29, 22, 0.92) 0%,
+      rgba(255, 231, 163, 0.72) 28%,
+      rgba(131, 29, 22, 0.28) 52%,
+      rgba(255, 231, 163, 0.65) 78%,
+      rgba(131, 29, 22, 0.92) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-shadow:
+      0 0 24px rgba(131, 29, 22, 0.35),
+      inset 0 0 24px rgba(255, 231, 163, 0.14);
+    animation: rimBreath 10s ease-in-out infinite;
+  }
+
+  @keyframes rimBreath {
+    0%, 100% { opacity: 0.78; filter: brightness(0.95); }
+    50% { opacity: 1; filter: brightness(1.18); }
+  }
+
+  /* Soft atmospheric edge vignette so floating badges stay crisp over any video */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 46% 18% at 14% 4%, rgba(131, 29, 22, 0.28), transparent 72%),
+      radial-gradient(ellipse 42% 16% at 86% 4%, rgba(255, 210, 125, 0.16), transparent 72%),
+      radial-gradient(ellipse 38% 12% at 50% 99%, rgba(8, 10, 16, 0.42), transparent 70%);
+  }
+
+  /* Floating top corner glass logo badges */
+  .top-row {
+    position: absolute;
+    top: 32px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 231, 163, 0.28);
+  }
+  .logo-sbg,
+  .logo-fs {
+    height: 82px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+  }
+
+  .pill {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(131, 29, 22, 0.52), rgba(14, 18, 28, 0.62));
+    border: 1px solid var(--gold-soft);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 231, 163, 0.26);
+    white-space: nowrap;
+  }
+
+  /* Minimal floating bottom corner pills (no full-width footer bar) */
+  .bottom-row {
+    position: absolute;
+    bottom: 30px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-pill {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: rgba(10, 14, 22, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px) saturate(135%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  }
+  .footer-url {
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    border-color: rgba(255, 231, 163, 0.26);
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="vignette"></div>
+    <div class="rim"></div>
+
+    <div class="top-row">
+      <div class="logo-badge">
+        <img class="logo-sbg" src="assets/stronger-by-grace-wordmark.png" alt="Stronger by Grace" />
+      </div>
+      <div class="pill" id="header-pill">New Year’s Eve 2026 · Live Broadcast</div>
+      <div class="logo-badge">
+        <img class="logo-fs" src="assets/frequent-suspicion-wordmark.png" alt="FrequentSuspicion" />
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <span class="footer-pill" id="footer-left">Stronger by Grace · New Year’s Eve 2026</span>
+      <span class="footer-pill footer-url">www.strongerbygrace.com</span>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pill = params.get('pill');
+    const footer = params.get('footer');
+    if (pill !== null) {
+      const el = document.getElementById('header-pill');
+      if (pill === '') el.style.visibility = 'hidden';
+      else el.textContent = pill;
+    }
+    if (footer !== null) {
+      document.getElementById('footer-left').textContent = footer;
+    }
+  </script>
+</body>
+</html>

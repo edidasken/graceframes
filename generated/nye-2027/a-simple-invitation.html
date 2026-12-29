@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>A Simple Invitation — FrequentSuspicion · Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #d0d7dc;
+    --soft: rgba(245, 245, 242, 0.78);
+    --brand: #831D16;
+    --crimson: #c43025;
+    --gold: #ffe7a3;
+    --gold-line: rgba(255, 231, 163, 0.34);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --scripture: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0a0b0d;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  .canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background:
+      linear-gradient(90deg, rgba(8, 10, 15, 0.86) 0%, rgba(8, 10, 15, 0.62) 44%, rgba(8, 10, 15, 0.16) 76%, rgba(8, 10, 15, 0.24) 100%),
+      linear-gradient(180deg, rgba(8, 10, 15, 0.38) 0%, rgba(8, 10, 15, 0.08) 45%, rgba(8, 10, 15, 0.56) 100%),
+      url('assets/simple-invitation-sheep.jpg') center/cover no-repeat;
+  }
+  /* Headerless & footerless safe zone inside nye-2026-theme-frame.html */
+  .safe {
+    position: absolute;
+    top: 156px;
+    left: 88px;
+    right: 88px;
+    bottom: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .panel {
+    max-width: 780px;
+    padding: 40px 46px;
+    border-radius: 30px;
+    background: rgba(10, 14, 22, 0.56);
+    border: 1px solid rgba(255, 231, 163, 0.26);
+    backdrop-filter: blur(18px) saturate(135%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 231, 163, 0.20);
+  }
+  .eyebrow {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(131, 29, 22, 0.48);
+    border: 1px solid var(--gold-line);
+    margin-bottom: 22px;
+  }
+  .title {
+    font-family: var(--heading);
+    font-size: 108px;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+  }
+  .title span { color: var(--gold); }
+  .lead {
+    font-size: 25px;
+    font-weight: 300;
+    color: var(--soft);
+    line-height: 1.48;
+    margin-top: 22px;
+  }
+  .scripture-box {
+    margin-top: 28px;
+    padding: 22px 26px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 16px 16px 0;
+    background: rgba(131, 29, 22, 0.22);
+  }
+  .verse {
+    font-family: var(--scripture);
+    font-size: 27px;
+    font-style: italic;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .ref {
+    margin-top: 8px;
+    font-family: var(--heading);
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .pill {
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(12, 16, 24, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .pill.gold {
+    border-color: var(--gold-line);
+    color: var(--gold);
+  }
+  .credit {
+    margin-top: 22px;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="safe">
+      <div class="panel">
+        <div class="eyebrow">Featured Release · December 25, 2026</div>
+        <h1 class="title">A Simple<br /><span>Invitation</span></h1>
+        <p class="lead">No matter how far you feel from the flock, Jesus still calls you by name. Come as you are into 2027.</p>
+        <div class="scripture-box">
+          <div class="verse">“My sheep hear my voice, and I know them, and they follow me.”</div>
+          <div class="ref">John 10:27 (ESV)</div>
+        </div>
+        <div class="meta-row">
+          <span class="pill gold">www.strongerbygrace.com/invitation</span>
+          <span class="pill">SBG Records</span>
+        </div>
+        <div class="credit">FrequentSuspicion · Greg Granger, songwriter · YouTube · Spotify · Apple Music</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
