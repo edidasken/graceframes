@@ -15,55 +15,81 @@
     font-family: 'Inter', -apple-system, sans-serif;
     color: #f5f5f2;
   }
-  /* Positioned cleanly inside bottom-left safe zone above outer frame pill */
   .chip {
     position: absolute;
-    left: 60px;
-    bottom: 228px;
+    left: 48px;
+    top: 156px;
     display: inline-flex;
     align-items: center;
     gap: 20px;
     padding: 18px 32px;
     border-radius: 999px;
-    background: rgba(12, 16, 24, 0.72);
-    border: 1px solid rgba(255, 231, 163, 0.32);
-    backdrop-filter: blur(20px) saturate(140%);
+    background: #0c1018;
+    border: 1px solid rgba(255, 231, 163, 0.42);
     box-shadow:
-      0 12px 32px rgba(0, 0, 0, 0.48),
+      0 12px 32px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(255, 231, 163, 0.24);
+    max-width: 760px;
   }
-  .chip.pos-right {
-    left: auto;
-    right: 60px;
+  .chip.compact {
+    gap: 10px;
+    padding: 8px 14px;
+    max-width: 280px;
+  }
+  .chip.bar {
+    gap: 10px;
+    padding: 4px 14px;
+    max-width: 800px;
+    height: 30px;
   }
   .eq {
     display: flex;
     align-items: flex-end;
     gap: 4px;
     height: 24px;
+    flex: 0 0 auto;
   }
+  .chip.compact .eq,
+  .chip.bar .eq { height: 16px; gap: 3px; }
   .eq span {
     width: 4px;
     border-radius: 2px;
     background: linear-gradient(180deg, #ffe7a3, #c1121f);
     animation: bounce 1.2s ease-in-out infinite;
   }
+  .chip.compact .eq span,
+  .chip.bar .eq span { width: 3px; }
   .eq span:nth-child(1) { height: 10px; animation-delay: 0s; }
   .eq span:nth-child(2) { height: 22px; animation-delay: 0.22s; }
   .eq span:nth-child(3) { height: 14px; animation-delay: 0.44s; }
+  .chip.compact .eq span:nth-child(1),
+  .chip.bar .eq span:nth-child(1) { height: 7px; }
+  .chip.compact .eq span:nth-child(2),
+  .chip.bar .eq span:nth-child(2) { height: 14px; }
+  .chip.compact .eq span:nth-child(3),
+  .chip.bar .eq span:nth-child(3) { height: 10px; }
   @keyframes bounce {
     0%, 100% { transform: scaleY(0.5); }
     50% { transform: scaleY(1); }
   }
-  .meta { display: flex; flex-direction: column; gap: 3px; }
+  .meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .chip.bar .meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
   .tag-row { display: flex; align-items: center; gap: 10px; }
+  .chip.bar .tag-row { gap: 8px; }
   .label {
     font-size: 20px;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #ffe7a3;
+    white-space: nowrap;
   }
+  .chip.compact .label,
+  .chip.bar .label { font-size: 13px; letter-spacing: 0.08em; }
   .cat {
     font-size: 20px;
     font-weight: 500;
@@ -71,27 +97,40 @@
     text-transform: uppercase;
     padding: 3px 14px;
     border-radius: 999px;
-    background: rgba(131, 29, 22, 0.62);
+    background: #831d16;
     border: 1px solid rgba(255, 231, 163, 0.3);
     color: #f5f5f2;
     white-space: nowrap;
   }
+  .chip.compact .cat,
+  .chip.bar .cat { font-size: 12px; padding: 1px 8px; }
+  .chip.compact .cat { display: none; }
   .title {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 40px;
     font-weight: 400;
     letter-spacing: 0.03em;
     line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .chip.compact .title { font-size: 22px; }
+  .chip.bar .title { font-size: 20px; line-height: 1; }
   .artist {
     font-size: 20px;
     color: #c8d0d6;
     letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .chip.compact .artist,
+  .chip.bar .artist { display: none; }
 </style>
 </head>
 <body>
-  <div class="chip">
+  <div class="chip" id="chip">
     <div class="eq"><span></span><span></span><span></span></div>
     <div class="meta">
       <div class="tag-row">
@@ -104,7 +143,7 @@
   </div>
 <script>
   const p = new URLSearchParams(location.search);
-  if (p.get('pos') === 'right') document.querySelector('.chip').classList.add('pos-right');
+  const chip = document.getElementById('chip');
   const titleEl = document.getElementById('title');
   const catEl = document.getElementById('cat');
   const artistEl = document.getElementById('artist');
@@ -112,20 +151,82 @@
   if (p.get('tag')) catEl.textContent = p.get('tag');
   if (p.get('artist')) artistEl.textContent = p.get('artist');
 
+  let scene = p.get('scene') || '';
+  let machine = p.get('machine') || '';
+
+  function sceneKey(name) {
+    return String(name || '').trim();
+  }
+
+  function slotFor(name, host) {
+    const s = sceneKey(name);
+    if (s.indexOf('05 ') === 0 || s.indexOf('13 ') === 0) {
+      return { mode: 'bar', top: 958, gapLeft: 500, gapRight: 1330 };
+    }
+    if (s.indexOf('03 ') === 0) {
+      return { mode: 'compact', left: 556, top: 168, maxWidth: 280 };
+    }
+    if (s.indexOf('06 ') === 0) {
+      return { mode: 'full', left: 620, top: 156 };
+    }
+    if (s.indexOf('07 ') === 0) {
+      return { mode: 'compact', left: 28, top: 318, maxWidth: 248 };
+    }
+    if (s.indexOf('08 ') === 0) {
+      return { mode: 'full', right: 48, top: 196 };
+    }
+    if (s.indexOf('10 ') === 0) {
+      return { mode: 'bar', top: 966, gapLeft: 520, gapRight: 1400 };
+    }
+    if (s.indexOf('12 ') === 0) {
+      if (host === 'coco') return { mode: 'full', left: 48, top: 156 };
+      return { mode: 'full', right: 48, top: 156 };
+    }
+    if (s.indexOf('02 ') === 0 || s.indexOf('09 ') === 0) {
+      return { mode: 'full', left: 48, bottom: 96 };
+    }
+    return { mode: 'full', right: 48, top: 156 };
+  }
+
+  function applySlot() {
+    const slot = slotFor(scene, machine);
+    chip.className = 'chip' + (slot.mode === 'full' ? '' : ' ' + slot.mode);
+    chip.style.left = 'auto';
+    chip.style.right = 'auto';
+    chip.style.top = 'auto';
+    chip.style.bottom = 'auto';
+    chip.style.maxWidth = slot.maxWidth ? slot.maxWidth + 'px' : '';
+    if (slot.gapLeft != null) {
+      chip.style.top = slot.top + 'px';
+      chip.style.left = slot.gapLeft + 'px';
+      const width = Math.min(chip.offsetWidth || 420, slot.gapRight - slot.gapLeft);
+      const left = slot.gapLeft + Math.max(0, (slot.gapRight - slot.gapLeft - width) / 2);
+      chip.style.left = Math.round(left) + 'px';
+      return;
+    }
+    if (slot.left != null) chip.style.left = slot.left + 'px';
+    if (slot.right != null) chip.style.right = slot.right + 'px';
+    if (slot.top != null) chip.style.top = slot.top + 'px';
+    if (slot.bottom != null) chip.style.bottom = slot.bottom + 'px';
+  }
+
   const feed = p.get('feed') || 'now-playing.json';
   async function refresh() {
-    if (p.get('title')) return;
     try {
       const res = await fetch(feed, { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
-      if (data.title) titleEl.textContent = data.title;
-      if (data.tag) catEl.textContent = data.tag;
-      if (data.artist) artistEl.textContent = data.artist;
+      if (!p.get('title') && data.title) titleEl.textContent = data.title;
+      if (!p.get('tag') && data.tag) catEl.textContent = data.tag;
+      if (!p.get('artist') && data.artist) artistEl.textContent = data.artist;
+      if (!p.get('scene') && data.scene) scene = data.scene;
+      if (!p.get('machine') && data.machine) machine = data.machine;
+      applySlot();
     } catch (err) {
       /* keep last readable title if the feed blips */
     }
   }
+  applySlot();
   refresh();
   setInterval(refresh, 1000);
 </script>

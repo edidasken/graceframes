@@ -18,7 +18,7 @@ Master folder for the **Stronger by Grace** / **FrequentSuspicion** NYE 2026 bro
 
 | File | Type | Purpose |
 | --- | --- | --- |
-| `nye-2026-theme-frame.html` / `.png` | `1920×1080` HTML/PNG | Master transparent outer frame (`82px` cross-in-O corner badges, glowing crimson-to-gold rim, bottom pills; no flat bars). |
+| `nye-2026-theme-frame.html` / `.png` | `1920×1080` HTML/PNG | Master transparent outer frame (`82px` cross-in-O corner badges, glowing crimson-to-gold rim, bottom pills; no flat bars). On Gospel Coding and Break Time the corner logos shrink so they sit above the editor tab bar. |
 | `a-simple-invitation.html` / `.png` | `1920×1080` HTML/PNG | **`02 - Release Promo`** & feature page for *A Simple Invitation* (Dec 25, 2026) with custom Jesus calling the black sheep artwork (`assets/simple-invitation-sheep.jpg`), John 10:27 (ESV), and credit to Greg Granger, songwriter. |
 | `countdown-kabul-to-pacific.html` | `1920×1080` HTML | Headerless live OBS Browser Source counting down to Kabul (AFT, 11:30 AM PT) and Pacific Time (12:00 AM PT). |
 | `global-weather-flashes.html` | `1920×1080` HTML | Live full-page weather flash Browser Source rotating through Kabul (#1 Spotlight) + 12 rolling New Year’s cities worldwide with local clocks, large 2027 countdown, °F/°C, wind & humidity. Hides the weather box and retries within 25s if a fetch fails. Params: `?layout=card|chip`, `?interval=8000`, `?unit=both|C`, `?bg=0|1`, `?index=0`. |
@@ -26,7 +26,7 @@ Master folder for the **Stronger by Grace** / **FrequentSuspicion** NYE 2026 bro
 | `seeds-planted-watered.html` / `.png` | `1920×1080` HTML/PNG | Headerless two-column frosted glass Gospel card (Direction 1 motif) anchored with 1 Corinthians 10:31 (ESV). Supports `?bg=0` for layering over `nations-reached-globe.html`. |
 | `apologetics-flip-cards.html` | `1920×1080` HTML | Transparent animated 3D horizontal flip card Browser Source (question front with no numbers, enlarged answer + ESV anchor back held 14s by default). Params: `?front=7000`, `?back=14000`, `?index=` (or `?start=`), `?bg=1`, `?side=back`, `?static=1`. |
 | `midnight-neon-rim.html` | `1920×1080` HTML | Transparent 10s scrolling crimson/gold/neon escalation rim. Banner is off by default (`?banner=1` enables it). Params: `?mode=calm|build|midnight|auto`, `?at=ISO`, `?settle=25000`, `?banner=1`. |
-| `now-playing-chip.html` | `1920×1080` HTML | Frosted dark-glass corner music pill (`20px+` text, positioned 120px above bottom, no lyrics). Polls `now-playing.json` for the song actually playing, and still accepts `?title=`, `?tag=`, `?artist=`. |
+| `now-playing-chip.html` | `1920×1080` HTML | Opaque music pill that moves with the current scene so it stays off text, faces, and key artwork. Gospel Coding uses a one-line pill in the editor status bar. Polls `now-playing.json` (`title`, `tag`, `artist`, `scene`, `machine`) and still accepts `?title=`, `?tag=`, `?artist=`, `?scene=`. |
 | `milestone-afghanistan-2027.html` / `.png` | `1920×1080` HTML/PNG | 11:30 AM PT milestone card — *Afghanistan Enters 2027 (AFT)* with John 1:5 (ESV). |
 | `milestone-pacific-2027.html` / `.png` | `1920×1080` HTML/PNG | 12:00 AM PT milestone card — *Happy New Year 2027 (Pacific Time)* with Lamentations 3:22–23 (ESV). |
 | `cta-stronger-by-grace.html` / `.png` | `1920×1080` HTML/PNG | Subtle CTA card pointing to `www.strongerbygrace.com` (Daily Bible, Prayer, World Missions). |

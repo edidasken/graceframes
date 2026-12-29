@@ -104,6 +104,22 @@
     display: block;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
   }
+  /* Gospel Coding / Break Time: keep corner logos above the editor tab bar. */
+  .top-row.coding-safe {
+    top: 18px;
+  }
+  .top-row.coding-safe .logo-badge {
+    padding: 4px 12px;
+    border-radius: 14px;
+  }
+  .top-row.coding-safe .logo-sbg,
+  .top-row.coding-safe .logo-fs {
+    height: 46px;
+  }
+  .top-row.coding-safe .pill {
+    font-size: 16px;
+    padding: 6px 16px;
+  }
 
   .pill {
     font-size: 20px;
@@ -157,7 +173,7 @@
     <div class="vignette"></div>
     <div class="rim"></div>
 
-    <div class="top-row">
+    <div class="top-row" id="top-row">
       <div class="logo-badge">
         <img class="logo-sbg" src="assets/stronger-by-grace-wordmark.png" alt="Stronger by Grace" />
       </div>
@@ -184,6 +200,29 @@
     if (footer !== null) {
       document.getElementById('footer-left').textContent = footer;
     }
+
+    const topRow = document.getElementById('top-row');
+    let scene = params.get('scene') || '';
+    function applyScene() {
+      const coding = scene.indexOf('05 ') === 0 || scene.indexOf('13 ') === 0;
+      topRow.classList.toggle('coding-safe', coding);
+    }
+    async function refreshScene() {
+      if (params.get('scene')) {
+        applyScene();
+        return;
+      }
+      try {
+        const res = await fetch('now-playing.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.scene) scene = data.scene;
+        applyScene();
+      } catch (err) {}
+    }
+    applyScene();
+    refreshScene();
+    setInterval(refreshScene, 1000);
   </script>
 </body>
 </html>
