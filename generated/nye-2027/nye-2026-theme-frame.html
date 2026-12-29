@@ -177,7 +177,7 @@
       <div class="logo-badge">
         <img class="logo-sbg" src="assets/stronger-by-grace-wordmark.png" alt="Stronger by Grace" />
       </div>
-      <div class="pill" id="header-pill">New Year’s Eve 2026 · Live Broadcast</div>
+      <div class="pill" id="header-pill">Countdown to 2027 - Live Broadcast</div>
       <div class="logo-badge">
         <img class="logo-fs" src="assets/frequent-suspicion-wordmark.png" alt="FrequentSuspicion" />
       </div>
@@ -192,11 +192,29 @@
     const params = new URLSearchParams(window.location.search);
     const pill = params.get('pill');
     const footer = params.get('footer');
-    if (pill !== null) {
-      const el = document.getElementById('header-pill');
-      if (pill === '') el.style.visibility = 'hidden';
-      else el.textContent = pill;
+    const NYE_LABEL = 'New Year’s Eve 2026 · Live Broadcast';
+    const COUNTDOWN_LABEL = 'Countdown to 2027 - Live Broadcast';
+    // 12:00 AM PT on December 31, 2026 (Pacific Standard Time, UTC-8).
+    const NYE_START_MS = Date.parse('2026-12-31T00:00:00-08:00');
+    function scheduledPillLabel() {
+      return Date.now() >= NYE_START_MS ? NYE_LABEL : COUNTDOWN_LABEL;
     }
+    function applyHeaderPill() {
+      const el = document.getElementById('header-pill');
+      if (!el) return;
+      if (pill !== null) {
+        if (pill === '') el.style.visibility = 'hidden';
+        else {
+          el.style.visibility = '';
+          el.textContent = pill;
+        }
+        return;
+      }
+      el.style.visibility = '';
+      el.textContent = scheduledPillLabel();
+    }
+    applyHeaderPill();
+    setInterval(applyHeaderPill, 1000);
     if (footer !== null) {
       document.getElementById('footer-left').textContent = footer;
     }
