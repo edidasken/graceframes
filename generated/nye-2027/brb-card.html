@@ -53,7 +53,21 @@
       <div class="card">
         <div class="eyebrow"><span class="pulse-dot"></span>One Moment</div>
         <div class="title">Be Right Back</div>
-        <p class="sub">Pause, pray, and stay with us — New Year’s Eve 2026 continues shortly.</p>
+        <p class="sub" id="brb-sub">Pause, pray, and stay with us — Countdown to 2027 continues shortly.</p>
+  <script>
+    const NYE_START_MS = Date.parse('2026-12-31T00:00:00-08:00');
+    const HNY_START_MS = Date.parse('2027-01-01T00:00:00-08:00');
+    function applyBrbCopy() {
+      const el = document.getElementById('brb-sub');
+      if (!el) return;
+      const now = Date.now();
+      if (now >= HNY_START_MS) el.textContent = 'Pause, pray, and stay with us — Happy New Year 2027 continues shortly.';
+      else if (now >= NYE_START_MS) el.textContent = 'Pause, pray, and stay with us — New Year’s Eve 2026 continues shortly.';
+      else el.textContent = 'Pause, pray, and stay with us — Countdown to 2027 continues shortly.';
+    }
+    applyBrbCopy();
+    setInterval(applyBrbCopy, 1000);
+  </script>
       </div>
     </div>
   </div>

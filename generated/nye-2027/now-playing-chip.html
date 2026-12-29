@@ -179,7 +179,13 @@
       return { mode: 'compact', left: 548, top: 188, maxWidth: 280 };
     }
     if (s.indexOf('07 ') === 0) {
-      return { mode: 'compact', left: 36, top: 268, maxWidth: 260 };
+      return { mode: 'compact', left: 36, top: 188, maxWidth: 240 };
+    }
+    if (s.indexOf('16 ') === 0) {
+      return { mode: 'full', right: 48, top: 156 };
+    }
+    if (s.indexOf('17 ') === 0 || s.toLowerCase().indexOf('weather flash') !== -1) {
+      return { mode: 'compact', right: 48, top: 188, maxWidth: 280 };
     }
     // Testimony credit, tracker titles, scripture, and nativity titles sit under the standard spot.
     if (s.indexOf('08 ') === 0) {

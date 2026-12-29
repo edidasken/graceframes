@@ -184,7 +184,7 @@
     </div>
 
     <div class="bottom-row">
-      <span class="footer-pill" id="footer-left">Stronger by Grace · New Year’s Eve 2026</span>
+      <span class="footer-pill" id="footer-left">Stronger by Grace · Countdown to 2027</span>
       <span class="footer-pill footer-url">www.strongerbygrace.com</span>
     </div>
   </div>
@@ -194,10 +194,32 @@
     const footer = params.get('footer');
     const NYE_LABEL = 'New Year’s Eve 2026 · Live Broadcast';
     const COUNTDOWN_LABEL = 'Countdown to 2027 - Live Broadcast';
-    // 12:00 AM PT on December 31, 2026 (Pacific Standard Time, UTC-8).
+    const HNY_LABEL = 'Happy New Year 2027 · Live Broadcast';
+    const COUNTDOWN_FOOTER = 'Stronger by Grace · Countdown to 2027';
+    const NYE_FOOTER = 'Stronger by Grace · New Year’s Eve 2026';
+    const HNY_FOOTER = 'Stronger by Grace · Happy New Year 2027';
+    // 12:00 AM PT December 31, 2026 and 12:00 AM PT January 1, 2027.
     const NYE_START_MS = Date.parse('2026-12-31T00:00:00-08:00');
+    const HNY_START_MS = Date.parse('2027-01-01T00:00:00-08:00');
+    const forcedPhase = params.get('phase');
+    function showPhase() {
+      if (forcedPhase === 'countdown' || forcedPhase === 'nye' || forcedPhase === 'hny') return forcedPhase;
+      const now = Date.now();
+      if (now >= HNY_START_MS) return 'hny';
+      if (now >= NYE_START_MS) return 'nye';
+      return 'countdown';
+    }
     function scheduledPillLabel() {
-      return Date.now() >= NYE_START_MS ? NYE_LABEL : COUNTDOWN_LABEL;
+      const phase = showPhase();
+      if (phase === 'hny') return HNY_LABEL;
+      if (phase === 'nye') return NYE_LABEL;
+      return COUNTDOWN_LABEL;
+    }
+    function scheduledFooterLabel() {
+      const phase = showPhase();
+      if (phase === 'hny') return HNY_FOOTER;
+      if (phase === 'nye') return NYE_FOOTER;
+      return COUNTDOWN_FOOTER;
     }
     function applyHeaderPill() {
       const el = document.getElementById('header-pill');
@@ -213,11 +235,28 @@
       el.style.visibility = '';
       el.textContent = scheduledPillLabel();
     }
-    applyHeaderPill();
-    setInterval(applyHeaderPill, 1000);
-    if (footer !== null) {
-      document.getElementById('footer-left').textContent = footer;
+    function applyFooter() {
+      const el = document.getElementById('footer-left');
+      if (!el) return;
+      if (footer !== null) {
+        el.textContent = footer;
+        return;
+      }
+      el.textContent = scheduledFooterLabel();
     }
+    function applyJan1Frame() {
+      if (showPhase() !== 'hny') return;
+      if (location.pathname.indexOf('jan-1-2027-theme-frame.html') !== -1) return;
+      const next = new URL('jan-1-2027-theme-frame.html', location.href);
+      params.forEach((value, key) => next.searchParams.set(key, value));
+      location.replace(next.toString());
+    }
+    applyJan1Frame();
+    applyHeaderPill();
+    applyFooter();
+    setInterval(applyHeaderPill, 1000);
+    setInterval(applyFooter, 1000);
+    setInterval(applyJan1Frame, 1000);
 
     const topRow = document.getElementById('top-row');
     let scene = params.get('scene') || '';
