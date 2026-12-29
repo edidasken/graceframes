@@ -47,6 +47,7 @@ class ServerSourceTests(unittest.TestCase):
         self.assertIn("self._ensure_ws()", src)
         self.assertNotIn("ws.close()", src.split("def refresh", 1)[1].split("def _ensure_ws", 1)[0])
         self.assertIn("time.sleep(1.0)", src)
+        self.assertIn("request_queue_size = 256", src)
 
 
 if __name__ == "__main__":

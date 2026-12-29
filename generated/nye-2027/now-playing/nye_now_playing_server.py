@@ -228,6 +228,8 @@ def main() -> None:
             return super().do_GET()
 
     httpd = ThreadingHTTPServer((args.bind, args.port), Handler)
+    # Default backlog of 5 drops concurrent OBS browser-source image requests.
+    httpd.request_queue_size = 256
     httpd.serve_forever()
 
 
