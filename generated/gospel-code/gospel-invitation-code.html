@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>invitation.gospel.ts — Stronger by Grace</title>
+  <style>
+    :root {
+      --bg-window: #0a0c10;
+      --bg-chrome: #11151c;
+      --bg-editor: #0d1117;
+      --bg-line-hl: rgba(193, 18, 31, 0.12);
+      --border: #1f2630;
+      --text: #f5f5f2;
+      --muted: #8b949e;
+      --gutter: #484f58;
+      --kw: #ff6b72;       /* crimson-coral keywords */
+      --fn: #79c0ff;       /* soft blue functions/types */
+      --prop: #7ee787;     /* mint properties */
+      --str: #ffe7a3;      /* warm gold strings */
+      --scripture: #f4c66b;/* golden ESV scripture */
+      --num: #d2a8ff;      /* lavender numbers/refs */
+      --op: #bdc9c9;       /* punctuation */
+      --accent: #c1121f;   /* brand crimson */
+      --added: #3fb950;    /* git diff added */
+      --modified: #d29922; /* git diff modified */
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      background: var(--bg-editor);
+      color: var(--text);
+      font-family: "SF Mono", "Menlo", "Monaco", "JetBrains Mono", "Cascadia Code", monospace;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Full-height code canvas (for tall PNG capture + smooth ffmpeg scroll).
+       Side margins 72px keep code inside the 64-80px safe band.
+       Top/bottom safe area (140 / 170) is applied by the 1920x1080 compositor. */
+    .editor-surface {
+      width: 1920px;
+      background: var(--bg-editor);
+      padding: 28px 72px 48px 72px;
+      line-height: 1.55;
+      font-size: 28px;
+      letter-spacing: 0.01em;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: flex-start;
+      min-height: 44px;
+      padding: 0 8px 0 0;
+      border-radius: 4px;
+      position: relative;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-line.hl {
+      background: var(--bg-line-hl);
+    }
+    .ln {
+      width: 72px;
+      flex: 0 0 72px;
+      text-align: right;
+      padding-right: 16px;
+      color: var(--gutter);
+      user-select: none;
+      font-size: 22px;
+      line-height: 44px;
+    }
+    .diff {
+      width: 5px;
+      flex: 0 0 5px;
+      align-self: stretch;
+      margin-right: 18px;
+      border-radius: 2px;
+    }
+    .diff.add { background: var(--added); }
+    .diff.mod { background: var(--modified); }
+    .diff.red { background: var(--accent); }
+    .code {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .kw { color: var(--kw); font-weight: 600; }
+    .fn { color: var(--fn); }
+    .prop { color: var(--prop); }
+    .str { color: var(--str); }
+    .scr { color: var(--scripture); font-style: italic; }
+    .num { color: var(--num); }
+    .op { color: var(--op); }
+    .cmt { color: var(--muted); font-style: italic; }
+    .tag { color: var(--kw); }
+
+    .cursor {
+      display: inline-block;
+      width: 13px;
+      height: 30px;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      margin-left: 3px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const LINES = [
+      { diff: '', text: `<span class="cmt">/**</span>` },
+      { diff: '', text: `<span class="cmt"> * ══════════════════════════════════════════════════════════════════</span>` },
+      { diff: '', text: `<span class="cmt"> *  STRONGER BY GRACE  ·  How to Know Jesus Christ | The Gospel</span>` },
+      { diff: '', text: `<span class="cmt"> *  Source: https://strongerbygrace.com/invitation/</span>` },
+      { diff: '', text: `<span class="cmt"> *  Scripture: ESV (verbatim)</span>` },
+      { diff: '', text: `<span class="cmt"> * ══════════════════════════════════════════════════════════════════</span>` },
+      { diff: '', text: `<span class="cmt"> */</span>` },
+      { diff: '', text: `` },
+      { diff: 'add', text: `<span class="kw">import</span> <span class="op">{</span> <span class="fn">JesusChrist</span><span class="op">,</span> <span class="fn">Gospel</span><span class="op">,</span> <span class="fn">Grace</span> <span class="op">}</span> <span class="kw">from</span> <span class="str">"scripture/esv"</span><span class="op">;</span>` },
+      { diff: 'add', text: `<span class="kw">import</span> <span class="op">{</span> <span class="fn">Colossians</span><span class="op">,</span> <span class="fn">Matthew</span><span class="op">,</span> <span class="fn">John</span><span class="op">,</span> <span class="fn">Romans</span><span class="op">,</span> <span class="fn">Ephesians</span> <span class="op">}</span> <span class="kw">from</span> <span class="str">"@bible/esv"</span><span class="op">;</span>` },
+      { diff: '', text: `` },
+      { diff: 'red', hl: true, text: `<span class="kw">export const</span> <span class="fn">invitation</span> <span class="op">= {</span>` },
+      { diff: 'red', text: `  <span class="prop">kicker</span><span class="op">:</span> <span class="str">"Jesus Christ · the Gospel · your response"</span><span class="op">,</span>` },
+      { diff: 'red', text: `  <span class="prop">heading</span><span class="op">:</span> <span class="str">"You’re Invited."</span><span class="op">,</span>` },
+      { diff: 'red', text: `  <span class="prop">lede</span><span class="op">:</span> <span class="str">"Meet Jesus. Learn what He has done. Decide what it means to trust and follow Him."</span><span class="op">,</span>` },
+      { diff: 'red', text: `  <span class="prop">summary</span><span class="op">:</span> <span class="str">"The Christian faith begins with Jesus Christ: the Son of God who became human, died for sinners, rose from the dead, and reigns as Lord."</span><span class="op">,</span>` },
+      { diff: 'red', text: `  <span class="prop">wayIsOpen</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="cmt">// Come to Christ</span>` },
+      { diff: 'red', text: `<span class="op">};</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  WHO IS JESUS?</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'add', text: `<span class="kw">export function</span> <span class="fn">whoIsJesus</span><span class="op">() {</span>` },
+      { diff: 'add', text: `  <span class="kw">const</span> <span class="prop">center</span> <span class="op">=</span> <span class="str">"Jesus Christ is the center of the Christian faith."</span><span class="op">;</span>` },
+      { diff: 'add', text: `  <span class="kw">const</span> <span class="prop">life</span> <span class="op">=</span> <span class="str">"He entered the world He made, lived in complete love and obedience to the Father, welcomed the overlooked, confronted hypocrisy, forgave sins, and announced that God’s kingdom had drawn near. In Him, the invisible God has made Himself known."</span><span class="op">;</span>` },
+      { diff: 'add', text: `  <span class="kw">const</span> <span class="prop">work</span> <span class="op">=</span> <span class="str">"Jesus was crucified under Pontius Pilate, buried, and raised bodily from the dead on the third day. He now reigns as Lord and will return to judge evil, raise the dead, and renew creation."</span><span class="op">;</span>` },
+      { diff: '', text: `` },
+      { diff: 'mod', text: `  <span class="cmt">// Matthew 16:15 (ESV)</span>` },
+      { diff: 'mod', text: `  <span class="kw">const</span> <span class="prop">question</span> <span class="op">=</span> <span class="scr">"“But who do you say that I am?”"</span><span class="op">;</span>` },
+      { diff: 'mod', text: `  <span class="kw">const</span> <span class="prop">answer</span> <span class="op">=</span> <span class="str">"That question is personal, but it is not private. Scripture gives a real answer: Jesus is the Christ, the Son of the living God."</span><span class="op">;</span>` },
+      { diff: 'add', text: `  <span class="kw">return</span> <span class="op">{</span> <span class="prop">center</span><span class="op">,</span> <span class="prop">life</span><span class="op">,</span> <span class="prop">work</span><span class="op">,</span> <span class="prop">question</span><span class="op">,</span> <span class="prop">answer</span><span class="op">,</span> <span class="prop">read</span><span class="op">:</span> <span class="num">"Colossians 1:15–20"</span> <span class="op">};</span>` },
+      { diff: 'add', text: `<span class="op">}</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  THE GOOD NEWS IN FULL — What has Jesus done?</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'add', text: `<span class="kw">export const</span> <span class="fn">gospelStory</span> <span class="op">= [</span>` },
+      { diff: 'add', text: `  <span class="op">{</span>` },
+      { diff: 'add', text: `    <span class="prop">step</span><span class="op">:</span> <span class="num">"01"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">title</span><span class="op">:</span> <span class="str">"Made for God"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">body</span><span class="op">:</span> <span class="str">"God created human beings in His image to know Him, reflect His goodness, and care for His world. Our deepest dignity and purpose come from Him."</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"Genesis 1:26–28"</span>` },
+      { diff: 'add', text: `  <span class="op">},</span>` },
+      { diff: 'mod', text: `  <span class="op">{</span>` },
+      { diff: 'mod', text: `    <span class="prop">step</span><span class="op">:</span> <span class="num">"02"</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">title</span><span class="op">:</span> <span class="str">"Ruined by sin"</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">body</span><span class="op">:</span> <span class="str">"We have rejected God’s rule and tried to live as our own authority. Sin corrupts our worship, desires, relationships, and world, leaving every person guilty and unable to rescue themselves."</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"Romans 3:9–26"</span>` },
+      { diff: 'mod', text: `  <span class="op">},</span>` },
+      { diff: 'red', hl: true, text: `  <span class="op">{</span>` },
+      { diff: 'red', text: `    <span class="prop">step</span><span class="op">:</span> <span class="num">"03"</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">title</span><span class="op">:</span> <span class="str">"Rescued by Christ"</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">body</span><span class="op">:</span> <span class="str">"God did not abandon His creation. The Son took our humanity, fulfilled the obedience we owed, bore the judgment our sin deserved, and rose in victory over death."</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"1 Peter 2:21–25"</span>` },
+      { diff: 'red', text: `  <span class="op">},</span>` },
+      { diff: 'add', text: `  <span class="op">{</span>` },
+      { diff: 'add', text: `    <span class="prop">step</span><span class="op">:</span> <span class="num">"04"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">title</span><span class="op">:</span> <span class="str">"Called into new life"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">body</span><span class="op">:</span> <span class="str">"Jesus calls people to turn from sin and trust Him. Those who belong to Christ are forgiven, adopted into God’s family, given the Holy Spirit, joined to His church, and promised resurrection life."</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"Ephesians 2:1–10"</span>` },
+      { diff: 'add', text: `  <span class="op">}</span>` },
+      { diff: 'add', text: `<span class="op">];</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  THE HUMAN STORY UNDER GRACE</span>` },
+      { diff: '', text: `<span class="cmt">//  Formed in secret. Deformed by sin. Transformed by grace.</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'add', text: `<span class="kw">export const</span> <span class="fn">humanStory</span> <span class="op">= {</span>` },
+      { diff: 'add', text: `  <span class="prop">formed</span><span class="op">: {</span>` },
+      { diff: 'add', text: `    <span class="prop">headline</span><span class="op">:</span> <span class="str">"Known by God in the secret place."</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">detail</span><span class="op">:</span> <span class="str">"Before anyone else saw us, God knew us. He formed us in the hiddenness of the womb and made every human life with creaturely dignity, dependence, and purpose."</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"Psalm 139:13–16"</span>` },
+      { diff: 'add', text: `  <span class="op">},</span>` },
+      { diff: 'mod', text: `  <span class="prop">deformed</span><span class="op">: {</span>` },
+      { diff: 'mod', text: `    <span class="prop">headline</span><span class="op">:</span> <span class="str">"Sin has distorted what God made good."</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">detail</span><span class="op">:</span> <span class="str">"Sin does not erase the image of God, but it bends every part of us away from Him. We remain accountable to our Maker, yet we cannot restore ourselves by effort, sincerity, or religion."</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"Romans 5:12–21"</span>` },
+      { diff: 'mod', text: `  <span class="op">},</span>` },
+      { diff: 'red', text: `  <span class="prop">transformed</span><span class="op">: {</span>` },
+      { diff: 'red', text: `    <span class="prop">headline</span><span class="op">:</span> <span class="str">"Grace remakes us in the likeness of Christ."</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">detail</span><span class="op">:</span> <span class="str">"Jesus does more than improve damaged people. By grace, He forgives sin, gives new birth, joins believers to His death and resurrection, and gives the Holy Spirit."</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">scripture</span><span class="op">:</span> <span class="num">"2 Corinthians 5:17–21"</span>` },
+      { diff: 'red', text: `  <span class="op">}</span>` },
+      { diff: 'add', text: `<span class="op">};</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  COME TO JESUS — His invitation is for you.</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'red', hl: true, text: `<span class="kw">export const</span> <span class="fn">callsToJesus</span> <span class="op">= [</span>` },
+      { diff: 'red', text: `  <span class="op">{</span>` },
+      { diff: 'red', text: `    <span class="prop">ref</span><span class="op">:</span> <span class="num">"Matthew 11:28"</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">call</span><span class="op">:</span> <span class="str">"The call to the exhausted"</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">esv</span><span class="op">:</span> <span class="scr">"“Come to me, all who labor and are heavy laden, and I will give you rest.”"</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">offers</span><span class="op">:</span> <span class="str">"He gives rest to people who can no longer carry the burden of sin, fear, performance, or self-salvation."</span><span class="op">,</span>` },
+      { diff: 'red', text: `    <span class="prop">response</span><span class="op">:</span> <span class="str">"Come with the burden you are actually carrying. Receive Jesus as Teacher and Lord, and learn obedience from a gentle and humble Savior."</span>` },
+      { diff: 'red', text: `  <span class="op">},</span>` },
+      { diff: 'add', text: `  <span class="op">{</span>` },
+      { diff: 'add', text: `    <span class="prop">ref</span><span class="op">:</span> <span class="num">"John 7:37–38"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">call</span><span class="op">:</span> <span class="str">"The call to the thirsty"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">esv</span><span class="op">:</span> <span class="scr">"“If anyone thirsts, let him come to me and drink.”"</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">offers</span><span class="op">:</span> <span class="str">"Jesus speaks to the thirst beneath every lesser desire. He gives the Holy Spirit and a new life that begins now and reaches into eternity."</span><span class="op">,</span>` },
+      { diff: 'add', text: `    <span class="prop">response</span><span class="op">:</span> <span class="str">"Admit where temporary things have been asked to satisfy an eternal thirst. Come to Christ in faith."</span>` },
+      { diff: 'add', text: `  <span class="op">},</span>` },
+      { diff: 'mod', text: `  <span class="op">{</span>` },
+      { diff: 'mod', text: `    <span class="prop">ref</span><span class="op">:</span> <span class="num">"Revelation 3:20"</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">call</span><span class="op">:</span> <span class="str">"The call to intimacy"</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">esv</span><span class="op">:</span> <span class="scr">"“Behold, I stand at the door and knock.”"</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">offers</span><span class="op">:</span> <span class="str">"He disciplines those He loves and calls them to repent, open the door, and share restored fellowship with Him."</span><span class="op">,</span>` },
+      { diff: 'mod', text: `    <span class="prop">response</span><span class="op">:</span> <span class="str">"Hear both the warning and the affection in Christ’s voice. Repent of self-sufficiency and welcome His correction."</span>` },
+      { diff: 'mod', text: `  <span class="op">}</span>` },
+      { diff: 'red', text: `<span class="op">];</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  THE "I AM" DECLARATIONS  ·  THE FINISHED WORK</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'add', text: `<span class="kw">const</span> <span class="fn">declarations</span> <span class="op">=</span> <span class="str">"Seven declarations from John’s Gospel reveal who Jesus is and the need He alone can meet."</span><span class="op">;</span>` },
+      { diff: 'add', text: `<span class="kw">const</span> <span class="fn">finishedWork</span> <span class="op">= [</span><span class="str">"incarnation"</span><span class="op">,</span> <span class="str">"cross"</span><span class="op">,</span> <span class="str">"resurrection"</span><span class="op">,</span> <span class="str">"ascension"</span><span class="op">];</span> <span class="cmt">// one saving mission</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: '', text: `<span class="cmt">//  RECEIVING THE INVITATION — How do I respond to Jesus?</span>` },
+      { diff: '', text: `<span class="cmt">// ──────────────────────────────────────────────────────────────────</span>` },
+      { diff: 'red', hl: true, text: `<span class="kw">export async function</span> <span class="fn">respondToJesus</span><span class="op">() {</span>` },
+      { diff: 'red', text: `  <span class="cmt">// Grace is received, not achieved.</span>` },
+      { diff: 'add', text: `  <span class="kw">await</span> <span class="fn">repent</span><span class="op">(</span><span class="str">"Turn honestly toward God. Agree with God about sin, lay down self-rule, and turn toward the mercy and authority of Jesus."</span><span class="op">);</span>` },
+      { diff: 'add', text: `  <span class="kw">await</span> <span class="fn">believe</span><span class="op">(</span><span class="str">"Entrust yourself to Christ. Rest the weight of your guilt, future, and identity on the crucified and risen Savior."</span><span class="op">);</span>` },
+      { diff: 'add', text: `  <span class="kw">await</span> <span class="fn">follow</span><span class="op">(</span><span class="str">"Begin a new life with Him: baptism, a faithful local church, learning His Word, prayer, worship, love of neighbor, and daily obedience empowered by the Holy Spirit."</span><span class="op">);</span>` },
+      { diff: 'red', text: `<span class="op">}</span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// Speak honestly with God — You do not need polished words.</span>` },
+      { diff: 'mod', text: `<span class="kw">const</span> <span class="fn">closing</span> <span class="op">=</span> <span class="str">"Tell God the truth about your sin and need. Confess that Jesus is Lord, thank Him for Christ’s death and resurrection, ask for mercy, and place yourself in His hands. A prayer does not save by its wording; Jesus saves everyone who comes to Him in faith."</span><span class="op">;</span>` },
+      { diff: 'mod', text: `<span class="kw">const</span> <span class="fn">nextStep</span> <span class="op">=</span> <span class="str">"If you are beginning to trust Christ, speak with a faithful local pastor or mature Christian."</span><span class="op">;</span>` },
+      { diff: 'red', text: `<span class="kw">export const</span> <span class="fn">prayer</span> <span class="op">=</span> <span class="str">"https://www.strongerbygrace.com/prayer/"</span><span class="op">;</span><span class="cursor"></span>` },
+      { diff: '', text: `` },
+      { diff: '', text: `<span class="cmt">// www.strongerbygrace.com/invitation  ·  www.strongerbygrace.com/live</span>` },
+    ];
+
+    const app = document.getElementById('app');
+    app.innerHTML = `<div class="editor-surface">${LINES.map((l, i) => `
+        <div class="code-line${l.hl ? ' hl' : ''}">
+          <div class="ln">${String(i + 1).padStart(3, '0')}</div>
+          <div class="diff ${l.diff}"></div>
+          <div class="code">${l.text || '&nbsp;'}</div>
+        </div>`).join('')}</div>`;
+  </script>
+</body>
+</html>

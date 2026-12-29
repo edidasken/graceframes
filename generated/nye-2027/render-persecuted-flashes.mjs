@@ -62,7 +62,7 @@ const FLASH_SPECS = [
   {
     id: 'afghanistan',
     slug: '01-afghanistan-prayer-flash',
-    durationSec: 10,
+    durationSec: 24,
     bg: 'afghanistan-prayer.jpg',
     balRank: 1,
     balScore: '94.47',
@@ -74,7 +74,7 @@ const FLASH_SPECS = [
   {
     id: 'yemen',
     slug: '02-yemen-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 2,
     balScore: '94.47',
@@ -86,7 +86,7 @@ const FLASH_SPECS = [
   {
     id: 'somalia',
     slug: '03-somalia-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 3,
     balScore: '93.00',
@@ -98,7 +98,7 @@ const FLASH_SPECS = [
   {
     id: 'north-korea',
     slug: '04-north-korea-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 4,
     balScore: '92.50',
@@ -110,7 +110,7 @@ const FLASH_SPECS = [
   {
     id: 'eritrea',
     slug: '05-eritrea-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 5,
     balScore: '90.88',
@@ -122,7 +122,7 @@ const FLASH_SPECS = [
   {
     id: 'mauritania',
     slug: '06-mauritania-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 6,
     balScore: '90.66',
@@ -134,7 +134,7 @@ const FLASH_SPECS = [
   {
     id: 'turkmenistan',
     slug: '07-turkmenistan-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 7,
     balScore: '85.41',
@@ -146,7 +146,7 @@ const FLASH_SPECS = [
   {
     id: 'libya',
     slug: '08-libya-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 8,
     balScore: '85.19',
@@ -158,7 +158,7 @@ const FLASH_SPECS = [
   {
     id: 'sudan',
     slug: '09-sudan-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 9,
     balScore: '83.63',
@@ -170,7 +170,7 @@ const FLASH_SPECS = [
   {
     id: 'iran',
     slug: '10-iran-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 10,
     balScore: '83.47',
@@ -182,7 +182,7 @@ const FLASH_SPECS = [
   {
     id: 'comoros',
     slug: '11-comoros-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 11,
     balScore: '82.69',
@@ -194,7 +194,7 @@ const FLASH_SPECS = [
   {
     id: 'maldives',
     slug: '12-maldives-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 12,
     balScore: '80.41',
@@ -206,7 +206,7 @@ const FLASH_SPECS = [
   {
     id: 'algeria',
     slug: '13-algeria-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 13,
     balScore: '78.88',
@@ -218,7 +218,7 @@ const FLASH_SPECS = [
   {
     id: 'tajikistan',
     slug: '14-tajikistan-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 14,
     balScore: '76.16',
@@ -230,7 +230,7 @@ const FLASH_SPECS = [
   {
     id: 'tunisia',
     slug: '15-tunisia-prayer-flash',
-    durationSec: 8,
+    durationSec: 22,
     bg: 'nye-horizon.jpg',
     balRank: 15,
     balScore: '74.10',

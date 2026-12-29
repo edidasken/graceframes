@@ -42,13 +42,13 @@
     top: 148px;
     left: 84px;
     right: 84px;
-    bottom: 108px;
+    bottom: 176px;
   }
   .card {
     width: 100%;
     height: 100%;
     border-radius: 34px;
-    padding: 42px 64px 36px;
+    padding: 36px 64px 28px;
     display: flex;
     flex-direction: column;
     background:
@@ -142,7 +142,7 @@
     position: absolute;
     left: 84px;
     right: 84px;
-    bottom: 118px;
+    bottom: 186px;
     text-align: center;
     font-size: 28px;
     color: var(--muted);
@@ -186,7 +186,7 @@
     'Social Ethics': 'Faith in Public Life',
     'Christian Ethics': 'Faithful Practice',
   };
-  const HOLD_MS = Number(new URLSearchParams(location.search).get('hold') || 18000);
+  const HOLD_MS = Math.max(28000, Number(new URLSearchParams(location.search).get('hold') || 32000));
   const card = document.getElementById('card');
   const countEl = document.getElementById('count');
   const kickerEl = document.getElementById('kicker');
@@ -318,6 +318,7 @@
   function show(nextIndex, fade) {
     if (!pages.length) return;
     index = ((nextIndex % pages.length) + pages.length) % pages.length;
+    try { localStorage.setItem('nye-theology-index', String(index)); } catch (_) {}
     paint(pages[index], fade);
   }
 
@@ -371,7 +372,9 @@
           });
         });
       });
-      const startAt = Number(new URLSearchParams(location.search).get('index') || 0);
+      const forced = new URLSearchParams(location.search).get('index');
+      const saved = Number(localStorage.getItem('nye-theology-index') || 0);
+      const startAt = forced !== null && forced !== '' ? Number(forced) : saved;
       show(startAt, false);
       if (new URLSearchParams(location.search).get('static') !== '1') schedule();
     } catch (err) {
@@ -379,6 +382,20 @@
       setTimeout(start, 8000);
     }
   }
+
+  function onObsSceneActive(event) {
+    if (event && event.detail) {
+      if (event.detail.active === false || event.detail.visible === false) return;
+    }
+    if (!pages.length) return;
+    const saved = Number(localStorage.getItem('nye-theology-index') || index || 0);
+    show(saved, false);
+    if (new URLSearchParams(location.search).get('static') !== '1') schedule();
+  }
+  window.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+  document.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+  window.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
+  document.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
 
   start();
   setInterval(() => {

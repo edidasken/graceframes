@@ -44,20 +44,70 @@
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
     const params = new URLSearchParams(window.location.search);
-    const durationSec = Math.max(4, Number(params.get('duration')) || 12);
+    const durationSec = Math.max(20, Number(params.get('duration')) || 24);
     const paused = params.get('paused') === '1';
     let idx = Math.max(0, Math.min(slides.length - 1, Number(params.get('index')) || 0));
+    let slideTimer = 0;
 
     function show(next) {
-      idx = ((next % slides.length) + slides.length) % slides.length;
+      idx = Math.max(0, Math.min(slides.length - 1, next));
       slides.forEach((el, i) => el.classList.toggle('active', i === idx));
     }
 
-    show(idx);
-
-    if (!paused) {
-      setInterval(() => show(idx + 1), durationSec * 1000);
+    function stopSlides() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = 0;
     }
+
+    function startSlides() {
+      stopSlides();
+      if (paused) return;
+      slideTimer = setInterval(() => {
+        if (idx >= slides.length - 1) {
+          rememberSlide(0);
+          stopSlides();
+          return;
+        }
+        show(idx + 1);
+        rememberSlide(idx);
+      }, durationSec * 1000);
+    }
+
+    function savedSlide() {
+      if (params.get('index') != null && params.get('index') !== '') {
+        return Math.max(0, Math.min(slides.length - 1, Number(params.get('index')) || 0));
+      }
+      try {
+        const saved = Number(localStorage.getItem('nye-afghan-slide') || 0);
+        if (Number.isFinite(saved) && saved >= 0 && saved < slides.length) return saved;
+      } catch (_) {}
+      return 0;
+    }
+
+    function rememberSlide(next) {
+      try { localStorage.setItem('nye-afghan-slide', String(next)); } catch (_) {}
+    }
+
+    function restartSlides() {
+      idx = savedSlide();
+      show(idx);
+      rememberSlide(idx);
+      startSlides();
+    }
+
+    function onObsSceneActive(event) {
+      if (event && event.detail) {
+        if (event.detail.active === false || event.detail.visible === false) return;
+      }
+      restartSlides();
+    }
+
+    show(idx);
+    startSlides();
+    window.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+    document.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+    window.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
+    document.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);

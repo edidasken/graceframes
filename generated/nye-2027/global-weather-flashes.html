@@ -510,7 +510,7 @@ const CITIES = [
 
 const params = new URLSearchParams(window.location.search);
 const layout = params.get("layout") === "chip" ? "chip" : "card";
-const intervalMs = Math.max(3000, parseInt(params.get("interval") || "8000", 10));
+const intervalMs = Math.max(20000, parseInt(params.get("interval") || "20000", 10));
 const startIdx = parseInt(params.get("index") || "0", 10);
 const isStatic = params.get("static") === "1";
 const showBg = params.get("bg") === "1";
@@ -635,6 +635,8 @@ CITIES.forEach((_, i) => {
 });
 
 let currentIdx = ((startIdx % CITIES.length) + CITIES.length) % CITIES.length;
+let cityTimer = 0;
+let cityFadeTimer = 0;
 
 function renderWeather(i) {
   const wx = weatherCache[i];
@@ -725,16 +727,71 @@ fetchWeatherAll();
 setInterval(fetchWeatherAll, 10 * 60 * 1000);
 setInterval(() => updateClock(currentIdx), 1000);
 
-if (!isStatic) {
-  setInterval(() => {
+function stopCityCycle() {
+  if (cityTimer) clearInterval(cityTimer);
+  if (cityFadeTimer) clearTimeout(cityFadeTimer);
+  cityTimer = 0;
+  cityFadeTimer = 0;
+  card.classList.remove("fading");
+}
+
+function startCityCycle() {
+  stopCityCycle();
+  if (isStatic) return;
+  cityTimer = setInterval(() => {
+    if (currentIdx >= CITIES.length - 1) {
+      stopCityCycle();
+      return;
+    }
     card.classList.add("fading");
-    setTimeout(() => {
-      currentIdx = (currentIdx + 1) % CITIES.length;
+    cityFadeTimer = setTimeout(() => {
+      if (currentIdx < CITIES.length - 1) currentIdx += 1;
       renderCity(currentIdx);
+      rememberCity(currentIdx);
       card.classList.remove("fading");
+      if (currentIdx >= CITIES.length - 1) {
+        rememberCity(0);
+        stopCityCycle();
+      }
     }, 560);
   }, intervalMs);
 }
+
+function savedCityIndex() {
+  if (params.get("index") != null && params.get("index") !== "") {
+    return ((startIdx % CITIES.length) + CITIES.length) % CITIES.length;
+  }
+  try {
+    const saved = Number(localStorage.getItem("nye-weather-city") || 0);
+    if (Number.isFinite(saved) && saved >= 0 && saved < CITIES.length) return saved;
+  } catch (_) {}
+  return 0;
+}
+
+function rememberCity(index) {
+  try { localStorage.setItem("nye-weather-city", String(index)); } catch (_) {}
+}
+
+function restartCityCycle() {
+  currentIdx = savedCityIndex();
+  renderCity(currentIdx);
+  rememberCity(currentIdx);
+  startCityCycle();
+}
+
+function onObsSceneActive(event) {
+  if (event && event.detail) {
+    if (event.detail.active === false || event.detail.visible === false) return;
+  }
+  restartCityCycle();
+}
+
+window.addEventListener("obsSourceActiveChanged", onObsSceneActive);
+document.addEventListener("obsSourceActiveChanged", onObsSceneActive);
+window.addEventListener("obsSourceVisibleChanged", onObsSceneActive);
+document.addEventListener("obsSourceVisibleChanged", onObsSceneActive);
+
+startCityCycle();
 </script>
 </body>
 </html>

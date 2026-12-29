@@ -1,0 +1,116 @@
+/* Temporary OBS browser-source override until SERVER /obs pages deploy frame=nye.
+   Daily must stay a single filling row: hiding the header/footer without that
+   collapses the absolute cards and leaves a blank valley. */
+html, body {
+  width: 1920px !important;
+  height: 1080px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+.obs-stage {
+  width: 1920px !important;
+  height: 1080px !important;
+  box-sizing: border-box !important;
+  padding: 156px 96px 168px !important;
+}
+.obs-stage[data-obs-view="daily-discipleship"],
+.obs-daily {
+  padding: 0 !important;
+}
+.obs-daily {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  width: 1920px !important;
+  height: 1080px !important;
+}
+.obs-daily-atmosphere,
+.obs-daily-valley,
+.obs-daily-veil {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.obs-daily-top,
+.obs-daily-foot,
+.obs-card-indicator,
+.obs-wm-progress,
+.obs-missions-id .obs-kicker,
+.obs-wx-theme-backdrop {
+  display: none !important;
+}
+.obs-daily-board {
+  padding: 156px 88px 168px !important;
+  box-sizing: border-box !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+.obs-stage[data-obs-view="world-missions"] {
+  padding: 0 !important;
+}
+.obs-missions {
+  box-sizing: border-box !important;
+  padding: 168px 220px 196px 72px !important;
+}
+.obs-wm-world-inset,
+.obs-wm-close-kicker {
+  right: 220px !important;
+}
+.obs-missions.obs-wm-east .obs-wm-world-inset {
+  right: auto !important;
+  left: 72px !important;
+}
+.obs-wm-hero-stats {
+  width: min(58vw, 52rem) !important;
+  margin-bottom: 12px !important;
+}
+.obs-stage[data-obs-view="weather"],
+.obs-stage[data-obs-view="weather-current"],
+.obs-stage[data-obs-view="weather-7day"] {
+  padding: 168px 48px 176px !important;
+}
+.obs-kicker[data-obs-weather-kicker] {
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+}
+.obs-kicker[data-obs-weather-kicker]::before {
+  content: "Countdown to 2027" !important;
+  font-size: 22px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+.obs-head-weather {
+  margin-left: 220px !important;
+  max-width: 640px !important;
+  padding-top: 8px !important;
+}
+.obs-wx-radar-head {
+  padding-right: 210px !important;
+}
+.obs-temp {
+  line-height: 1.05 !important;
+  overflow: visible !important;
+  padding-top: 0.08em !important;
+}
+.obs-wm-chip strong,
+.obs-wm-stat strong,
+.obs-wm-bar strong,
+.obs-theme {
+  color: #f5f5f2 !important;
+  text-shadow: 0 1px 8px #000 !important;
+}
+.obs-theme {
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+.obs-body,
+.obs-question,
+.obs-prayer,
+.obs-scripture {
+  font-weight: 300 !important;
+  overflow: visible !important;
+}
+.obs-reading-ref {
+  font-size: 48px !important;
+  font-weight: 400 !important;
+}

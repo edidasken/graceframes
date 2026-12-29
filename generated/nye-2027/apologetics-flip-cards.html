@@ -221,8 +221,8 @@ const params = new URLSearchParams(location.search);
 if (params.get('bg') === '1') {
   document.body.classList.add('has-bg');
 }
-const FRONT_MS = Math.max(3000, parseInt(params.get('front') || '7000', 10));
-const BACK_MS = Math.max(4000, parseInt(params.get('back') || '14000', 10));
+const FRONT_MS = Math.max(20000, parseInt(params.get('front') || '20000', 10));
+const BACK_MS = Math.max(28000, parseInt(params.get('back') || '30000', 10));
 const FADE_MS = 650;
 
 const wrap = document.getElementById('wrap');
@@ -234,6 +234,7 @@ const rEl = document.getElementById('refText');
 
 const startParam = params.get('index') ?? params.get('start') ?? '0';
 let idx = Math.max(0, parseInt(startParam, 10) || 0) % CARDS.length;
+let cycleTimers = [];
 
 function populate(card) {
   qEl.textContent = card.q;
@@ -242,23 +243,78 @@ function populate(card) {
   rEl.textContent = card.r;
 }
 
+function clearCycle() {
+  cycleTimers.forEach((id) => clearTimeout(id));
+  cycleTimers = [];
+}
+
+function later(fn, ms) {
+  const id = setTimeout(fn, ms);
+  cycleTimers.push(id);
+}
+
 function runCycle() {
   populate(CARDS[idx]);
   inner.classList.remove('flipped');
   wrap.classList.remove('fading');
 
-  setTimeout(() => {
+  later(() => {
     inner.classList.add('flipped');
-    setTimeout(() => {
+    later(() => {
       if (params.get('static') === '1') return;
+      if (idx >= CARDS.length - 1) {
+        rememberCard(0);
+        return;
+      }
       wrap.classList.add('fading');
-      setTimeout(() => {
-        idx = (idx + 1) % CARDS.length;
+      later(() => {
+        idx += 1;
+        rememberCard(idx);
         runCycle();
       }, FADE_MS);
     }, BACK_MS);
   }, FRONT_MS);
 }
+
+function savedCard() {
+  if (params.get('index') != null || params.get('start') != null) {
+    return Math.max(0, parseInt(startParam, 10) || 0) % CARDS.length;
+  }
+  try {
+    const saved = Number(localStorage.getItem('nye-apologetics-index') || 0);
+    if (Number.isFinite(saved) && saved >= 0 && saved < CARDS.length) return saved;
+  } catch (_) {}
+  return 0;
+}
+
+function rememberCard(next) {
+  try { localStorage.setItem('nye-apologetics-index', String(next)); } catch (_) {}
+}
+
+function restartDeck() {
+  clearCycle();
+  idx = savedCard();
+  rememberCard(idx);
+  inner.classList.remove('flipped');
+  wrap.classList.remove('fading');
+  if (params.get('static') === '1') {
+    populate(CARDS[idx]);
+    return;
+  }
+  runCycle();
+}
+
+function onObsSceneActive(event) {
+  if (event && event.detail) {
+    if (event.detail.active === false || event.detail.visible === false) return;
+  }
+  restartDeck();
+}
+
+window.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+document.addEventListener('obsSourceActiveChanged', onObsSceneActive);
+window.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
+document.addEventListener('obsSourceVisibleChanged', onObsSceneActive);
 
 if (params.get('side') === 'back') {
   populate(CARDS[idx]);
