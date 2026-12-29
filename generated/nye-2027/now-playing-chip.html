@@ -18,7 +18,7 @@
   .chip {
     position: absolute;
     left: 50%;
-    bottom: 96px;
+    bottom: 128px;
     transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
@@ -179,16 +179,23 @@
       return { mode: 'compact', left: 548, top: 188, maxWidth: 280 };
     }
     if (s.indexOf('07 ') === 0) {
-      return { mode: 'compact', left: 36, top: 300, maxWidth: 260 };
+      return { mode: 'compact', left: 36, top: 268, maxWidth: 260 };
     }
-    // Scripture and nativity titles sit on the bottom center.
+    // Testimony credit, tracker titles, scripture, and nativity titles sit under the standard spot.
+    if (s.indexOf('08 ') === 0) {
+      return { mode: 'full', right: 48, top: 156 };
+    }
     if (s.indexOf('12 ') === 0) {
-      return { mode: 'compact', left: 48, top: 200, maxWidth: 300 };
+      return { mode: 'compact', right: 48, top: 210, maxWidth: 300 };
     }
     if (s.indexOf('14 ') === 0 || s.indexOf('15 ') === 0) {
       return { mode: 'full', right: 48, top: 156 };
     }
-    return { mode: 'full', bottomCenter: true, bottom: 96 };
+    // Scrolling song page: the spot Greg already likes, just above the footer.
+    if (s.indexOf('10 ') === 0) {
+      return { mode: 'full', bottomCenter: true, bottom: 96 };
+    }
+    return { mode: 'full', bottomCenter: true, bottom: 128 };
   }
 
   function applySlot() {
