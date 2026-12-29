@@ -13,7 +13,7 @@
     overflow: hidden;
     background: transparent;
     font-family: 'Inter', -apple-system, sans-serif;
-    color: #f5f5f2;
+    color: #ffffff;
   }
   .chip {
     position: absolute;
@@ -24,11 +24,14 @@
     gap: 20px;
     padding: 18px 32px;
     border-radius: 999px;
-    background: #0c1018;
-    border: 1px solid rgba(255, 231, 163, 0.42);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0) 58%),
+      rgba(8, 11, 16, 0.97);
+    border: 1px solid rgba(255, 236, 196, 0.78);
     box-shadow:
-      0 12px 32px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 231, 163, 0.24);
+      0 12px 28px rgba(0, 0, 0, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.45);
     max-width: 760px;
   }
   .chip.compact {
@@ -85,7 +88,7 @@
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ffe7a3;
+    color: #ffe9b0;
     white-space: nowrap;
   }
   .chip.compact .label,
@@ -97,9 +100,9 @@
     text-transform: uppercase;
     padding: 3px 14px;
     border-radius: 999px;
-    background: #831d16;
-    border: 1px solid rgba(255, 231, 163, 0.3);
-    color: #f5f5f2;
+    background: #9a241c;
+    border: 1px solid rgba(255, 236, 196, 0.55);
+    color: #ffffff;
     white-space: nowrap;
   }
   .chip.compact .cat,
@@ -111,6 +114,7 @@
     font-weight: 400;
     letter-spacing: 0.03em;
     line-height: 1.05;
+    color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -119,7 +123,7 @@
   .chip.bar .title { font-size: 20px; line-height: 1; }
   .artist {
     font-size: 20px;
-    color: #c8d0d6;
+    color: #f2f5f7;
     letter-spacing: 0.03em;
     white-space: nowrap;
     overflow: hidden;
