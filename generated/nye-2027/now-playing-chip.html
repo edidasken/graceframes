@@ -17,8 +17,9 @@
   }
   .chip {
     position: absolute;
-    left: 48px;
-    top: 156px;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
     gap: 20px;
@@ -33,6 +34,11 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.62),
       inset 0 -1px 0 rgba(0, 0, 0, 0.45);
     max-width: 760px;
+    opacity: 1;
+    transition: opacity 0.55s ease;
+  }
+  .chip.away {
+    opacity: 0;
   }
   .chip.compact {
     gap: 10px;
@@ -134,7 +140,7 @@
 </style>
 </head>
 <body>
-  <div class="chip" id="chip">
+  <div class="chip away" id="chip">
     <div class="eq"><span></span><span></span><span></span></div>
     <div class="meta">
       <div class="tag-row">
@@ -164,54 +170,55 @@
 
   function slotFor(name, host) {
     const s = sceneKey(name);
+    // Standard: bottom-center, just above the footer. Exceptions only where that spot covers content.
     if (s.indexOf('05 ') === 0 || s.indexOf('13 ') === 0) {
-      return { mode: 'bar', top: 958, gapLeft: 500, gapRight: 1330 };
+      return { mode: 'bar', bottomCenter: true, bottom: 96 };
     }
+    // Weather forecast and mission stats fill the bottom center.
     if (s.indexOf('03 ') === 0) {
-      return { mode: 'compact', left: 556, top: 168, maxWidth: 280 };
-    }
-    if (s.indexOf('06 ') === 0) {
-      return { mode: 'full', left: 620, top: 156 };
+      return { mode: 'compact', left: 548, top: 188, maxWidth: 280 };
     }
     if (s.indexOf('07 ') === 0) {
-      return { mode: 'compact', left: 28, top: 318, maxWidth: 248 };
+      return { mode: 'compact', left: 36, top: 300, maxWidth: 260 };
     }
-    if (s.indexOf('08 ') === 0) {
-      return { mode: 'full', right: 48, top: 196 };
-    }
-    if (s.indexOf('10 ') === 0) {
-      return { mode: 'bar', top: 966, gapLeft: 520, gapRight: 1400 };
-    }
+    // Scripture and nativity titles sit on the bottom center.
     if (s.indexOf('12 ') === 0) {
-      if (host === 'coco') return { mode: 'full', left: 48, top: 156 };
+      return { mode: 'compact', left: 48, top: 200, maxWidth: 300 };
+    }
+    if (s.indexOf('14 ') === 0 || s.indexOf('15 ') === 0) {
       return { mode: 'full', right: 48, top: 156 };
     }
-    if (s.indexOf('02 ') === 0 || s.indexOf('09 ') === 0) {
-      return { mode: 'full', left: 48, bottom: 96 };
-    }
-    return { mode: 'full', right: 48, top: 156 };
+    return { mode: 'full', bottomCenter: true, bottom: 96 };
   }
 
   function applySlot() {
     const slot = slotFor(scene, machine);
-    chip.className = 'chip' + (slot.mode === 'full' ? '' : ' ' + slot.mode);
+    const away = chip.classList.contains('away') ? ' away' : '';
+    chip.className = 'chip' + (slot.mode === 'full' ? '' : ' ' + slot.mode) + away;
     chip.style.left = 'auto';
     chip.style.right = 'auto';
     chip.style.top = 'auto';
     chip.style.bottom = 'auto';
+    chip.style.transform = 'none';
     chip.style.maxWidth = slot.maxWidth ? slot.maxWidth + 'px' : '';
-    if (slot.gapLeft != null) {
-      chip.style.top = slot.top + 'px';
-      chip.style.left = slot.gapLeft + 'px';
-      const width = Math.min(chip.offsetWidth || 420, slot.gapRight - slot.gapLeft);
-      const left = slot.gapLeft + Math.max(0, (slot.gapRight - slot.gapLeft - width) / 2);
-      chip.style.left = Math.round(left) + 'px';
+    if (slot.bottomCenter) {
+      chip.style.left = '50%';
+      chip.style.bottom = (slot.bottom || 96) + 'px';
+      chip.style.transform = 'translateX(-50%)';
       return;
     }
     if (slot.left != null) chip.style.left = slot.left + 'px';
     if (slot.right != null) chip.style.right = slot.right + 'px';
     if (slot.top != null) chip.style.top = slot.top + 'px';
     if (slot.bottom != null) chip.style.bottom = slot.bottom + 'px';
+  }
+
+  function pillVisible(position, duration) {
+    if (typeof position !== 'number' || !isFinite(position)) return false;
+    if (position < 30) return true;
+    if (typeof duration !== 'number' || !isFinite(duration) || duration <= 0) return false;
+    const mid = duration / 2;
+    return position >= mid && position < mid + 10;
   }
 
   const feed = p.get('feed') || 'now-playing.json';
@@ -226,6 +233,8 @@
       if (!p.get('scene') && data.scene) scene = data.scene;
       if (!p.get('machine') && data.machine) machine = data.machine;
       applySlot();
+      const show = pillVisible(Number(data.position), data.duration == null ? null : Number(data.duration));
+      chip.classList.toggle('away', !show);
     } catch (err) {
       /* keep last readable title if the feed blips */
     }
