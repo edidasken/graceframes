@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Stay Connected — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0a0b0d; color: #f5f5f2; font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    background:
+      url('assets/direction1-motif.svg') center/cover no-repeat,
+      radial-gradient(ellipse 64% 48% at 20% 20%, rgba(131, 29, 22, 0.38), transparent 65%),
+      radial-gradient(ellipse 56% 42% at 82% 78%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 20, 0.68) 0%, rgba(10, 14, 20, 0.42) 48%, rgba(10, 11, 13, 0.86) 100%),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  .content {
+    position: absolute; top: 152px; left: 84px; right: 84px; bottom: 96px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .eyebrow { font-size: 21px; letter-spacing: 0.22em; text-transform: uppercase; color: #ffe7a3; margin-bottom: 12px; }
+  .title { font-family: 'Barlow Condensed', sans-serif; font-size: 96px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.96; text-align: center; }
+  .url-pill {
+    margin-top: 26px; padding: 14px 42px; border-radius: 999px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 40px; letter-spacing: 0.12em;
+    color: #ffe7a3; background: rgba(131, 29, 22, 0.56); border: 1.5px solid rgba(255, 231, 163, 0.48);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    width: 1480px; margin-top: 46px;
+  }
+  .card {
+    padding: 36px 34px; border-radius: 26px; text-align: center;
+    background: rgba(12, 16, 24, 0.64); border: 1px solid rgba(255, 231, 163, 0.24);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  }
+  .card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 400; text-transform: uppercase; color: #ffe7a3; letter-spacing: 0.04em; }
+  .card-desc { font-size: 21px; color: #cfd6dc; line-height: 1.45; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="content">
+      <div class="eyebrow">Walk With Us Into 2027</div>
+      <div class="title">Stronger by Grace</div>
+      <div class="url-pill">www.strongerbygrace.com</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Daily Bible</div>
+          <div class="card-desc">Read Scripture steadily through the year with daily encouragement and simple guides.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Prayer</div>
+          <div class="card-desc">Share requests, pray with others, and keep a steady rhythm of turning to the Lord.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">World Missions</div>
+          <div class="card-desc">Stand with the persecuted church and lift up nations waiting for access to God’s Word.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

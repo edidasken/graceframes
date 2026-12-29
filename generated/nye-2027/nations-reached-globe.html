@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Nations Reached — Animated 3D Globe (NYE 2027)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #c8d2d2;
+    --brand: #831D16;
+    --crimson: #c43025;
+    --gold: #ffe7a3;
+    --gold-deep: #f0c060;
+    --glass: rgba(12, 16, 24, 0.56);
+    --glass-border: rgba(255, 231, 163, 0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Inter", -apple-system, sans-serif;
+  }
+  body.has-bg {
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 52%, rgba(131, 29, 22, 0.26), transparent 68%),
+      radial-gradient(ellipse 45% 38% at 50% 82%, rgba(255, 231, 163, 0.12), transparent 64%),
+      linear-gradient(180deg, #0b0e14 0%, #12151e 55%, #090b10 100%);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+    pointer-events: none;
+  }
+  .hud {
+    position: absolute;
+    left: 64px;
+    bottom: 92px;
+    display: none;
+    align-items: center;
+    gap: 22px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+  .hud.visible { display: flex; }
+  .hud-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .hud-num {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+  .hud-label {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hud-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .hud-sep {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+</style>
+</head>
+<body>
+  <canvas id="globe" width="1920" height="1080"></canvas>
+  <div class="hud" id="hud">
+    <div class="hud-stat">
+      <span class="hud-dot" style="background:#ffe7a3; box-shadow:0 0 8px rgba(255,231,163,0.7);"></span>
+      <span class="hud-num">149</span>
+      <span class="hud-label">Nations Reached</span>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-stat">
+      <span class="hud-dot" style="background:#c43025; box-shadow:0 0 8px rgba(196,48,37,0.7);"></span>
+      <span class="hud-num">94</span>
+      <span class="hud-label">Itemized Reports</span>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-stat">
+      <span class="hud-dot" style="background:rgba(245,245,242,0.45);"></span>
+      <span class="hud-num">194</span>
+      <span class="hud-label">Total World Nations</span>
+    </div>
+  </div>
+
+<script>
+const MAP_NATIONS = [
+{ iso: "AF", name: "Afghanistan", flag: "🇦🇫", lat: 33.9, lng: 67.7, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "AL", name: "Albania", flag: "\u{1F1E6}\u{1F1F1}", lat: 41.2, lng: 20.2, region: "Europe", status: "itemized", souls: 3, outside194: false },
+  { iso: "DZ", name: "Algeria", flag: "🇩🇿", lat: 28.0, lng: 1.7, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "AD", name: "Andorra", flag: "🇦🇩", lat: 42.5, lng: 1.6, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "AO", name: "Angola", flag: "🇦🇴", lat: -11.2, lng: 17.9, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "AG", name: "Antigua and Barbuda", flag: "🇦🇬", lat: 17.1, lng: -61.8, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "AR", name: "Argentina", flag: "\u{1F1E6}\u{1F1F7}", lat: -38.4, lng: -63.6, region: "Americas", status: "itemized", souls: 10, outside194: false },
+  { iso: "AM", name: "Armenia", flag: "🇦🇲", lat: 40.1, lng: 45.0, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "AU", name: "Australia", flag: "\u{1F1E6}\u{1F1FA}", lat: -25.3, lng: 133.8, region: "Oceania", status: "itemized", souls: 120, outside194: false },
+  { iso: "AT", name: "Austria", flag: "\u{1F1E6}\u{1F1F9}", lat: 47.5, lng: 14.6, region: "Europe", status: "itemized", souls: 9, outside194: false },
+  { iso: "AZ", name: "Azerbaijan", flag: "🇦🇿", lat: 40.1, lng: 47.6, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "BS", name: "Bahamas", flag: "🇧🇸", lat: 25.0, lng: -77.4, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "BH", name: "Bahrain", flag: "🇧🇭", lat: 26.0, lng: 50.6, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "BD", name: "Bangladesh", flag: "\u{1F1E7}\u{1F1E9}", lat: 23.7, lng: 90.4, region: "Asia", status: "itemized", souls: 18, outside194: false },
+  { iso: "BB", name: "Barbados", flag: "🇧🇧", lat: 13.2, lng: -59.5, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "BY", name: "Belarus", flag: "🇧🇾", lat: 53.7, lng: 27.9, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "BE", name: "Belgium", flag: "\u{1F1E7}\u{1F1EA}", lat: 50.5, lng: 4.5, region: "Europe", status: "itemized", souls: 3, outside194: false },
+  { iso: "BZ", name: "Belize", flag: "🇧🇿", lat: 17.2, lng: -88.5, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "BJ", name: "Benin", flag: "\u{1F1E7}\u{1F1EF}", lat: 9.3, lng: 2.3, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "BT", name: "Bhutan", flag: "🇧🇹", lat: 27.5, lng: 90.4, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "BO", name: "Bolivia", flag: "\u{1F1E7}\u{1F1F4}", lat: -16.3, lng: -63.6, region: "Americas", status: "itemized", souls: 2, outside194: false },
+  { iso: "BA", name: "Bosnia and Herzegovina", flag: "🇧🇦", lat: 43.9, lng: 17.7, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "BW", name: "Botswana", flag: "\u{1F1E7}\u{1F1FC}", lat: -22.3, lng: 24.7, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "BR", name: "Brazil", flag: "\u{1F1E7}\u{1F1F7}", lat: -14.2, lng: -51.9, region: "Americas", status: "itemized", souls: 80, outside194: false },
+  { iso: "BN", name: "Brunei", flag: "🇧🇳", lat: 4.5, lng: 114.7, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "BG", name: "Bulgaria", flag: "\u{1F1E7}\u{1F1EC}", lat: 42.7, lng: 25.5, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "BF", name: "Burkina Faso", flag: "🇧🇫", lat: 12.2, lng: -1.6, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "BI", name: "Burundi", flag: "🇧🇮", lat: -3.4, lng: 29.9, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "CV", name: "Cabo Verde", flag: "🇨🇻", lat: 16.0, lng: -24.0, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "KH", name: "Cambodia", flag: "\u{1F1F0}\u{1F1ED}", lat: 12.6, lng: 105.0, region: "Asia", status: "itemized", souls: 2, outside194: false },
+  { iso: "CM", name: "Cameroon", flag: "\u{1F1E8}\u{1F1F2}", lat: 7.4, lng: 12.4, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "CA", name: "Canada", flag: "\u{1F1E8}\u{1F1E6}", lat: 56.1, lng: -106.3, region: "Americas", status: "itemized", souls: 36, outside194: false },
+  { iso: "CF", name: "Central African Republic", flag: "🇨🇫", lat: 6.6, lng: 20.9, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "TD", name: "Chad", flag: "🇹🇩", lat: 15.5, lng: 18.7, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "CL", name: "Chile", flag: "\u{1F1E8}\u{1F1F1}", lat: -35.7, lng: -71.5, region: "Americas", status: "itemized", souls: 4, outside194: false },
+  { iso: "CN", name: "China", flag: "🇨🇳", lat: 35.9, lng: 104.2, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "CO", name: "Colombia", flag: "\u{1F1E8}\u{1F1F4}", lat: 4.6, lng: -74.3, region: "Americas", status: "itemized", souls: 3, outside194: false },
+  { iso: "KM", name: "Comoros", flag: "🇰🇲", lat: -11.9, lng: 43.9, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "CG", name: "Republic of the Congo", flag: "🇨🇬", lat: -0.2, lng: 15.8, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "CD", name: "DR Congo", flag: "\u{1F1E8}\u{1F1E9}", lat: -4.0, lng: 21.8, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "CR", name: "Costa Rica", flag: "\u{1F1E8}\u{1F1F7}", lat: 9.7, lng: -83.8, region: "Americas", status: "itemized", souls: 3, outside194: false },
+  { iso: "CI", name: "Côte d'Ivoire", flag: "🇨🇮", lat: 7.5, lng: -5.5, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "HR", name: "Croatia", flag: "\u{1F1ED}\u{1F1F7}", lat: 45.1, lng: 15.2, region: "Europe", status: "itemized", souls: 3, outside194: false },
+  { iso: "CU", name: "Cuba", flag: "🇨🇺", lat: 21.5, lng: -77.8, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "CY", name: "Cyprus", flag: "🇨🇾", lat: 35.1, lng: 33.4, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "CZ", name: "Czech Republic", flag: "\u{1F1E8}\u{1F1FF}", lat: 49.8, lng: 15.5, region: "Europe", status: "itemized", souls: 5, outside194: false },
+  { iso: "DK", name: "Denmark", flag: "🇩🇰", lat: 56.3, lng: 9.5, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "DJ", name: "Djibouti", flag: "🇩🇯", lat: 11.8, lng: 42.6, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "DM", name: "Dominica", flag: "🇩🇲", lat: 15.4, lng: -61.4, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "DO", name: "Dominican Republic", flag: "🇩🇴", lat: 18.7, lng: -70.2, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "EC", name: "Ecuador", flag: "\u{1F1EA}\u{1F1E8}", lat: -1.8, lng: -78.2, region: "Americas", status: "itemized", souls: 7, outside194: false },
+  { iso: "EG", name: "Egypt", flag: "\u{1F1EA}\u{1F1EC}", lat: 26.8, lng: 30.8, region: "Africa", status: "itemized", souls: 4, outside194: false },
+  { iso: "SV", name: "El Salvador", flag: "\u{1F1F8}\u{1F1FB}", lat: 13.8, lng: -88.9, region: "Americas", status: "itemized", souls: 2, outside194: false },
+  { iso: "GQ", name: "Equatorial Guinea", flag: "🇬🇶", lat: 1.7, lng: 10.3, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "ER", name: "Eritrea", flag: "🇪🇷", lat: 15.2, lng: 39.8, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "EE", name: "Estonia", flag: "🇪🇪", lat: 58.6, lng: 25.0, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "SZ", name: "Eswatini (Swaziland)", flag: "\u{1F1F8}\u{1F1FF}", lat: -26.5, lng: 31.5, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "ET", name: "Ethiopia", flag: "🇪🇹", lat: 9.1, lng: 40.5, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "FJ", name: "Fiji", flag: "\u{1F1EB}\u{1F1EF}", lat: -17.7, lng: 178.0, region: "Oceania", status: "itemized", souls: 1, outside194: false },
+  { iso: "FI", name: "Finland", flag: "\u{1F1EB}\u{1F1EE}", lat: 61.9, lng: 25.7, region: "Europe", status: "itemized", souls: 9, outside194: false },
+  { iso: "FR", name: "France", flag: "\u{1F1EB}\u{1F1F7}", lat: 46.2, lng: 2.2, region: "Europe", status: "itemized", souls: 14, outside194: false },
+  { iso: "GA", name: "Gabon", flag: "🇬🇦", lat: -0.8, lng: 11.6, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "GM", name: "Gambia", flag: "🇬🇲", lat: 13.4, lng: -15.3, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "GE", name: "Georgia", flag: "🇬🇪", lat: 42.3, lng: 43.4, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "DE", name: "Germany", flag: "\u{1F1E9}\u{1F1EA}", lat: 51.2, lng: 10.5, region: "Europe", status: "itemized", souls: 42, outside194: false },
+  { iso: "GH", name: "Ghana", flag: "\u{1F1EC}\u{1F1ED}", lat: 7.9, lng: -1.0, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "GR", name: "Greece", flag: "\u{1F1EC}\u{1F1F7}", lat: 39.1, lng: 21.8, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "GD", name: "Grenada", flag: "🇬🇩", lat: 12.1, lng: -61.7, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "GT", name: "Guatemala", flag: "\u{1F1EC}\u{1F1F9}", lat: 15.8, lng: -90.2, region: "Americas", status: "itemized", souls: 4, outside194: false },
+  { iso: "GN", name: "Guinea", flag: "🇬🇳", lat: 9.9, lng: -9.7, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "GW", name: "Guinea-Bissau", flag: "🇬🇼", lat: 11.8, lng: -15.2, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "GY", name: "Guyana", flag: "🇬🇾", lat: 4.9, lng: -58.9, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "HT", name: "Haiti", flag: "🇭🇹", lat: 18.9, lng: -72.3, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "HN", name: "Honduras", flag: "\u{1F1ED}\u{1F1F3}", lat: 15.2, lng: -86.2, region: "Americas", status: "itemized", souls: 5, outside194: false },
+  { iso: "HU", name: "Hungary", flag: "\u{1F1ED}\u{1F1FA}", lat: 47.2, lng: 19.5, region: "Europe", status: "itemized", souls: 26, outside194: false },
+  { iso: "IS", name: "Iceland", flag: "🇮🇸", lat: 64.9, lng: -19.0, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "IN", name: "India", flag: "\u{1F1EE}\u{1F1F3}", lat: 20.6, lng: 79.0, region: "Asia", status: "itemized", souls: 69, outside194: false },
+  { iso: "ID", name: "Indonesia", flag: "\u{1F1EE}\u{1F1E9}", lat: -0.8, lng: 113.9, region: "Asia", status: "itemized", souls: 103, outside194: false },
+  { iso: "IR", name: "Iran", flag: "🇮🇷", lat: 32.4, lng: 53.7, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "IQ", name: "Iraq", flag: "\u{1F1EE}\u{1F1F6}", lat: 33.2, lng: 43.7, region: "Asia", status: "itemized", souls: 2, outside194: false },
+  { iso: "IE", name: "Ireland", flag: "\u{1F1EE}\u{1F1EA}", lat: 53.4, lng: -8.2, region: "Europe", status: "itemized", souls: 2, outside194: false },
+  { iso: "IL", name: "Israel", flag: "\u{1F1EE}\u{1F1F1}", lat: 31.0, lng: 34.9, region: "Asia", status: "itemized", souls: 6, outside194: false },
+  { iso: "IT", name: "Italy", flag: "\u{1F1EE}\u{1F1F9}", lat: 41.9, lng: 12.6, region: "Europe", status: "itemized", souls: 13, outside194: false },
+  { iso: "JM", name: "Jamaica", flag: "\u{1F1EF}\u{1F1F2}", lat: 18.1, lng: -77.3, region: "Americas", status: "itemized", souls: 1, outside194: false },
+  { iso: "JP", name: "Japan", flag: "\u{1F1EF}\u{1F1F5}", lat: 36.2, lng: 138.3, region: "Asia", status: "itemized", souls: 9, outside194: false },
+  { iso: "JO", name: "Jordan", flag: "🇯🇴", lat: 30.6, lng: 36.2, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "KZ", name: "Kazakhstan", flag: "🇰🇿", lat: 48.0, lng: 66.9, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "KE", name: "Kenya", flag: "\u{1F1F0}\u{1F1EA}", lat: -0.0, lng: 37.9, region: "Africa", status: "itemized", souls: 3, outside194: false },
+  { iso: "KI", name: "Kiribati", flag: "🇰🇮", lat: 1.9, lng: -157.4, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "KW", name: "Kuwait", flag: "🇰🇼", lat: 29.3, lng: 47.5, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "KG", name: "Kyrgyzstan", flag: "🇰🇬", lat: 41.2, lng: 74.8, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "LA", name: "Laos", flag: "\u{1F1F1}\u{1F1E6}", lat: 19.9, lng: 102.5, region: "Asia", status: "itemized", souls: 2, outside194: false },
+  { iso: "LV", name: "Latvia", flag: "\u{1F1F1}\u{1F1FB}", lat: 56.9, lng: 24.6, region: "Europe", status: "itemized", souls: 6, outside194: false },
+  { iso: "LB", name: "Lebanon", flag: "\u{1F1F1}\u{1F1E7}", lat: 33.9, lng: 35.9, region: "Asia", status: "itemized", souls: 1, outside194: false },
+  { iso: "LS", name: "Lesotho", flag: "🇱🇸", lat: -29.6, lng: 28.2, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "LR", name: "Liberia", flag: "\u{1F1F1}\u{1F1F7}", lat: 6.4, lng: -9.4, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "LY", name: "Libya", flag: "🇱🇾", lat: 26.3, lng: 17.2, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "LI", name: "Liechtenstein", flag: "🇱🇮", lat: 47.2, lng: 9.6, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "LT", name: "Lithuania", flag: "\u{1F1F1}\u{1F1F9}", lat: 55.2, lng: 23.9, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "LU", name: "Luxembourg", flag: "🇱🇺", lat: 49.8, lng: 6.1, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "MG", name: "Madagascar", flag: "🇲🇬", lat: -18.8, lng: 46.9, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "MW", name: "Malawi", flag: "\u{1F1F2}\u{1F1FC}", lat: -13.3, lng: 34.3, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "MY", name: "Malaysia", flag: "\u{1F1F2}\u{1F1FE}", lat: 4.2, lng: 101.9, region: "Asia", status: "itemized", souls: 15, outside194: false },
+  { iso: "MV", name: "Maldives", flag: "\u{1F1F2}\u{1F1FB}", lat: 3.2, lng: 73.2, region: "Asia", status: "itemized", souls: 1, outside194: false },
+  { iso: "ML", name: "Mali", flag: "🇲🇱", lat: 17.6, lng: -4.0, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "MT", name: "Malta", flag: "🇲🇹", lat: 35.9, lng: 14.4, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "MH", name: "Marshall Islands", flag: "🇲🇭", lat: 7.1, lng: 171.2, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "MR", name: "Mauritania", flag: "\u{1F1F2}\u{1F1F7}", lat: 21.0, lng: -10.9, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "MU", name: "Mauritius", flag: "🇲🇺", lat: -20.3, lng: 57.6, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "MX", name: "Mexico", flag: "\u{1F1F2}\u{1F1FD}", lat: 23.6, lng: -102.6, region: "Americas", status: "itemized", souls: 21, outside194: false },
+  { iso: "FM", name: "Micronesia", flag: "🇫🇲", lat: 7.4, lng: 150.6, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "MD", name: "Moldova", flag: "\u{1F1F2}\u{1F1E9}", lat: 47.4, lng: 28.4, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "MC", name: "Monaco", flag: "🇲🇨", lat: 43.7, lng: 7.4, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "MN", name: "Mongolia", flag: "🇲🇳", lat: 46.9, lng: 103.8, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "ME", name: "Montenegro", flag: "🇲🇪", lat: 42.7, lng: 19.4, region: "Europe", status: "code", souls: null, outside194: false },
+  { iso: "MA", name: "Morocco", flag: "\u{1F1F2}\u{1F1E6}", lat: 31.8, lng: -7.1, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "MZ", name: "Mozambique", flag: "🇲🇿", lat: -18.7, lng: 35.5, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "MM", name: "Myanmar", flag: "🇲🇲", lat: 21.9, lng: 95.9, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "NA", name: "Namibia", flag: "🇳🇦", lat: -22.9, lng: 18.5, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "NR", name: "Nauru", flag: "🇳🇷", lat: -0.5, lng: 166.9, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "NP", name: "Nepal", flag: "\u{1F1F3}\u{1F1F5}", lat: 28.4, lng: 84.1, region: "Asia", status: "itemized", souls: 3, outside194: false },
+  { iso: "NL", name: "Netherlands", flag: "\u{1F1F3}\u{1F1F1}", lat: 52.1, lng: 5.3, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "NZ", name: "New Zealand", flag: "🇳🇿", lat: -40.9, lng: 174.9, region: "Oceania", status: "additional", souls: null, outside194: false },
+  { iso: "NI", name: "Nicaragua", flag: "\u{1F1F3}\u{1F1EE}", lat: 12.9, lng: -85.2, region: "Americas", status: "itemized", souls: 1, outside194: false },
+  { iso: "NE", name: "Niger", flag: "🇳🇪", lat: 17.6, lng: 8.1, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "NG", name: "Nigeria", flag: "\u{1F1F3}\u{1F1EC}", lat: 9.1, lng: 8.7, region: "Africa", status: "itemized", souls: 3, outside194: false },
+  { iso: "KP", name: "North Korea", flag: "🇰🇵", lat: 40.3, lng: 127.5, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "MK", name: "North Macedonia", flag: "🇲🇰", lat: 41.6, lng: 21.7, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "NO", name: "Norway", flag: "\u{1F1F3}\u{1F1F4}", lat: 60.5, lng: 8.5, region: "Europe", status: "itemized", souls: 1, outside194: false },
+  { iso: "OM", name: "Oman", flag: "🇴🇲", lat: 21.5, lng: 55.9, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "PK", name: "Pakistan", flag: "\u{1F1F5}\u{1F1F0}", lat: 30.4, lng: 69.3, region: "Asia", status: "itemized", souls: 3, outside194: false },
+  { iso: "PW", name: "Palau", flag: "🇵🇼", lat: 7.5, lng: 134.6, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "PA", name: "Panama", flag: "🇵🇦", lat: 8.5, lng: -80.8, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "PG", name: "Papua New Guinea", flag: "\u{1F1F5}\u{1F1EC}", lat: -6.3, lng: 143.9, region: "Oceania", status: "itemized", souls: 10, outside194: false },
+  { iso: "PY", name: "Paraguay", flag: "🇵🇾", lat: -23.4, lng: -58.4, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "PE", name: "Peru", flag: "\u{1F1F5}\u{1F1EA}", lat: -9.2, lng: -75.0, region: "Americas", status: "itemized", souls: 13, outside194: false },
+  { iso: "PH", name: "Philippines", flag: "\u{1F1F5}\u{1F1ED}", lat: 12.9, lng: 121.8, region: "Asia", status: "itemized", souls: 90, outside194: false },
+  { iso: "PL", name: "Poland", flag: "\u{1F1F5}\u{1F1F1}", lat: 51.9, lng: 19.1, region: "Europe", status: "itemized", souls: 12, outside194: false },
+  { iso: "PT", name: "Portugal", flag: "\u{1F1F5}\u{1F1F9}", lat: 39.4, lng: -8.2, region: "Europe", status: "itemized", souls: 8, outside194: false },
+  { iso: "QA", name: "Qatar", flag: "\u{1F1F6}\u{1F1E6}", lat: 25.4, lng: 51.2, region: "Asia", status: "itemized", souls: 2, outside194: false },
+  { iso: "RO", name: "Romania", flag: "\u{1F1F7}\u{1F1F4}", lat: 45.9, lng: 25.0, region: "Europe", status: "itemized", souls: 1, outside194: false },
+  { iso: "RU", name: "Russia", flag: "\u{1F1F7}\u{1F1FA}", lat: 61.5, lng: 105.3, region: "Europe", status: "itemized", souls: 6, outside194: false },
+  { iso: "RW", name: "Rwanda", flag: "🇷🇼", lat: -1.9, lng: 29.9, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "KN", name: "Saint Kitts and Nevis", flag: "🇰🇳", lat: 17.3, lng: -62.7, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "LC", name: "Saint Lucia", flag: "🇱🇨", lat: 13.9, lng: -61.0, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "VC", name: "Saint Vincent and the Grenadines", flag: "🇻🇨", lat: 13.3, lng: -61.2, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "WS", name: "Samoa", flag: "🇼🇸", lat: -13.8, lng: -172.1, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "SM", name: "San Marino", flag: "🇸🇲", lat: 43.9, lng: 12.5, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "ST", name: "Sao Tome and Principe", flag: "🇸🇹", lat: 0.2, lng: 6.6, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "SA", name: "Saudi Arabia", flag: "\u{1F1F8}\u{1F1E6}", lat: 23.9, lng: 45.1, region: "Asia", status: "itemized", souls: 11, outside194: false },
+  { iso: "SN", name: "Senegal", flag: "🇸🇳", lat: 14.5, lng: -14.5, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "RS", name: "Serbia", flag: "\u{1F1F7}\u{1F1F8}", lat: 44.0, lng: 21.0, region: "Europe", status: "itemized", souls: 4, outside194: false },
+  { iso: "SC", name: "Seychelles", flag: "🇸🇨", lat: -4.7, lng: 55.5, region: "Africa", status: "mission", souls: null, outside194: false },
+  { iso: "SL", name: "Sierra Leone", flag: "🇸🇱", lat: 8.5, lng: -11.8, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "SG", name: "Singapore", flag: "\u{1F1F8}\u{1F1EC}", lat: 1.4, lng: 103.8, region: "Asia", status: "itemized", souls: 2, outside194: false },
+  { iso: "SK", name: "Slovakia", flag: "\u{1F1F8}\u{1F1F0}", lat: 48.7, lng: 19.7, region: "Europe", status: "itemized", souls: 1, outside194: false },
+  { iso: "SI", name: "Slovenia", flag: "\u{1F1F8}\u{1F1EE}", lat: 46.2, lng: 15.0, region: "Europe", status: "itemized", souls: 2, outside194: false },
+  { iso: "SB", name: "Solomon Islands", flag: "\u{1F1F8}\u{1F1E7}", lat: -9.6, lng: 160.2, region: "Oceania", status: "itemized", souls: 1, outside194: false },
+  { iso: "SO", name: "Somalia", flag: "🇸🇴", lat: 5.2, lng: 46.2, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "ZA", name: "South Africa", flag: "\u{1F1FF}\u{1F1E6}", lat: -30.6, lng: 22.9, region: "Africa", status: "itemized", souls: 13, outside194: false },
+  { iso: "KR", name: "South Korea", flag: "\u{1F1F0}\u{1F1F7}", lat: 35.9, lng: 127.8, region: "Asia", status: "itemized", souls: 16, outside194: false },
+  { iso: "SS", name: "South Sudan", flag: "🇸🇸", lat: 7.9, lng: 30.0, region: "Africa", status: "code", souls: null, outside194: false },
+  { iso: "ES", name: "Spain", flag: "\u{1F1EA}\u{1F1F8}", lat: 40.5, lng: -3.7, region: "Europe", status: "itemized", souls: 7, outside194: false },
+  { iso: "LK", name: "Sri Lanka", flag: "🇱🇰", lat: 7.9, lng: 80.8, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "SD", name: "Sudan", flag: "🇸🇩", lat: 12.9, lng: 30.2, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "SR", name: "Suriname", flag: "🇸🇷", lat: 3.9, lng: -56.0, region: "Americas", status: "mission", souls: null, outside194: false },
+  { iso: "SE", name: "Sweden", flag: "\u{1F1F8}\u{1F1EA}", lat: 60.1, lng: 18.6, region: "Europe", status: "itemized", souls: 44, outside194: false },
+  { iso: "CH", name: "Switzerland", flag: "🇨🇭", lat: 46.8, lng: 8.2, region: "Europe", status: "additional", souls: null, outside194: false },
+  { iso: "SY", name: "Syria", flag: "🇸🇾", lat: 34.8, lng: 39.0, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "TJ", name: "Tajikistan", flag: "🇹🇯", lat: 38.9, lng: 71.3, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "TZ", name: "Tanzania", flag: "\u{1F1F9}\u{1F1FF}", lat: -6.4, lng: 34.9, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "TH", name: "Thailand", flag: "\u{1F1F9}\u{1F1ED}", lat: 15.9, lng: 100.99, region: "Asia", status: "itemized", souls: 117, outside194: false },
+  { iso: "TL", name: "Timor-Leste", flag: "🇹🇱", lat: -8.9, lng: 125.7, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "TG", name: "Togo", flag: "🇹🇬", lat: 8.6, lng: 0.8, region: "Africa", status: "additional", souls: null, outside194: false },
+  { iso: "TO", name: "Tonga", flag: "🇹🇴", lat: -21.2, lng: -175.2, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "TT", name: "Trinidad and Tobago", flag: "\u{1F1F9}\u{1F1F9}", lat: 10.7, lng: -61.2, region: "Americas", status: "itemized", souls: 2, outside194: false },
+  { iso: "TN", name: "Tunisia", flag: "\u{1F1F9}\u{1F1F3}", lat: 33.9, lng: 9.5, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "TR", name: "Turkey", flag: "\u{1F1F9}\u{1F1F7}", lat: 38.96, lng: 35.2, region: "Asia", status: "itemized", souls: 5, outside194: false },
+  { iso: "TM", name: "Turkmenistan", flag: "🇹🇲", lat: 38.97, lng: 59.6, region: "Asia", status: "mission", souls: null, outside194: false },
+  { iso: "TV", name: "Tuvalu", flag: "🇹🇻", lat: -7.1, lng: 177.6, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "UG", name: "Uganda", flag: "\u{1F1FA}\u{1F1EC}", lat: 1.4, lng: 32.3, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "UA", name: "Ukraine", flag: "\u{1F1FA}\u{1F1E6}", lat: 48.4, lng: 31.2, region: "Europe", status: "itemized", souls: 8, outside194: false },
+  { iso: "AE", name: "United Arab Emirates", flag: "🇦🇪", lat: 23.4, lng: 53.8, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "GB", name: "United Kingdom", flag: "\u{1F1EC}\u{1F1E7}", lat: 55.4, lng: -3.4, region: "Europe", status: "itemized", souls: 20, outside194: false },
+  { iso: "US", name: "United States", flag: "\u{1F1FA}\u{1F1F8}", lat: 39.8, lng: -98.6, region: "Americas", status: "itemized", souls: 1346, outside194: false },
+  { iso: "UY", name: "Uruguay", flag: "🇺🇾", lat: -32.5, lng: -55.8, region: "Americas", status: "additional", souls: null, outside194: false },
+  { iso: "UZ", name: "Uzbekistan", flag: "🇺🇿", lat: 41.4, lng: 64.6, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "VU", name: "Vanuatu", flag: "🇻🇺", lat: -15.4, lng: 166.9, region: "Oceania", status: "mission", souls: null, outside194: false },
+  { iso: "VE", name: "Venezuela", flag: "\u{1F1FB}\u{1F1EA}", lat: 6.4, lng: -66.6, region: "Americas", status: "itemized", souls: 2, outside194: false },
+  { iso: "VN", name: "Vietnam", flag: "\u{1F1FB}\u{1F1F3}", lat: 14.1, lng: 108.3, region: "Asia", status: "itemized", souls: 5, outside194: false },
+  { iso: "YE", name: "Yemen", flag: "🇾🇪", lat: 15.6, lng: 48.5, region: "Asia", status: "additional", souls: null, outside194: false },
+  { iso: "ZM", name: "Zambia", flag: "\u{1F1FF}\u{1F1F2}", lat: -13.1, lng: 27.8, region: "Africa", status: "itemized", souls: 2, outside194: false },
+  { iso: "ZW", name: "Zimbabwe", flag: "\u{1F1FF}\u{1F1FC}", lat: -19.0, lng: 29.2, region: "Africa", status: "itemized", souls: 1, outside194: false },
+  { iso: "VA", name: "Vatican City", flag: "🇻🇦", lat: 41.9, lng: 12.45, region: "Europe", status: "mission", souls: null, outside194: false },
+  { iso: "TW", name: "Taiwan", flag: "\u{1F1F9}\u{1F1FC}", lat: 23.7, lng: 121.0, region: "Asia", status: "itemized", souls: 13, outside194: true },
+  { iso: "PR", name: "Puerto Rico", flag: "\u{1F1F5}\u{1F1F7}", lat: 18.2, lng: -66.5, region: "Americas", status: "itemized", souls: 2, outside194: true },
+  { iso: "MQ", name: "Martinique", flag: "\u{1F1F2}\u{1F1F6}", lat: 14.6, lng: -61.0, region: "Americas", status: "itemized", souls: 1, outside194: true },
+  { iso: "AW", name: "Aruba", flag: "🇦🇼", lat: 12.5, lng: -70.0, region: "Americas", status: "additional", souls: null, outside194: true },
+  { iso: "BM", name: "Bermuda", flag: "🇧🇲", lat: 32.3, lng: -64.8, region: "Americas", status: "additional", souls: null, outside194: true },
+  { iso: "HK", name: "Hong Kong", flag: "🇭🇰", lat: 22.3, lng: 114.2, region: "Asia", status: "additional", souls: null, outside194: true },
+  { iso: "TC", name: "Turks and Caicos Islands", flag: "🇹🇨", lat: 21.7, lng: -71.8, region: "Americas", status: "additional", souls: null, outside194: true },
+  { iso: "XK", name: "Kosovo", flag: "🇽🇰", lat: 42.6, lng: 20.9, region: "Europe", status: "additional", souls: null, outside194: true },
+];
+
+const LAND_RINGS = [[339,-11,392,-48,392,-85,403,-103,365,-117,346,-115,338,-95,308,-84,296,-66,293,-46,308,-35,304,-13,319,-12],[-87,272,-87,254,-120,255,-129,209,-171,206,-148,211,-114,264,-88,272],[-1228,483,-1274,501,-1279,515,-1305,535,-1300,551,-1355,589,-1375,580,-1410,594,-1410,687,-1365,679,-1281,695,-1258,685,-1244,692,-1243,684,-1153,679,-1139,674,-1153,669,-1135,667,-1089,664,-1078,669,-1088,673,-1082,677,-1061,678,-1015,667,-977,676,-961,673,-961,663,-942,681,-965,691,-952,709,-929,703,-915,692,-924,687,-905,685,-905,675,-892,683,-880,676,-874,662,-855,689,-813,682,-814,662,-858,656,-942,600,-947,581,-932,579,-923,562,-823,543,-821,525,-799,504,-786,518,-798,539,-765,557,-785,579,-773,590,-781,614,-738,615,-696,602,-693,581,-676,574,-646,594,-614,561,-618,555,-573,538,-557,514,-600,495,-664,495,-711,461,-651,485,-642,480,-651,473,-645,455,-615,452,-605,463,-598,452,-661,430,-644,446,-671,445,-678,463,-692,467,-715,443,-749,443,-827,410,-826,446,-884,476,-916,474,-948,486,-1200,483],[-798,718,-808,727,-781,726,-763,718,-795,717],[-936,739,-968,739,-940,742],[-968,777,-956,773,-973,768,-986,778,-974,777],[-881,733,-924,738,-929,748,-968,761,-916,757,-892,745,-811,747,-801,743,-805,736,-861,734],[-1113,771,-1099,769,-1120,763,-1135,766,-1127,769],[-556,505,-568,491,-535,485,-531,459,-542,470,-554,462,-594,472,-567,505,-554,508],[-839,642,-801,628,-872,626,-859,648,-844,644],[-788,713,-688,695,-670,682,-688,677,-619,659,-639,641,-680,653,-647,625,-650,618,-688,628,-662,610,-748,637,-786,637,-740,645,-727,663,-773,688,-895,698,-885,702,-899,702,-902,712,-884,725,-858,728,-866,721,-858,715,-823,727,-808,711],[-945,731,-905,728,-943,710,-960,719,-955,728],[-1228,750,-1162,766,-1171,755,-1215,748],[-1327,532,-1318,533,-1316,514,-1332,534],[-1055,782,-997,768,-1054,778],[-1235,478,-1281,493,-1284,500,-1258,495,-1239,483],[-1215,734,-1155,724,-1231,699,-1259,709,-1239,727,-1249,732],[-1078,748,-1059,749,-1063,739,-1122,734,-1139,737,-1118,741,-1177,742,-1154,754,-1091,744,-1105,753,-1082,751],[-1065,721,-1011,686,-1027,685,-1024,678,-1133,676,-1173,690,-1124,694,-1179,695,-1161,703,-1194,706,-1186,713,-1152,723,-1099,719,-1082,706,-1084,721,-1075,722],[-1004,717,-1016,723,-1004,728,-974,727,-980,720,-965,715,-967,706,-984,703,-1025,718],[-985,756,-982,739,-1009,740,-1026,753,-986,755],[-960,795,-924,801,-858,782,-929,773,-940,776,-932,783,-967,790],[-916,807,-793,820,-619,815,-712,787,-769,782,-754,774,-806,751,-895,754,-878,761,-883,768,-850,764,-880,773,-851,782,-869,791,-818,793,-914,804],[-752,665,-770,661,-768,672,-751,666],[-963,685,-963,678,-998,684,-966,687],[-1228,483,-948,486,-916,474,-884,476,-826,446,-827,410,-749,443,-715,443,-692,467,-678,463,-670,441,-701,430,-708,417,-700,410,-737,403,-719,403,-740,401,-749,383,-755,389,-751,378,-759,366,-764,385,-770,376,-757,350,-813,309,-801,264,-807,246,-841,296,-947,290,-971,273,-975,254,-990,259,-1010,289,-1040,288,-1065,312,-1110,308,-1171,320,-1206,340,-1244,397,-1239,448,-1247,475,-1226,464,-1225,474],[-1532,571,-1521,568,-1540,559,-1547,566,-1538,570],[-1410,687,-1410,594,-1375,580,-1355,589,-1300,551,-1305,540,-1341,573,-1399,587,-1471,600,-1517,583,-1506,604,-1584,552,-1649,538,-1587,562,-1570,581,-1620,578,-1625,591,-1654,596,-1657,612,-1608,628,-1615,635,-1608,639,-1650,635,-1681,647,-1617,652,-1668,674,-1662,679,-1566,703,-1410,687],[874,485,852,463,832,466,825,448,800,442,809,425,802,417,742,426,712,420,682,400,667,405,649,430,620,428,585,449,559,443,560,407,541,417,525,411,503,439,530,446,530,462,491,457,465,477,476,497,486,491,508,509,557,499,614,500,600,512,617,522,614,532,691,546,734,527,769,537,800,501,834,503,868,491],[560,407,559,443,585,449,620,428,649,430,667,405,682,400,712,415,704,409,730,402,718,395,693,401,677,390,678,366,586,421,571,407],[1410,-27,1477,-62,1472,-74,1508,-103,1479,-101,1448,-77,1426,-94,1410,-92,1410,-59],[1513,-59,1497,-64,1484,-55,1508,-55,1521,-42,1515,-56],[1410,-27,1410,-92,1376,-84,1387,-74,1379,-55,1336,-37,1330,-42,1320,-29,1337,-23,1305,-11,1340,-9,1354,-35,1374,-18,1399,-25],[1250,-89,1244,-102,1234,-103,1240,-93],[1179,39,1173,31,1190,7,1178,6,1162,-41,1149,-42,1102,-31,1091,12,1096,18,1105,6,1146,13,1159,41,1170,41],[1294,-29,1308,-40,1281,-30],[1279,20,1284,-9,1276,16],[1229,7,1251,15,1244,3,1202,1,1200,-7,1209,-16,1233,-8,1215,-20,1231,-54,1215,-47,1210,-27,1198,-58,1188,-29,1200,4,1217,9],[1213,-86,1229,-81,1213,-90,1199,-89,1207,-83],[1085,-65,1157,-84,1083,-78,1054,-69,1060,-60,1081,-64],[1044,-12,1061,-32,1058,-59,1047,-59,953,53,975,50,1025,12,1040,-12],[-686,-521,-650,-542,-686,-544],[-576,-300,-585,-342,-568,-366,-592,-384,-623,-385,-628,-407,-651,-407,-650,-417,-634,-422,-673,-451,-676,-459,-656,-468,-691,-503,-682,-519,-719,-515,-734,-489,-712,-444,-722,-419,-698,-339,-705,-311,-683,-267,-684,-244,-663,-217,-644,-227,-628,-219,-578,-250,-586,-270,-557,-272,-541,-254,-536,-267,-563,-286],[-686,-521,-686,-544,-670,-544,-692,-550,-747,-524,-711,-536,-694,-520],[-696,-175,-678,-228,-670,-228,-684,-244,-683,-267,-705,-311,-698,-339,-722,-419,-712,-444,-734,-489,-719,-515,-686,-518,-709,-524,-710,-533,-726,-530,-749,-518,-756,-482,-741,-465,-756,-462,-743,-437,-732,-441,-727,-420,-743,-429,-736,-369,-714,-322,-699,-180],[293,-46,308,-84,287,-86,284,-118,296,-122,297,-132,272,-116,222,-111,217,-74,175,-81,163,-59,122,-59,160,-37,195,48,224,38,257,50,297,44,312,20,299,4,293,-34],[416,-18,410,26,421,40,450,48,478,78,489,111,511,117,494,66,418,-16],[392,-48,339,-11,350,17,340,41,353,53,381,34,418,37,410,26,416,-18,396,-44],[246,80,219,123,230,154,239,153,239,196,250,196,250,216,369,216,375,182,384,176,368,166,340,84,327,120,313,96,268,92,258,101,239,84],[239,192,239,153,230,154,219,123,229,109,180,76,153,72,139,93,155,97,135,140,152,163,159,200,148,224,159,230,199,211],[-717,193,-717,177,-739,177,-744,183,-723,183,-734,192,-726,195],[-717,177,-716,195,-683,182,-717,174],[491,457,467,439,486,412,478,405,400,428,367,446,392,463,382,468,398,472,401,488,354,498,338,515,318,513,313,523,327,525,309,547,282,553,274,579,291,592,281,596,315,620,300,626,302,649,290,660,300,667,286,681,321,689,411,665,384,651,332,657,348,650,349,635,370,629,372,642,396,636,404,638,398,646,421,655,439,651,445,658,434,676,463,673,468,667,456,661,464,657,537,679,545,678,535,672,599,673,611,679,605,689,685,671,692,676,669,685,667,700,699,720,728,712,718,704,737,674,713,654,724,652,751,668,749,680,736,686,744,696,731,704,749,711,747,718,763,701,759,709,776,712,815,707,805,726,868,729,860,734,872,741,1008,753,1043,766,1072,754,1141,748,1094,731,1232,719,1233,727,1270,725,1313,698,1322,708,1399,705,1391,714,1405,718,1495,712,1530,698,1590,699,1610,684,1679,686,1696,677,1708,680,1705,691,1786,684,1800,680,1800,640,1774,637,1792,614,1737,608,1703,590,1689,597,1635,590,1620,574,1632,568,1621,541,1568,503,1554,546,1559,559,1637,603,1645,616,1601,597,1593,609,1567,605,1542,589,1550,583,1422,582,1351,539,1399,534,1414,523,1401,477,1349,427,1308,416,1310,443,1331,445,1350,478,1310,471,1277,490,1259,520,1236,527,1202,520,1208,512,1179,488,1144,495,1085,485,988,513,973,490,922,500,874,485,834,503,800,501,769,537,734,527,691,546,614,532,617,522,600,512,614,500,557,499,508,509,486,491,476,497,465,477,486,458],[938,799,979,796,1002,787,999,778,912,792],[1028,782,1051,772,994,768,1021,782],[1388,751,1451,745,1443,738,1390,736,1370,742,1375,749],[1399,723,1420,728,1436,722,1400,723],[227,535,197,536,213,544,226,538],[535,727,579,745,682,759,689,755,682,752,585,733,554,713,575,697,516,705,544,726],[1429,529,1447,482,1432,486,1426,471,1435,454,1427,460,1421,453,1417,525,1426,536],[-1749,663,-1743,654,-1746,661,-1719,660,-1699,650,-1725,645,-1730,633,-1787,652,-1800,641,-1800,680,-1775,672],[-1787,699,-1800,698,-1799,706,-1777,701],[334,453,365,448,339,437,325,446,336,451],[-612,-514,-578,-511,-607,-518],[152,786,215,779,159,757,104,785,137,785],[311,686,286,681,290,688,277,692,248,677,212,684,180,676,126,631,123,592,110,580,104,586,84,575,57,577,50,611,105,636,148,668,245,700,282,702,313,695,300,692],[274,789,185,787,254,793],[247,768,207,766,233,770],[-468,815,-271,824,-208,816,-314,809,-122,802,-200,790,-177,790,-197,776,-185,759,-217,756,-198,750,-196,742,-207,741,-194,732,-236,723,-223,712,-248,713,-218,697,-255,704,-252,697,-264,692,-223,691,-398,645,-428,618,-434,592,-448,592,-483,600,-516,627,-540,662,-509,689,-547,686,-544,698,-514,696,-558,706,-547,716,-586,745,-685,750,-714,759,-668,763,-733,769,-657,783,-680,790,-626,806,-469,811],[689,-482,706,-488,687,-493,689,-484],[163,-284,199,-283,199,-246,216,-265,233,-251,257,-253,294,-220,312,-221,318,-257,307,-266,328,-266,325,-281,275,-330,196,-345,182,-336,171,-297],[290,-287,270,-297,277,-304,293,-291],[290,-287,277,-304,270,-297,285,-285],[-1171,320,-1110,308,-1065,312,-1040,288,-1010,289,-990,259,-971,254,-977,215,-959,185,-944,178,-908,189,-903,206,-868,209,-878,179,-910,175,-904,157,-917,157,-922,142,-947,159,-980,158,-1050,189,-1060,223,-1122,285,-1132,307,-1148,313,-1147,297,-1094,229,-1100,224,-1123,255,-1150,272,-1142,281,-1167,311],[-576,-300,-538,-318,-534,-335,-549,-347,-578,-342,-579,-308],[-534,-335,-538,-318,-576,-300,-536,-259,-546,-256,-543,-239,-554,-238,-558,-222,-579,-220,-582,-163,-601,-162,-605,-138,-654,-116,-653,-98,-701,-111,-705,-95,-732,-95,-740,-76,-729,-53,-699,-44,-698,16,-675,19,-656,6,-634,20,-648,39,-631,36,-607,50,-590,11,-560,23,-530,20,-513,40,-500,16,-507,1,-486,-4,-486,-14,-478,-7,-449,-17,-446,-28,-400,-30,-352,-55,-351,-90,-387,-131,-410,-218,-476,-247,-489,-285,-527,-329],[-695,-110,-653,-98,-654,-116,-605,-138,-601,-162,-582,-163,-578,-199,-618,-196,-627,-221,-640,-219,-644,-227,-663,-217,-678,-228,-696,-175,-687,-126],[-699,-44,-729,-53,-740,-76,-732,-95,-705,-95,-706,-110,-695,-110,-687,-126,-699,-180,-760,-146,-798,-73,-812,-62,-811,-41,-803,-35,-804,-45,-792,-50,-751,-2,-731,-24,-700,-28,-704,-39],[-669,11,-675,19,-698,16,-699,-44,-707,-38,-700,-28,-731,-24,-744,-7,-790,15,-771,37,-775,83,-749,108,-718,121,-711,118,-733,89,-720,68,-674,59,-672,21],[-773,84,-779,70,-791,87,-804,70,-829,78,-826,93,-777,87],[-826,93,-830,80,-856,97,-856,109,-830,97],[-837,106,-857,108,-877,126,-832,147,-838,108],[-832,147,-873,127,-893,141,-879,155,-834,149],[-893,141,-879,128,-898,132,-896,140],[-922,142,-917,157,-904,157,-910,175,-891,175,-892,155,-882,154,-901,134,-917,138],[-891,175,-881,177,-889,155,-892,167],[-607,50,-631,36,-648,39,-634,20,-656,6,-669,11,-678,26,-674,59,-724,72,-733,89,-720,113,-717,88,-714,107,-699,119,-682,103,-619,104,-624,97,-598,81,-614,57],[-566,17,-596,16,-600,48,-614,57,-598,81,-572,58,-580,39,-572,26],[-545,21,-566,17,-579,46,-572,58,-540,55,-543,26],[-517,40,-530,20,-545,21,-540,55,-518,44],[62,487,81,483,60,460,74,430,18,417,-15,424,-12,453,-46,479,-16,479,-19,490,-10,486,25,504,59,487],[-754,-3,-755,-17,-786,-46,-804,-45,-798,-28,-810,-24,-809,-12,-801,6,-789,12,-758,-1],[-823,228,-784,221,-743,197,-778,195,-771,200,-787,212,-818,222,-850,215,-825,227],[312,-221,280,-214,253,-177,270,-179,295,-156,316,-160,329,-167,322,-210],[294,-220,257,-253,233,-251,209,-266,199,-217,209,-217,209,-182,253,-177,288,-215],[199,-246,199,-283,163,-284,117,-172,247,-173,209,-182,209,-217,199,-217],[-167,133,-176,144,-161,161,-146,163,-122,143,-115,122,-167,121,-168,128,-138,132,-156,133],[-115,122,-117,151,-56,152,-65,245,-49,245,32,187,43,188,36,152,-11,146,-40,132,-54,101,-80,99,-91,120,-115,118],[-171,206,-129,209,-120,255,-87,254,-87,269,-49,245,-65,245,-56,152,-117,151,-122,143,-146,163,-165,158,-165,202],[27,60,19,59,8,102,25,119,36,114,28,76],[148,224,159,200,152,163,135,140,146,130,142,122,133,133,90,125,54,136,41,132,36,114,10,126,3,141,36,152,43,188,120,230,141,221],[27,60,37,122,54,136,90,125,133,133,146,118,118,68,101,68,85,46,59,41,36,60],[145,126,155,97,139,93,155,75,145,45,159,16,97,21,85,43,92,62,118,68,144,113,142,125],[9,107,19,59,11,57,0,107],[0,107,11,57,-20,45,-32,60,-29,107,-4,108],[-80,99,-28,94,-28,48,-77,42,-76,55,-86,62,-82,99],[-137,123,-91,120,-78,83,-92,71,-111,98,-133,86,-151,108,-137,120],[-167,121,-137,123,-151,108,-166,119],[-84,75,-80,42,-114,66,-102,82,-87,75],[-133,86,-111,98,-102,82,-114,66,-131,79],[-54,101,-40,132,4,146,19,113,-29,107,-28,94,-49,99],[274,50,224,38,195,48,160,21,145,45,153,72,180,76,229,109,235,87,272,53],[185,33,160,-37,146,-51,119,-51,115,-29,126,-21,140,-26,144,-15,143,10,131,21,159,16,178,34],[113,21,143,10,144,-15,140,-26,118,-26,111,-41,88,-12,95,9,113,9],[97,21,113,21,113,9,93,10],[308,-84,332,-97,332,-139,302,-148,270,-179,232,-175,219,-160,219,-129,240,-129,239,-109,297,-132,296,-122,284,-118,284,-92,304,-83],[328,-93,343,-102,346,-136,357,-146,350,-167,344,-161,345,-146,327,-137,332,-97],[346,-115,403,-103,408,-147,395,-167,348,-197,355,-240,321,-265,312,-221,327,-202,329,-167,303,-158,302,-148,332,-139,345,-146,350,-167,357,-146,343,-123],[321,-265,307,-266,311,-256,320,-261],[123,-62,163,-59,175,-81,217,-74,222,-111,240,-112,240,-129,219,-129,219,-160,232,-175,117,-172,137,-113,122,-64],[305,-25,308,-35,293,-46,290,-30,299,-25],[357,322,349,290,343,307,351,325,357,322],[495,-125,505,-152,471,-248,440,-248,433,-219,444,-200,439,-174,445,-162,477,-146,492,-120],[95,298,76,328,84,364,111,363,101,338,114,318,100,300],[-87,269,-87,283,-13,317,-22,346,-12,351,84,364,75,335,98,289,93,256,120,230,32,187,-49,245],[356,319,388,328,392,316,370,310,380,300,361,287,349,290,356,313],[516,238,540,237,562,253,550,221,520,226,516,236],[480,295,484,281,477,280,466,286,473,296],[392,316,388,328,410,339,413,358,428,368,448,366,461,351,454,334,486,294,447,287,404,313],[552,223,564,245,598,219,577,186,531,163,520,186,550,196,557,216],[1026,119,1030,139,1074,139,1075,120,1058,113,1063,107,1031,109],[1052,139,1030,139,1026,119,1001,131,992,90,1018,56,983,75,996,116,982,148,989,158,974,181,982,193,1006,197,1011,171,1040,179,1055,144],[1074,139,1052,139,1056,152,1040,179,1011,171,1013,191,1001,200,1022,220,1032,204,1044,204,1048,195,1039,189,1076,149],[1001,200,974,181,989,158,982,148,996,116,986,97,972,166,942,157,943,178,924,203,933,236,941,234,951,261,979,278,987,255,976,235,987,236,992,217,1012,214,1003,204],[1043,102,1075,120,1076,149,1039,189,1048,195,1044,204,1032,204,1022,220,1053,229,1067,224,1081,212,1057,187,1089,149,1092,114,1052,84,1051,96],[1306,417,1275,391,1282,377,1247,375,1254,388,1243,393,1300,423],[1262,372,1283,380,1294,362,1291,345,1265,338,1261,361,1269,363],[878,486,922,500,973,490,988,513,1085,485,1167,491,1157,470,1180,473,1198,463,1135,441,1119,444,1118,431,1104,422,1050,409,964,421,953,435,910,446,903,470,880,479],[973,278,971,266,951,261,927,216,922,232,912,231,924,245,886,260,889,213,870,211,822,162,803,156,799,101,776,77,735,156,726,209,705,205,682,233,710,239,695,265,718,274,753,317,737,338,779,349,789,338,788,310,811,297,801,283,853,263,881,260,887,276,897,262,920,264,917,273,946,288,961,289,962,279],[927,216,924,203,914,223,890,216,881,241,886,260,924,245,912,231,922,232],[917,273,920,264,888,266,900,278,913,276],[881,274,881,260,833,269,801,283,815,299,869,275],[779,349,737,338,753,317,718,274,695,265,710,239,682,233,664,250,615,246,633,263,609,293,664,294,669,308,693,314,718,359,752,365,762,353],[665,368,692,366,708,379,718,361,752,365,712,355,716,346,699,334,693,314,669,308,664,294,625,288,609,293,618,302,605,324,612,351,630,348,662,368],[678,366,677,390,707,403,710,396,694,389,737,388,750,368,718,361,708,379,681,364],[710,416,742,426,802,417,737,388,694,389,730,402,704,409,712,415],[525,411,541,417,571,407,586,421,665,374,622,347,573,374,539,366,539,383,527,394,529,402,548,403,537,415,528,405],[486,294,454,334,461,351,441,388,461,381,481,390,492,370,523,361,573,374,611,359,605,324,618,302,609,293,633,263,615,246,574,253,570,265,547,260,515,274,501,296,489,298],[357,322,368,362,424,366,410,339,368,318],[465,382,436,404,450,406,465,388],[110,580,126,604,119,622,168,670,206,681,236,670,239,651,178,618,171,605,188,592,168,579,159,553,129,546,118,566],[282,553,309,547,327,525,313,523,318,513,306,505,235,508,235,531,271,550],[318,513,338,515,354,498,401,488,398,472,350,450,317,460,287,446,289,457,300,457,287,474,221,477,239,497,235,508,306,505,309,513],[235,531,240,499,228,483,150,504,141,522,148,532,176,540,232,534],[170,474,146,457,95,464,129,467,136,481,169,477],[221,477,227,472,210,456,185,451,162,461,170,474,219,476],[266,475,287,474,299,460,282,448,269,474],[282,448,296,446,286,430,229,431,202,454,231,474,266,475,280,452],[265,548,255,535,235,531,211,552,255,553],[273,566,282,553,265,548,211,552,225,569,233,562,252,571,265,566],[280,586,273,566,243,569,233,583,280,586],[141,530,150,504,122,495,136,481,129,467,75,469,81,483,60,494,69,527,88,532,85,541,137,533],[226,435,286,430,280,414,229,407,224,433],[229,407,266,409,237,400,239,393,226,396,240,376,228,367,232,358,217,362,202,390,228,407],[448,366,368,362,362,352,362,361,347,362,297,356,276,361,262,388,335,414,383,403,426,409,448,391,441,388,448,366],[261,412,290,407,264,395,266,409],[210,402,200,391,193,415,205,416,206,404],[166,458,194,446,157,441,185,418,137,444,158,455],[96,468,104,458,73,451,60,460,85,471],[62,500,57,488,43,492,25,504,56,503],[69,527,62,500,33,506,61,527],[-90,412,-64,407,-75,390,-74,365,-89,363,-90,409],[-74,365,-75,390,-64,407,-90,412,-94,424,-19,428,30,412,8,404,1,381,-22,361,-54,354,-65,363],[-62,531,-68,515,-100,510,-92,521,-97,531,-76,543,-70,533],[1658,-210,1667,-223,1648,-210,1640,-200,1654,-207],[1769,-397,1760,-409,1747,-409,1752,-401,1738,-392,1747,-371,1727,-343,1760,-372,1785,-374,1770,-395],[1697,-432,1728,-402,1742,-414,1731,-435,1693,-462,1665,-455,1690,-435],[1477,-405,1484,-417,1469,-433,1447,-408,1469,-407],[1262,-320,1237,-336,1199,-337,1180,-348,1150,-339,1157,-314,1133,-259,1142,-261,1134,-242,1142,-216,1142,-224,1167,-206,1209,-196,1257,-142,1271,-138,1296,-149,1306,-125,1326,-121,1324,-111,1365,-119,1355,-150,1402,-176,1425,-107,1439,-145,1454,-149,1464,-189,1489,-203,1531,-259,1531,-307,1500,-371,1463,-387,1450,-376,1436,-385,1406,-377,1381,-353,1382,-341,1368,-350,1378,-327,1360,-346,1343,-324,1313,-313,1271,-320],[818,73,812,60,799,65,802,96,813,83],[1095,178,1087,181,1091,194,1108,197,1103,183],[802,417,809,425,800,442,825,448,832,466,852,463,858,477,878,486,910,462,910,446,953,435,964,421,1050,409,1092,419,1118,431,1119,444,1197,460,1180,473,1155,474,1167,491,1193,494,1208,512,1202,520,1222,526,1259,520,1277,490,1310,471,1350,478,1338,454,1310,443,1306,417,1300,423,1210,383,1216,403,1175,381,1197,366,1224,369,1192,343,1219,312,1217,277,1173,232,1099,199,1099,210,1070,214,1053,229,1016,219,1018,208,992,217,987,236,976,235,987,270,962,279,961,289,888,268,887,276,858,277,788,310,789,338,762,353,737,388,801,415],[1218,239,1208,216,1201,231,1220,245],[104,462,138,458,139,449,123,447,126,434,185,395,169,398,170,383,157,373,154,394,112,417,102,432,74,430,68,453,104,458],[148,375,155,376,151,360,124,370,137,374],[87,403,98,399,88,383,82,403],[99,542,85,541,81,557,106,569,109,556,97,547],[124,553,121,540,109,550],[-62,531,-76,533,-76,543,-57,537],[-31,526,-62,559,-50,578,-30,578,-41,567,-20,568,-31,552,17,520,14,505,-58,494,-34,507,-53,512,-42,515,-46,527],[-145,655,-136,642,-187,626,-228,630,-218,635,-240,640,-222,644,-243,647,-162,656],[464,412,478,405,486,412,504,396,489,377,481,390,465,382,450,406,465,404,461,411],[400,428,464,412,465,404,436,404,415,409,403,425],[1226,97,1241,110,1233,90,1224,95],[1264,82,1254,54,1236,76,1219,69,1255,87,1254,95,1263,85],[1223,179,1217,140,1240,135,1241,122,1206,135,1201,146,1207,181,1222,181],[1255,119,1248,99,1243,122,1252,122],[1001,62,1024,59,1034,47,1042,15,1035,11,1014,26,1003,58],[1179,39,1159,41,1146,13,1098,12,1142,43,1154,41,1167,67,1192,52,1186,43],[138,458,166,458,153,448,137,453],[286,681,300,667,290,660,302,649,300,626,315,620,281,596,229,590,213,598,211,617,254,642,236,654,236,670,206,681,248,677,262,688,290,688],[226,483,175,471,170,479,185,488,216,487],[150,504,188,488,170,479,125,488,122,495,146,502],[364,141,368,166,384,176,393,156,431,124,400,142,379,146,376,139],[1419,386,1402,346,1358,329,1351,340,1310,333,1320,326,1307,305,1294,328,1326,349,1357,350,1367,367,1394,376,1403,405,1414,407,1419,394],[1446,433,1453,437,1455,426,1432,413,1416,420,1400,409,1420,449,1439,435],[1324,329,1339,338,1348,333,1324,324],[-582,-201,-579,-220,-558,-222,-554,-238,-543,-239,-557,-272,-586,-270,-578,-250,-627,-221,-618,-196,-582,-198],[520,186,531,163,522,153,450,124,432,129,426,149,434,172,470,166,491,182],[349,289,380,300,370,310,404,313,447,287,484,281,520,226,557,216,550,196,491,182,470,166,434,172,428,160,385,233,346,276,348,285],[-22,346,-13,317,-87,283,-88,266,-114,264,-148,211,-170,210,-144,258,-96,294,-87,327,-59,352,-26,346],[369,216,250,216,252,310,343,307,349,290,339,272,323,292,367,218],[250,216,250,196,239,192,159,230,141,221,103,239,93,256,95,298,115,326,191,297,208,322,249,314,250,252],[478,78,450,48,418,37,396,32,362,43,329,75,364,141,379,146,409,138,424,122,418,108,469,78],[424,122,433,121,428,106,418,108,420,118],[339,-11,296,-15,313,36,340,41,350,17,339,0],[304,-13,308,-24,296,-30,298,-16],[186,420,157,441,194,442,187,425],[224,417,229,407,210,402,206,412,219,416],[188,452,227,439,230,425,216,416,192,429,191,448],[201,419,192,413,187,425,202,421],[206,412,208,426,218,420,207,412],[308,33,297,44,280,42,239,84,251,100,308,94,324,108,321,117,332,119,340,84,329,75,353,53,334,36,313,36]];
+
+const US_ORIGIN = { lat: 39.8, lng: -98.6 };
+
+// URL params for flexible OBS layering
+const params = new URLSearchParams(window.location.search);
+const sizeScale = parseFloat(params.get("size") || "1");
+const speed = parseFloat(params.get("speed") || "7"); // deg/sec
+const opacity = Math.max(0, Math.min(1, parseFloat(params.get("opacity") || "1")));
+const showArcs = params.get("arcs") !== "0";
+const showAll = params.get("all") !== "0";
+const showHud = params.get("hud") === "1";
+const showBg = params.get("bg") === "1";
+
+if (showBg) document.body.classList.add("has-bg");
+if (showHud) document.getElementById("hud").classList.add("visible");
+
+function parseCoord(val, max, fallback) {
+  if (!val) return fallback;
+  const s = String(val).trim();
+  if (s.endsWith("%")) return (parseFloat(s) / 100) * max;
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+const W = 1920;
+const H = 1080;
+const cx = parseCoord(params.get("x"), W, W / 2);
+const cy = parseCoord(params.get("y"), H, H / 2 + 12);
+const baseRadius = 380 * (Number.isFinite(sizeScale) ? sizeScale : 1);
+
+const canvas = document.getElementById("globe");
+canvas.style.opacity = String(opacity);
+const ctx = canvas.getContext("2d");
+
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+canvas.width = W * dpr;
+canvas.height = H * dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+function isReached(n) {
+  return n.status === "itemized" || n.status === "additional";
+}
+
+function projectGlobe(lat, lng, rotLng, rotLat, centerX, centerY, radius) {
+  const phi = (lat * Math.PI) / 180;
+  const lambda = ((lng - rotLng) * Math.PI) / 180;
+  const phi0 = (rotLat * Math.PI) / 180;
+  const cosc = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lambda);
+  const x = radius * Math.cos(phi) * Math.sin(lambda);
+  const y = radius * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lambda));
+  return { x: centerX + x, y: centerY - y, visible: cosc >= -0.02, depth: cosc };
+}
+
+function greatCircle(aLat, aLng, bLat, bLng, steps) {
+  const toRad = Math.PI / 180;
+  const lat1 = aLat * toRad;
+  const lng1 = aLng * toRad;
+  const lat2 = bLat * toRad;
+  const lng2 = bLng * toRad;
+  const d = 2 * Math.asin(Math.sqrt(
+    Math.sin((lat2 - lat1) / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin((lng2 - lng1) / 2) ** 2
+  ));
+  if (d < 1e-6) return [{ lat: aLat, lng: aLng }];
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const A = Math.sin((1 - f) * d) / Math.sin(d);
+    const B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(lat1) * Math.cos(lng1) + B * Math.cos(lat2) * Math.cos(lng2);
+    const y = A * Math.cos(lat1) * Math.sin(lng1) + B * Math.cos(lat2) * Math.sin(lng2);
+    const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+    pts.push({
+      lat: (Math.atan2(z, Math.sqrt(x * x + y * y)) * 180) / Math.PI,
+      lng: (Math.atan2(y, x) * 180) / Math.PI,
+    });
+  }
+  return pts;
+}
+
+// Precompute great-circle arcs once
+const reached = MAP_NATIONS.filter(isReached);
+const arcs = reached
+  .filter((n) => n.iso !== "US")
+  .map((n, i) => ({
+    pts: greatCircle(US_ORIGIN.lat, US_ORIGIN.lng, n.lat, n.lng, 32),
+    offset: i * 0.073,
+    highlight: n.iso === "AF" || n.status === "itemized",
+  }));
+
+// Direction 1: Moody Crimson Orchard + Live Glass palette
+const colors = {
+  oceanInner: "rgba(24, 18, 22, 0.72)",
+  oceanOuter: "rgba(8, 10, 15, 0.90)",
+  landFill: "rgba(131, 29, 22, 0.24)",
+  landLine: "rgba(255, 231, 163, 0.30)",
+  grid: "rgba(255, 231, 163, 0.08)",
+  limbGlow: "rgba(255, 231, 163, 0.32)",
+  limbCrimson: "rgba(131, 29, 22, 0.55)",
+  itemized: "#ffe7a3",
+  itemizedGlow: "rgba(255, 231, 163, 0.26)",
+  additional: "#d94538",
+  additionalGlow: "rgba(196, 48, 37, 0.26)",
+  mission: "rgba(218, 224, 230, 0.38)",
+  arcGold: "rgba(255, 231, 163, 0.42)",
+  arcCrimson: "rgba(196, 48, 37, 0.34)",
+  afghanistan: "#ff6b57",
+};
+
+let rotLng = parseFloat(params.get("lng") || "-38");
+const rotLat = parseFloat(params.get("lat") || "16");
+let last = performance.now();
+
+function drawGraticule(project) {
+  ctx.strokeStyle = colors.grid;
+  ctx.lineWidth = 1;
+  for (let lat = -60; lat <= 60; lat += 30) {
+    ctx.beginPath();
+    let drawing = false;
+    for (let lng = -180; lng <= 180; lng += 4) {
+      const p = project(lat, lng);
+      if (!p.visible) { drawing = false; continue; }
+      if (!drawing) { ctx.moveTo(p.x, p.y); drawing = true; }
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+  for (let lng = -180; lng < 180; lng += 30) {
+    ctx.beginPath();
+    let drawing = false;
+    for (let lat = -80; lat <= 80; lat += 4) {
+      const p = project(lat, lng);
+      if (!p.visible) { drawing = false; continue; }
+      if (!drawing) { ctx.moveTo(p.x, p.y); drawing = true; }
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawLand(project) {
+  ctx.fillStyle = colors.landFill;
+  ctx.strokeStyle = colors.landLine;
+  ctx.lineWidth = 0.8;
+  for (let r = 0; r < LAND_RINGS.length; r++) {
+    const ring = LAND_RINGS[r];
+    ctx.beginPath();
+    let drawing = false;
+    let prevLng = null;
+    for (let i = 0; i < ring.length; i += 2) {
+      const lng = ring[i] / 10;
+      const lat = ring[i + 1] / 10;
+      const p = project(lat, lng);
+      const jump = prevLng !== null && Math.abs(lng - prevLng) > 90;
+      if (!p.visible || jump) {
+        drawing = false;
+        prevLng = lng;
+        continue;
+      }
+      if (!drawing) { ctx.moveTo(p.x, p.y); drawing = true; }
+      else ctx.lineTo(p.x, p.y);
+      prevLng = lng;
+    }
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function draw(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  rotLng = (rotLng + dt * speed) % 360;
+  const t = now / 1000;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const project = (lat, lng) => projectGlobe(lat, lng, rotLng, rotLat, cx, cy, baseRadius);
+
+  // Outer atmospheric halo
+  const halo = ctx.createRadialGradient(cx, cy, baseRadius * 0.86, cx, cy, baseRadius * 1.26);
+  halo.addColorStop(0, "rgba(131, 29, 22, 0.34)");
+  halo.addColorStop(0.45, "rgba(255, 231, 163, 0.10)");
+  halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseRadius * 1.26, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Globe sphere fill (clipped)
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
+  const sphereGrad = ctx.createRadialGradient(
+    cx - baseRadius * 0.28,
+    cy - baseRadius * 0.28,
+    baseRadius * 0.1,
+    cx,
+    cy,
+    baseRadius
+  );
+  sphereGrad.addColorStop(0, colors.oceanInner);
+  sphereGrad.addColorStop(1, colors.oceanOuter);
+  ctx.fillStyle = sphereGrad;
+  ctx.fill();
+  ctx.clip();
+
+  drawGraticule(project);
+  drawLand(project);
+  ctx.restore();
+
+  // Crisp glowing rim
+  const rimGrad = ctx.createLinearGradient(cx - baseRadius, cy - baseRadius, cx + baseRadius, cy + baseRadius);
+  rimGrad.addColorStop(0, "rgba(255, 231, 163, 0.65)");
+  rimGrad.addColorStop(0.45, "rgba(131, 29, 22, 0.85)");
+  rimGrad.addColorStop(1, "rgba(255, 231, 163, 0.45)");
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
+  ctx.strokeStyle = rimGrad;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Seed-planting arcs from US
+  if (showArcs) {
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i < arcs.length; i++) {
+      const a = arcs[i];
+      const phase = (t * 0.28 + a.offset) % 1;
+      const upto = Math.max(2, Math.floor(phase * a.pts.length));
+      ctx.beginPath();
+      let drawing = false;
+      let prevLng = null;
+      for (let k = 0; k < upto; k++) {
+        const p = project(a.pts[k].lat, a.pts[k].lng);
+        const jump = prevLng !== null && Math.abs(a.pts[k].lng - prevLng) > 90;
+        if (!p.visible || jump) { drawing = false; prevLng = a.pts[k].lng; continue; }
+        if (!drawing) { ctx.moveTo(p.x, p.y); drawing = true; }
+        else ctx.lineTo(p.x, p.y);
+        prevLng = a.pts[k].lng;
+      }
+      ctx.strokeStyle = a.highlight ? colors.arcGold : colors.arcCrimson;
+      ctx.stroke();
+    }
+  }
+
+  // Country nodes
+  for (let i = 0; i < MAP_NATIONS.length; i++) {
+    const n = MAP_NATIONS[i];
+    if (!showAll && !isReached(n)) continue;
+    const p = project(n.lat, n.lng);
+    if (!p.visible) continue;
+
+    if (n.iso === "AF") {
+      const pulse = 1 + 0.35 * Math.sin(t * 3.0);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 13 * pulse, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 107, 87, 0.72)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = colors.afghanistan;
+      ctx.fill();
+    } else if (n.status === "itemized") {
+      const souls = n.souls || 1;
+      const base = 2.8 + Math.min(7.5, Math.log10(souls + 1) * 2.5);
+      const pulse = 1 + 0.25 * Math.sin(t * 2.2 + i * 0.4);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, base * pulse + 4, 0, Math.PI * 2);
+      ctx.fillStyle = colors.itemizedGlow;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, base, 0, Math.PI * 2);
+      ctx.fillStyle = colors.itemized;
+      ctx.fill();
+    } else if (n.status === "additional") {
+      const pulse = 1 + 0.2 * Math.sin(t * 2.0 + i * 0.35);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.2 * pulse + 2, 0, Math.PI * 2);
+      ctx.fillStyle = colors.additionalGlow;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = colors.additional;
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = colors.mission;
+      ctx.fill();
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

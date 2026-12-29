@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>NYE 2027 — Rolling Countdown (Afghanistan → Pacific)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1e3038;
+      --bg-mid: #0d171e;
+      --bg-bot: #0a0b0d;
+      --ink: #f5f5f2;
+      --muted: #bdc9c9;
+      --brand: #831D16;
+      --crimson: #c1121f;
+      --gold: #ffe7a3;
+      --gold-deep: #f4c66b;
+      --glass: rgba(13, 23, 30, 0.72);
+      --glass-line: rgba(245, 245, 242, 0.18);
+      --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --scripture: Georgia, 'Times New Roman', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background:
+        linear-gradient(180deg, rgba(10, 14, 20, 0.56) 0%, rgba(10, 14, 20, 0.34) 48%, rgba(10, 11, 13, 0.72) 100%),
+        url('assets/nye-horizon.jpg') center/cover no-repeat;
+    }
+
+    /* Universal branded header with frosted glaze so crimson pops */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 102px;
+      padding: 0 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 24, 32, 0.80) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(22px) saturate(140%);
+    }
+
+    .logo-sbg {
+      height: 64px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .logo-fs {
+      height: 64px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .header-pill {
+      font-family: var(--body);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 231, 163, 0.35);
+      background: rgba(131, 29, 22, 0.28);
+    }
+
+    /* Headerless & footerless safe layout inside nye-2026-theme-frame.html */
+    .main {
+      position: absolute;
+      top: 148px;
+      left: 84px;
+      right: 84px;
+      bottom: 112px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--heading);
+      font-size: 86px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 0.96;
+      margin-top: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: rgba(10, 16, 22, 0.58);
+      border: 1px solid rgba(245, 245, 242, 0.24);
+      border-radius: 24px;
+      padding: 40px 46px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      border-color: rgba(193, 18, 31, 0.55);
+      box-shadow: 0 0 60px rgba(131, 29, 22, 0.22);
+    }
+
+    .zone-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 21px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .zone-badge {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      background: var(--brand);
+      white-space: nowrap;
+    }
+
+    .zone-name {
+      font-family: var(--heading);
+      font-size: 60px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .zone-sub {
+      font-size: 22px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .clock {
+      font-family: var(--heading);
+      font-size: 138px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin: 34px 0 18px;
+    }
+
+    .clock-gold { color: var(--gold); }
+
+    .clock-units {
+      display: flex;
+      gap: 44px;
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-strip {
+      display: flex;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--glass-line);
+      margin-top: 22px;
+    }
+
+    .stat {
+      flex: 1;
+    }
+    .stat-val {
+      font-family: var(--heading);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .stat-key {
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Universal branded footer */
+    .footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      padding: 0 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 11, 13, 0.9);
+      border-top: 1px solid var(--glass-line);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .footer-url {
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .note-banner {
+      font-family: var(--scripture);
+      font-style: italic;
+      font-size: 24px;
+      color: var(--gold);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <main class="main">
+      <div>
+        <div class="hero-eyebrow">Spotlight Country: Afghanistan → Pacific · Dec 31, 2026</div>
+        <h1 class="hero-title">From Afghanistan to the Pacific</h1>
+      </div>
+
+      <section class="countdown-grid">
+        <div class="card card-featured">
+          <div>
+            <div class="zone-label">
+              <span>Spotlight Country · UTC+4:30</span>
+              <span class="zone-badge">11:30 AM PT</span>
+            </div>
+            <div class="zone-name">Kabul, Afghanistan</div>
+            <div class="zone-sub">First to enter 2027 in our prayer broadcast</div>
+            <div class="clock clock-gold" id="clock-afg">--:--:--</div>
+            <div class="clock-units" id="units-afg">Countdown to Midnight AFT (Jan 1, 2027)</div>
+          </div>
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="stat-val">#1</div>
+              <div class="stat-key">Bible Restrictions</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">94.47 / 100</div>
+              <div class="stat-key">Restriction Score</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">~43.8M</div>
+              <div class="stat-key">Population</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="zone-label">
+              <span>Home Watch · UTC-8:00</span>
+              <span class="zone-badge">12:00 AM PT</span>
+            </div>
+            <div class="zone-name">Pacific Time</div>
+            <div class="zone-sub">Closing the rolling watch into 2027</div>
+            <div class="clock" id="clock-pt">--:--:--</div>
+            <div class="clock-units" id="units-pt">Countdown to Midnight PT (Jan 1, 2027)</div>
+          </div>
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="stat-val">12h 30m</div>
+              <div class="stat-key">Afghanistan is ahead of Pacific Time</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">bibleaccesslist.org</div>
+              <div class="stat-key">Data Source</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="note-banner">“Pray for the underground church in Afghanistan and across the persecuted nations.”</div>
+    </main>
+  </div>
+
+  <script>
+    const TARGET_AFG = new Date('2027-01-01T00:00:00+04:30').getTime();
+    const TARGET_PT  = new Date('2027-01-01T00:00:00-08:00').getTime();
+
+    function formatDiff(ms) {
+      if (ms <= 0) return '2027';
+      const totalSec = Math.floor(ms / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      if (d > 0) return `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function tick() {
+      const now = Date.now();
+      const dAfg = TARGET_AFG - now;
+      const dPt  = TARGET_PT - now;
+      document.getElementById('clock-afg').textContent = formatDiff(dAfg);
+      document.getElementById('clock-pt').textContent  = formatDiff(dPt);
+      if (dAfg <= 0) {
+        document.getElementById('units-afg').textContent = 'Afghanistan has entered 2027 — Pray now';
+      }
+      if (dPt <= 0) {
+        document.getElementById('units-pt').textContent = 'Happy New Year — 2027';
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

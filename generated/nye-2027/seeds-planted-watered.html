@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Seeds Planted / Seeds Watered — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #c8d0d6;
+    --brand: #831D16;
+    --crimson: #c1121f;
+    --gold: #ffe7a3;
+    --glass: rgba(12, 16, 24, 0.62);
+    --line: rgba(255, 231, 163, 0.24);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --scripture: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0a0b0d;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  html:has(body.no-bg),
+  body.no-bg {
+    background: transparent;
+  }
+  body.no-bg .card {
+    background: rgba(12, 16, 24, 0.44);
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+  body.no-bg .scripture-bar {
+    background: rgba(12, 16, 24, 0.52);
+  }
+  .canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background:
+      url('assets/direction1-motif.svg') center/cover no-repeat,
+      radial-gradient(ellipse 65% 48% at 18% 16%, rgba(131, 29, 22, 0.36), transparent 66%),
+      radial-gradient(ellipse 58% 42% at 84% 82%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 20, 0.68) 0%, rgba(10, 14, 20, 0.42) 48%, rgba(10, 11, 13, 0.84) 100%),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  body.no-bg .canvas {
+    background: transparent;
+  }
+  /* Headerless & footerless safe zone for nye-2026-theme-frame.html */
+  .content {
+    position: absolute;
+    top: 152px;
+    left: 84px;
+    right: 84px;
+    bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header-block { text-align: center; }
+  .eyebrow {
+    font-size: 21px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 22px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 54px 56px;
+    backdrop-filter: blur(22px) saturate(135%);
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.44),
+      inset 0 1px 0 rgba(255, 231, 163, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-planted {
+    border-top: 3px solid rgba(193, 18, 31, 0.85);
+  }
+  .card-watered {
+    border-top: 3px solid rgba(255, 231, 163, 0.82);
+  }
+  .card-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: rgba(131, 29, 22, 0.44);
+    border: 1px solid rgba(255, 231, 163, 0.3);
+    color: var(--gold);
+  }
+  .card-watered .card-tag {
+    background: rgba(255, 231, 163, 0.14);
+    border-color: rgba(255, 231, 163, 0.42);
+  }
+  .card-title {
+    font-family: var(--heading);
+    font-size: 76px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.0;
+    margin-top: 22px;
+  }
+  .card-lead {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.44;
+    color: var(--ink);
+    margin-top: 22px;
+    opacity: 0.94;
+  }
+  .card-points {
+    list-style: none;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card-points li {
+    font-size: 25px;
+    font-weight: 300;
+    color: var(--muted);
+    padding-left: 28px;
+    position: relative;
+    line-height: 1.38;
+  }
+  .card-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(255, 231, 163, 0.65);
+  }
+  .card-planted .card-points li::before {
+    background: #e04f44;
+    box-shadow: 0 0 10px rgba(224, 79, 68, 0.65);
+  }
+  .scripture-bar {
+    margin-top: 28px;
+    padding: 22px 40px;
+    border-radius: 22px;
+    background: rgba(12, 16, 24, 0.68);
+    border: 1px solid rgba(255, 231, 163, 0.28);
+    backdrop-filter: blur(18px);
+    text-align: center;
+  }
+  .scripture-text {
+    font-family: var(--scripture);
+    font-size: 32px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .scripture-ref {
+    display: inline-block;
+    margin-left: 16px;
+    font-family: var(--heading);
+    font-style: normal;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="content">
+      <div class="header-block">
+        <div class="eyebrow">The Gospel Work · Stronger by Grace</div>
+      </div>
+
+      <div class="columns">
+        <section class="card card-planted">
+          <div>
+            <div class="card-tag">Introduction</div>
+            <div class="card-title">Seeds Planted</div>
+            <p class="card-lead">Every song, slide, devotion, and quiet word placed in front of a searching heart is a seed dropped in faith.</p>
+            <ul class="card-points">
+              <li>First-time hearers discovering Scripture in their own language</li>
+              <li>Prayers lifted for restricted nations where access is scarce</li>
+              <li>Music and honest conversations pointing straight to Jesus</li>
+            </ul>
+          </div>
+          <div style="font-size:20px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); opacity:0.88;">Faithful in the sowing</div>
+        </section>
+
+        <section class="card card-watered">
+          <div>
+            <div class="card-tag">Encouragement</div>
+            <div class="card-title">Seeds Watered</div>
+            <p class="card-lead">Growth happens quietly over time—through daily Scripture, steady prayer, and returning to grace again and again.</p>
+            <ul class="card-points">
+              <li>Daily Bible reading plans that keep hearts anchored all year</li>
+              <li>Returning believers strengthened through worship and truth</li>
+              <li>God alone gives the growth in His time and for His glory</li>
+            </ul>
+          </div>
+          <div style="font-size:20px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); opacity:0.92;">Steady in the watering</div>
+        </section>
+      </div>
+
+      <div class="scripture-bar">
+        <span class="scripture-text">“So whatever you do, do all to the glory of God.”</span>
+        <span class="scripture-ref">1 Corinthians 10:31 (ESV)</span>
+      </div>
+    </div>
+  </div>
+<script>
+  if (new URLSearchParams(location.search).get('bg') === '0') {
+    document.body.classList.add('no-bg');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Apologetics 3D Flip Cards — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #cfd6dc;
+    --brand: #831D16;
+    --crimson: #c1121f;
+    --gold: #ffe7a3;
+    --glass-front: rgba(14, 18, 28, 0.78);
+    --glass-back: rgba(24, 12, 14, 0.84);
+    --line: rgba(255, 231, 163, 0.34);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --scripture: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  body.has-bg {
+    background:
+      radial-gradient(ellipse 62% 50% at 22% 24%, rgba(131, 29, 22, 0.36), transparent 65%),
+      radial-gradient(ellipse 52% 44% at 82% 76%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 22, 0.76), rgba(8, 10, 14, 0.88)),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 152px 84px 96px;
+    perspective: 1800px;
+  }
+  .card-wrap {
+    width: 1440px;
+    height: 680px;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+  }
+  .card-wrap.fading { opacity: 0; }
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.22, 0.78, 0.24, 1);
+  }
+  .card-inner.flipped {
+    transform: rotateY(180deg);
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 34px;
+    padding: 58px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 231, 163, 0.28);
+  }
+  .front {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(131, 29, 22, 0.42), transparent 65%),
+      var(--glass-front);
+    border: 1.5px solid var(--line);
+  }
+  .back {
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255, 231, 163, 0.16), transparent 65%),
+      var(--glass-back);
+    border: 1.5px solid rgba(255, 231, 163, 0.42);
+  }
+  .pill {
+    display: inline-block;
+    padding: 9px 24px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(131, 29, 22, 0.52);
+    border: 1px solid rgba(255, 231, 163, 0.32);
+    margin-bottom: 32px;
+  }
+  .question {
+    font-family: var(--heading);
+    font-size: 76px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    max-width: 1200px;
+  }
+  .hint {
+    position: absolute;
+    bottom: 34px;
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  .answer {
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1.46;
+    color: var(--ink);
+    max-width: 1220px;
+    margin-bottom: 34px;
+  }
+  .scripture {
+    padding: 24px 36px;
+    border-radius: 22px;
+    background: rgba(10, 12, 18, 0.55);
+    border-left: 4px solid var(--gold);
+    max-width: 1180px;
+  }
+  .verse {
+    font-family: var(--scripture);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .ref {
+    margin-top: 10px;
+    font-family: var(--heading);
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card-wrap" id="wrap">
+      <div class="card-inner" id="inner">
+        <div class="face front">
+          <div class="pill">Question of Faith</div>
+          <div class="question" id="questionText"></div>
+          <div class="hint">Reflect for a moment…</div>
+        </div>
+        <div class="face back">
+          <div class="pill">Scripture Anchor</div>
+          <div class="answer" id="answerText"></div>
+          <div class="scripture">
+            <div class="verse" id="verseText"></div>
+            <div class="ref" id="refText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Apologetics flash cards (no numbers on front; ESV Scripture only)
+const CARDS = [
+  {
+    q: "If God is good, why is there so much suffering and persecution?",
+    a: "God created a good world, but human sin broke it and introduced pain and injustice. Yet God did not stay distant—He entered our suffering through Jesus, promises to set every wrong right, and holds close everyone who hurts.",
+    v: "“I have said these things to you, that in me you may have peace. In the world you will have tribulation. But take heart; I have overcome the world.”",
+    r: "John 16:33 (ESV)"
+  },
+  {
+    q: "Is the Bible actually trustworthy today?",
+    a: "The Bible is backed by thousands of ancient manuscripts written across centuries by diverse authors who tell one consistent story. Archaeological discovery and manuscript preservation confirm that what we read today faithfully reflects what was originally written.",
+    v: "“The grass withers, the flower fades, but the word of our God will stand forever.”",
+    r: "Isaiah 40:8 (ESV)"
+  },
+  {
+    q: "What makes Jesus different from every other religious figure?",
+    a: "Other teachers point toward a path and say, “Follow these rules.” Jesus claims to be the Way itself—the Son of God who lived sinlessly, died for our guilt, and rose bodily from the dead so we could be reconciled to God by grace.",
+    v: "“Jesus said to him, ‘I am the way, and the truth, and the life. No one comes to the Father except through me.’”",
+    r: "John 14:6 (ESV)"
+  },
+  {
+    q: "Can a new year really give you a clean slate?",
+    a: "A calendar flip cannot erase the past, but Jesus can. When we place our trust in Him, He forgives our sins completely and gives us a genuinely new beginning rooted in His mercy—not our willpower.",
+    v: "“Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.”",
+    r: "2 Corinthians 5:17 (ESV)"
+  },
+  {
+    q: "Why pray if God already knows what we need?",
+    a: "Prayer is not about informing God—it is about knowing Him. When we pray, we align our hearts with His will, trade anxiety for trust, and invite His presence into the people and nations we love.",
+    v: "“Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.”",
+    r: "Philippians 4:6 (ESV)"
+  },
+  {
+    q: "What does it actually mean to follow Jesus—not just believe in Him?",
+    a: "Following Jesus means trusting Him with your whole life, not just agreeing with facts about Him. It looks like daily surrender, love for God and neighbors, and letting His Word shape how you live when no one is watching.",
+    v: "“And he said to all, ‘If anyone would come after me, let him deny himself and take up his cross daily and follow me.’”",
+    r: "Luke 9:23 (ESV)"
+  }
+];
+
+const params = new URLSearchParams(location.search);
+if (params.get('bg') === '1') {
+  document.body.classList.add('has-bg');
+}
+const FRONT_MS = Math.max(3000, parseInt(params.get('front') || '7000', 10));
+const BACK_MS = Math.max(4000, parseInt(params.get('back') || '14000', 10));
+const FADE_MS = 650;
+
+const wrap = document.getElementById('wrap');
+const inner = document.getElementById('inner');
+const qEl = document.getElementById('questionText');
+const aEl = document.getElementById('answerText');
+const vEl = document.getElementById('verseText');
+const rEl = document.getElementById('refText');
+
+const startParam = params.get('index') ?? params.get('start') ?? '0';
+let idx = Math.max(0, parseInt(startParam, 10) || 0) % CARDS.length;
+
+function populate(card) {
+  qEl.textContent = card.q;
+  aEl.textContent = card.a;
+  vEl.textContent = card.v;
+  rEl.textContent = card.r;
+}
+
+function runCycle() {
+  populate(CARDS[idx]);
+  inner.classList.remove('flipped');
+  wrap.classList.remove('fading');
+
+  setTimeout(() => {
+    inner.classList.add('flipped');
+    setTimeout(() => {
+      if (params.get('static') === '1') return;
+      wrap.classList.add('fading');
+      setTimeout(() => {
+        idx = (idx + 1) % CARDS.length;
+        runCycle();
+      }, FADE_MS);
+    }, BACK_MS);
+  }, FRONT_MS);
+}
+
+if (params.get('side') === 'back') {
+  populate(CARDS[idx]);
+  inner.style.transition = 'none';
+  inner.classList.add('flipped');
+} else if (params.get('static') === '1') {
+  populate(CARDS[idx]);
+} else {
+  runCycle();
+}
+</script>
+</body>
+</html>

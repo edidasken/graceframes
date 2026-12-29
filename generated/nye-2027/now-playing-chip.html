@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Now Playing Corner Chip — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #f5f5f2;
+  }
+  /* Positioned cleanly inside bottom-left safe zone above outer frame pill */
+  .chip {
+    position: absolute;
+    left: 60px;
+    bottom: 228px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 32px;
+    border-radius: 999px;
+    background: rgba(12, 16, 24, 0.72);
+    border: 1px solid rgba(255, 231, 163, 0.32);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 231, 163, 0.24);
+  }
+  .chip.pos-right {
+    left: auto;
+    right: 60px;
+  }
+  .eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 24px;
+  }
+  .eq span {
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffe7a3, #c1121f);
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  .eq span:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .eq span:nth-child(2) { height: 22px; animation-delay: 0.22s; }
+  .eq span:nth-child(3) { height: 14px; animation-delay: 0.44s; }
+  @keyframes bounce {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+  }
+  .meta { display: flex; flex-direction: column; gap: 3px; }
+  .tag-row { display: flex; align-items: center; gap: 10px; }
+  .label {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffe7a3;
+  }
+  .cat {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: rgba(131, 29, 22, 0.62);
+    border: 1px solid rgba(255, 231, 163, 0.3);
+    color: #f5f5f2;
+    white-space: nowrap;
+  }
+  .title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+  }
+  .artist {
+    font-size: 20px;
+    color: #c8d0d6;
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+  <div class="chip">
+    <div class="eq"><span></span><span></span><span></span></div>
+    <div class="meta">
+      <div class="tag-row">
+        <span class="label">Now Playing</span>
+        <span class="cat" id="cat">New Single</span>
+      </div>
+      <div class="title" id="title">Now Playing</div>
+      <div class="artist" id="artist">FrequentSuspicion · Greg Granger</div>
+    </div>
+  </div>
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get('pos') === 'right') document.querySelector('.chip').classList.add('pos-right');
+  const titleEl = document.getElementById('title');
+  const catEl = document.getElementById('cat');
+  const artistEl = document.getElementById('artist');
+  if (p.get('title')) titleEl.textContent = p.get('title');
+  if (p.get('tag')) catEl.textContent = p.get('tag');
+  if (p.get('artist')) artistEl.textContent = p.get('artist');
+
+  const feed = p.get('feed') || 'now-playing.json';
+  async function refresh() {
+    if (p.get('title')) return;
+    try {
+      const res = await fetch(feed, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.title) titleEl.textContent = data.title;
+      if (data.tag) catEl.textContent = data.tag;
+      if (data.artist) artistEl.textContent = data.artist;
+    } catch (err) {
+      /* keep last readable title if the feed blips */
+    }
+  }
+  refresh();
+  setInterval(refresh, 1000);
+</script>
+</body>
+</html>

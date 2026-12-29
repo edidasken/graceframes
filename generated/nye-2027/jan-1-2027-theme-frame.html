@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Happy New Year 2027 Frame — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #d8dee3;
+    --brand: #831D16;
+    --crimson: #b82920;
+    --gold: #ffe7a3;
+    --gold-bright: #fff4cc;
+    --gold-deep: #f0be59;
+    --gold-soft: rgba(255, 231, 163, 0.56);
+    --glass-bg: rgba(12, 16, 24, 0.52);
+    --glass-border: rgba(255, 231, 163, 0.34);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  .frame {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  /* Celebratory gold-forward perimeter rim with deep crimson accents */
+  .rim {
+    position: absolute;
+    inset: 14px;
+    border-radius: 26px;
+    padding: 3px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 231, 163, 0.96) 0%,
+      rgba(184, 41, 32, 0.85) 24%,
+      rgba(255, 244, 204, 0.92) 50%,
+      rgba(131, 29, 22, 0.86) 76%,
+      rgba(255, 231, 163, 0.96) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-shadow:
+      0 0 32px rgba(255, 231, 163, 0.34),
+      0 0 22px rgba(131, 29, 22, 0.36),
+      inset 0 0 24px rgba(255, 231, 163, 0.2);
+    animation: rimShimmer 8s ease-in-out infinite;
+  }
+
+  @keyframes rimShimmer {
+    0%, 100% { opacity: 0.84; filter: brightness(0.98); }
+    50% { opacity: 1; filter: brightness(1.18); }
+  }
+
+  /* Soft inner hairline gold trim */
+  .rim-inner {
+    position: absolute;
+    inset: 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 231, 163, 0.22);
+  }
+
+  /* Subtle warm champagne-gold top & crimson corner glow */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 36% 16% at 50% 0%, rgba(255, 231, 163, 0.22), transparent 72%),
+      radial-gradient(ellipse 40% 16% at 12% 4%, rgba(131, 29, 22, 0.26), transparent 70%),
+      radial-gradient(ellipse 40% 16% at 88% 4%, rgba(255, 215, 130, 0.2), transparent 70%),
+      radial-gradient(ellipse 42% 12% at 50% 100%, rgba(8, 10, 16, 0.44), transparent 70%);
+  }
+
+  /* Minimal corner sparkle accents (static SVG-free CSS diamonds) */
+  .spark {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--gold-bright);
+    transform: rotate(45deg);
+    box-shadow: 0 0 14px rgba(255, 231, 163, 0.9), 0 0 28px rgba(240, 190, 89, 0.5);
+    opacity: 0.85;
+  }
+  .spark.tl { top: 20px; left: 20px; }
+  .spark.tr { top: 20px; right: 20px; }
+  .spark.bl { bottom: 20px; left: 20px; }
+  .spark.br { bottom: 20px; right: 20px; }
+  .spark.sm {
+    width: 7px;
+    height: 7px;
+    opacity: 0.72;
+  }
+  .spark.tm1 { top: 24px; left: 604px; }
+  .spark.tm2 { top: 24px; right: 604px; }
+
+  /* Floating top corner glass logo badges */
+  .top-row {
+    position: absolute;
+    top: 32px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 231, 163, 0.32);
+  }
+  .logo-sbg,
+  .logo-fs {
+    height: 82px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+  }
+
+  /* Celebratory center banner pill */
+  .hero-pill {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 38px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(131, 29, 22, 0.72) 0%, rgba(16, 20, 30, 0.78) 52%, rgba(92, 66, 20, 0.56) 100%);
+    border: 1.5px solid var(--gold-soft);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+      0 10px 32px rgba(0, 0, 0, 0.46),
+      0 0 26px rgba(255, 231, 163, 0.2),
+      inset 0 1px 0 rgba(255, 244, 204, 0.42);
+    white-space: nowrap;
+  }
+  .hero-star {
+    width: 10px;
+    height: 10px;
+    background: var(--gold-bright);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255, 231, 163, 0.9);
+    flex-shrink: 0;
+  }
+  .hero-text {
+    font-family: var(--heading);
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 231, 163, 0.28);
+  }
+  .hero-sub {
+    font-family: var(--body);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 231, 163, 0.4);
+  }
+
+  /* Minimal floating bottom corner pills (no full-width footer bar) */
+  .bottom-row {
+    position: absolute;
+    bottom: 30px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-pill {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: rgba(10, 14, 22, 0.56);
+    border: 1px solid rgba(255, 231, 163, 0.26);
+    backdrop-filter: blur(14px) saturate(135%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  }
+  .footer-url {
+    color: var(--gold-bright);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    border-color: rgba(255, 231, 163, 0.4);
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="vignette"></div>
+    <div class="rim"></div>
+    <div class="rim-inner"></div>
+    <div class="spark tl"></div>
+    <div class="spark tr"></div>
+    <div class="spark bl"></div>
+    <div class="spark br"></div>
+    <div class="spark sm tm1"></div>
+    <div class="spark sm tm2"></div>
+
+    <div class="top-row">
+      <div class="logo-badge">
+        <img class="logo-sbg" src="assets/stronger-by-grace-wordmark.png" alt="Stronger by Grace" />
+      </div>
+      <div class="hero-pill" id="header-pill">
+        <span class="hero-star"></span>
+        <span class="hero-text" id="hero-text">Happy New Year!</span>
+        <span class="hero-sub" id="hero-sub">January 1, 2027</span>
+        <span class="hero-star"></span>
+      </div>
+      <div class="logo-badge">
+        <img class="logo-fs" src="assets/frequent-suspicion-wordmark.png" alt="FrequentSuspicion" />
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <span class="footer-pill" id="footer-left">Stronger by Grace · Happy New Year 2027</span>
+      <span class="footer-pill footer-url">www.strongerbygrace.com</span>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pill = params.get('pill');
+    const sub = params.get('sub');
+    const footer = params.get('footer');
+    if (pill !== null) {
+      const wrap = document.getElementById('header-pill');
+      if (pill === '') wrap.style.visibility = 'hidden';
+      else document.getElementById('hero-text').textContent = pill;
+    }
+    if (sub !== null) {
+      const el = document.getElementById('hero-sub');
+      if (sub === '') el.style.display = 'none';
+      else el.textContent = sub;
+    }
+    if (footer !== null) {
+      document.getElementById('footer-left').textContent = footer;
+    }
+  </script>
+</body>
+</html>
