@@ -170,34 +170,10 @@
 
   function slotFor(name, host) {
     const s = sceneKey(name);
-    // Standard: bottom-center, just above the footer. Exceptions only where that spot covers content.
+    // Approved design: bottom-center on every scene. Card layouts leave this band clear.
     if (s.indexOf('05 ') === 0 || s.indexOf('13 ') === 0) {
       return { mode: 'bar', bottomCenter: true, bottom: 96 };
     }
-    // Weather forecast and mission stats fill the bottom center.
-    if (s.indexOf('03 ') === 0) {
-      return { mode: 'compact', left: 548, top: 188, maxWidth: 280 };
-    }
-    if (s.indexOf('07 ') === 0) {
-      return { mode: 'compact', left: 36, top: 188, maxWidth: 240 };
-    }
-    if (s.indexOf('16 ') === 0) {
-      return { mode: 'full', right: 48, top: 156 };
-    }
-    if (s.indexOf('17 ') === 0 || s.toLowerCase().indexOf('weather flash') !== -1) {
-      return { mode: 'compact', right: 48, top: 188, maxWidth: 280 };
-    }
-    // Testimony credit, tracker titles, scripture, and nativity titles sit under the standard spot.
-    if (s.indexOf('08 ') === 0) {
-      return { mode: 'full', right: 48, top: 156 };
-    }
-    if (s.indexOf('12 ') === 0) {
-      return { mode: 'compact', right: 48, top: 210, maxWidth: 300 };
-    }
-    if (s.indexOf('14 ') === 0 || s.indexOf('15 ') === 0) {
-      return { mode: 'full', right: 48, top: 156 };
-    }
-    // Scrolling song page: the spot Greg already likes, just above the footer.
     if (s.indexOf('10 ') === 0) {
       return { mode: 'full', bottomCenter: true, bottom: 96 };
     }
