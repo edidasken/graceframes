@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Theology Corner — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #f5f5f2;
+    --muted: #cfd6dc;
+    --brand: #831D16;
+    --gold: #ffe7a3;
+    --glass: rgba(12, 16, 24, 0.72);
+    --line: rgba(255, 231, 163, 0.34);
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --scripture: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0a0b0d;
+    color: var(--ink);
+    font-family: var(--body);
+  }
+  .canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background:
+      url('assets/direction1-motif.svg') center/cover no-repeat,
+      radial-gradient(ellipse 62% 50% at 22% 24%, rgba(131, 29, 22, 0.36), transparent 65%),
+      radial-gradient(ellipse 52% 44% at 82% 76%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 22, 0.76), rgba(8, 10, 14, 0.88)),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  .stage {
+    position: absolute;
+    top: 148px;
+    left: 84px;
+    right: 84px;
+    bottom: 108px;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 34px;
+    padding: 42px 64px 36px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(131, 29, 22, 0.38), transparent 65%),
+      var(--glass);
+    border: 1.5px solid var(--line);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 231, 163, 0.28);
+    opacity: 1;
+    transition: opacity 0.45s ease;
+  }
+  .card.fading { opacity: 0; }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(131, 29, 22, 0.52);
+    border: 1px solid rgba(255, 231, 163, 0.32);
+    white-space: nowrap;
+  }
+  .count {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .title {
+    font-family: var(--heading);
+    font-size: 68px;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .epigraph {
+    font-family: var(--scripture);
+    font-size: 26px;
+    line-height: 1.35;
+    color: #ffe7a3;
+    padding: 12px 0 16px;
+    border-top: 1px solid rgba(255, 231, 163, 0.22);
+    border-bottom: 1px solid rgba(255, 231, 163, 0.22);
+    margin-bottom: 18px;
+  }
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .body p + p,
+  .body blockquote { margin-top: 14px; }
+  .body blockquote {
+    font-family: var(--scripture);
+    color: #ffe7a3;
+    padding-left: 18px;
+    border-left: 4px solid var(--gold);
+  }
+  .status {
+    position: absolute;
+    left: 84px;
+    right: 84px;
+    bottom: 118px;
+    text-align: center;
+    font-size: 28px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="stage">
+      <article class="card" id="card">
+        <div class="meta-row">
+          <span class="pill">Theology Corner</span>
+          <span class="count" id="count">Loading</span>
+        </div>
+        <p class="kicker" id="kicker">Stronger by Grace</p>
+        <h1 class="title" id="title">Theology Explorer</h1>
+        <p class="subtitle" id="subtitle"></p>
+        <p class="epigraph" id="epigraph"></p>
+        <div class="body" id="body"></div>
+      </article>
+    </div>
+    <p class="status" id="status">Loading Theology Explorer…</p>
+  </div>
+<script>
+  const DATA_URLS = [
+    'https://strongerbygrace.com/content/theology.json',
+    'https://www.strongerbygrace.com/content/theology.json',
+    'theology.json',
+  ];
+  const FRIENDLY = {
+    'Theology Proper': 'Who God Is',
+    'Bibliology': 'The Bible',
+    'Christology': 'Who Jesus Is',
+    'Pneumatology': 'The Holy Spirit',
+    'Soteriology': 'Salvation',
+    'Anthropology': 'Humanity',
+    'Ecclesiology': 'The Church',
+    'Eschatology': 'Last Things',
+    'Marriage': 'Marriage',
+    'Theology of Marriage': 'Marriage in Scripture',
+    'Social Ethics': 'Faith in Public Life',
+    'Christian Ethics': 'Faithful Practice',
+  };
+  const HOLD_MS = Number(new URLSearchParams(location.search).get('hold') || 18000);
+  const card = document.getElementById('card');
+  const countEl = document.getElementById('count');
+  const kickerEl = document.getElementById('kicker');
+  const titleEl = document.getElementById('title');
+  const subtitleEl = document.getElementById('subtitle');
+  const epigraphEl = document.getElementById('epigraph');
+  const bodyEl = document.getElementById('body');
+  const statusEl = document.getElementById('status');
+
+  let pages = [];
+  let index = 0;
+  let timer = 0;
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function contentMarkup(value) {
+    return escapeHtml(value)
+      .replaceAll('&lt;blockquote&gt;', '<blockquote>')
+      .replaceAll('&lt;/blockquote&gt;', '</blockquote>')
+      .replaceAll('&lt;p&gt;', '<p>')
+      .replaceAll('&lt;/p&gt;', '</p>');
+  }
+
+  function splitSentences(text) {
+    const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!cleaned) return [];
+    const parts = cleaned.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
+    return (parts || [cleaned]).map((part) => part.trim()).filter(Boolean);
+  }
+
+  function fits() {
+    return bodyEl.scrollHeight <= bodyEl.clientHeight + 1;
+  }
+
+  function setBodyText(text) {
+    bodyEl.innerHTML = '<p>' + escapeHtml(text) + '</p>';
+  }
+
+  function paginateRecord(record) {
+    const markup = contentMarkup(record.content);
+    const tmp = document.createElement('div');
+    tmp.innerHTML = markup;
+    const blocks = [];
+    for (const node of tmp.childNodes) {
+      const text = (node.textContent || '').trim();
+      if (!text) continue;
+      blocks.push({
+        quote: node.nodeName === 'BLOCKQUOTE',
+        text,
+      });
+    }
+    if (!blocks.length) blocks.push({ quote: false, text: String(record.content || '').trim() });
+
+    const pagesForRecord = [];
+    let current = [];
+
+    function renderBlocks(list) {
+      bodyEl.innerHTML = list.map((block) => {
+        const tag = block.quote ? 'blockquote' : 'p';
+        return '<' + tag + '>' + escapeHtml(block.text) + '</' + tag + '>';
+      }).join('');
+    }
+
+    function flush() {
+      if (!current.length) return;
+      pagesForRecord.push(current.slice());
+      current = [];
+    }
+
+    for (const block of blocks) {
+      const sentences = splitSentences(block.text);
+      let bucket = [];
+      for (const sentence of sentences) {
+        const trial = current.concat([{ quote: block.quote, text: bucket.concat([sentence]).join(' ') }]);
+        renderBlocks(trial);
+        if (!fits() && (current.length || bucket.length)) {
+          if (bucket.length) {
+            current.push({ quote: block.quote, text: bucket.join(' ') });
+            flush();
+            bucket = [sentence];
+          } else {
+            flush();
+            bucket = [sentence];
+          }
+        } else {
+          bucket.push(sentence);
+        }
+      }
+      if (bucket.length) current.push({ quote: block.quote, text: bucket.join(' ') });
+    }
+    flush();
+    if (!pagesForRecord.length) pagesForRecord.push([{ quote: false, text: String(record.content || '').trim() }]);
+    return pagesForRecord;
+  }
+
+  function paint(page, fade) {
+    const apply = () => {
+      const record = page.record;
+      const friendly = FRIENDLY[record.categoryTitle] || record.categoryTitle;
+      countEl.textContent = page.pageCount > 1
+        ? (page.recordIndex + 1) + ' / ' + page.recordTotal + '  ·  ' + page.pageIndex + ' / ' + page.pageCount
+        : (page.recordIndex + 1) + ' / ' + page.recordTotal;
+      kickerEl.textContent = friendly + '  ·  ' + record.categoryTitle;
+      titleEl.textContent = record.title;
+      subtitleEl.textContent = record.categorySubtitle || '';
+      epigraphEl.textContent = record.categoryIntro || '';
+      epigraphEl.style.display = record.categoryIntro ? '' : 'none';
+      bodyEl.innerHTML = page.blocks.map((block) => {
+        const tag = block.quote ? 'blockquote' : 'p';
+        return '<' + tag + '>' + escapeHtml(block.text) + '</' + tag + '>';
+      }).join('');
+      statusEl.textContent = '';
+      card.classList.remove('fading');
+    };
+    if (!fade) {
+      apply();
+      return;
+    }
+    card.classList.add('fading');
+    setTimeout(apply, 280);
+  }
+
+  function show(nextIndex, fade) {
+    if (!pages.length) return;
+    index = ((nextIndex % pages.length) + pages.length) % pages.length;
+    paint(pages[index], fade);
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      show(index + 1, true);
+      schedule();
+    }, HOLD_MS);
+  }
+
+  async function loadData() {
+    let lastError = null;
+    for (const url of DATA_URLS) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(url + ' ' + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.records) || !data.records.length) {
+          throw new Error('empty theology data');
+        }
+        return data;
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    throw lastError || new Error('Theology Explorer data unavailable');
+  }
+
+  async function start() {
+    try {
+      const data = await loadData();
+      const records = data.records;
+      pages = [];
+      records.forEach((record, recordIndex) => {
+        const friendly = FRIENDLY[record.categoryTitle] || record.categoryTitle;
+        kickerEl.textContent = friendly + '  ·  ' + record.categoryTitle;
+        titleEl.textContent = record.title;
+        subtitleEl.textContent = record.categorySubtitle || '';
+        epigraphEl.textContent = record.categoryIntro || '';
+        epigraphEl.style.display = record.categoryIntro ? '' : 'none';
+        const chunks = paginateRecord(record);
+        chunks.forEach((blocks, pageIndex) => {
+          pages.push({
+            record,
+            blocks,
+            recordIndex,
+            recordTotal: records.length,
+            pageIndex: pageIndex + 1,
+            pageCount: chunks.length,
+          });
+        });
+      });
+      const startAt = Number(new URLSearchParams(location.search).get('index') || 0);
+      show(startAt, false);
+      if (new URLSearchParams(location.search).get('static') !== '1') schedule();
+    } catch (err) {
+      statusEl.textContent = 'Theology Explorer is unavailable. Retrying…';
+      setTimeout(start, 8000);
+    }
+  }
+
+  start();
+  setInterval(() => {
+    loadData().then((data) => {
+      if (!pages.length) return;
+      const first = pages[0] && pages[0].record;
+      if (first && data.records[0] && data.records[0].content !== first.content) {
+        start();
+      }
+    }).catch(() => {});
+  }, 10 * 60 * 1000);
+</script>
+</body>
+</html>
