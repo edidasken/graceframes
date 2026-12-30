@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Outkast Live — Stronger by Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0a0b0d; color: #f5f5f2; font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    background:
+      url('assets/direction1-motif.svg') center/cover no-repeat,
+      radial-gradient(ellipse 58% 46% at 18% 28%, rgba(131, 29, 22, 0.38), transparent 64%),
+      radial-gradient(ellipse 52% 42% at 84% 74%, rgba(255, 231, 163, 0.14), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 20, 0.70) 0%, rgba(10, 14, 20, 0.46) 48%, rgba(10, 11, 13, 0.88) 100%),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  .stage {
+    position: absolute; top: 148px; left: 96px; right: 96px; bottom: 128px;
+    display: grid; grid-template-columns: 1fr 620px; gap: 56px; align-items: center;
+  }
+  .brand { display: flex; flex-direction: column; gap: 22px; }
+  .eyebrow { font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; color: #ffe7a3; }
+  .logo-row { display: flex; align-items: center; gap: 24px; }
+  .logo {
+    width: 148px; height: 148px; border-radius: 50%; overflow: hidden;
+    border: 3px solid rgba(255, 231, 163, 0.55);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    background: #111;
+  }
+  .logo img { width: 148px; height: 148px; object-fit: cover; }
+  .title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 108px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.9;
+  }
+  .handle { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; color: #ffe7a3; letter-spacing: 0.06em; }
+  .url { margin-top: 8px; font-size: 28px; color: #d7dee4; }
+  .qr-card {
+    width: 620px; height: 620px; padding: 28px; border-radius: 36px;
+    background: #ffffff; box-shadow: 0 22px 56px rgba(0, 0, 0, 0.48);
+    display: grid; place-items: center;
+  }
+  .qr-card img { width: 564px; height: 564px; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="stage">
+      <div class="brand">
+        <div class="eyebrow">Watch Live · Listen</div>
+        <div class="logo-row">
+          <div class="logo">
+            <img src="assets/outkast-black-lamb.png" width="148" height="148" alt="Outkast black lamb" />
+          </div>
+          <div class="title">Outkast</div>
+        </div>
+        <div class="handle">Outkast Live</div>
+        <div class="url">strongerbygrace.com/live/</div>
+      </div>
+      <div class="qr-card">
+        <img src="assets/social-qr-outkast.png" width="564" height="564" alt="QR code for strongerbygrace.com/live/" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -30,6 +30,10 @@ Master folder for the **Stronger by Grace** / **FrequentSuspicion** NYE 2026 bro
 | `milestone-afghanistan-2027.html` / `.png` | `1920×1080` HTML/PNG | 11:30 AM PT milestone card — *Afghanistan Enters 2027 (AFT)* with John 1:5 (ESV). |
 | `milestone-pacific-2027.html` / `.png` | `1920×1080` HTML/PNG | 12:00 AM PT milestone card — *Happy New Year 2027 (Pacific Time)* with Lamentations 3:22–23 (ESV). |
 | `cta-stronger-by-grace.html` / `.png` | `1920×1080` HTML/PNG | Subtle CTA card pointing to `www.strongerbygrace.com` (Daily Bible, Prayer, World Missions). |
+| `social-youtube.html` | `1920×1080` HTML | Full-frame YouTube card with a large QR for `https://youtube.com/@FrequentSuspicion`. |
+| `social-spotify.html` | `1920×1080` HTML | Full-frame Spotify card with the official Spotify Code for artist `4AMImD2SP1mFEEtcnLqxCJ`. |
+| `social-apple-music.html` | `1920×1080` HTML | Full-frame Apple Music card with a large QR for the FrequentSuspicion artist page. |
+| `social-outkast.html` | `1920×1080` HTML | Full-frame Outkast Live card with the black lamb icon and a large QR for `https://strongerbygrace.com/live/`. |
 | `brb-card.html` / `.png` | `1920×1080` HTML/PNG | Direction 1 headerless "One moment / Be Right Back" holding card. |
 | `render-samples.mjs` | Node / Playwright | Headerless `1920×1080` sample PNG renderer (Opening, Spotlight Country: Afghanistan with 58/58 unreached groups, 2027 Goals, outer frame PNG, and live countdown snapshot). |
 | `render-persecuted-flashes.mjs` | Node / Playwright / ffmpeg | Clears stale outputs, then renders **Top 15** Bible Access List animated MP4 prayer flashes (Afghanistan pinned Position 1, Rank #1 verified on `bibleaccesslist.org`) + `00-persecuted-church-loop-all.mp4`. |

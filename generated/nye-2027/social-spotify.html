@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, initial-scale=1" />
+<title>Spotify — FrequentSuspicion</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0a0b0d; color: #f5f5f2; font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    background:
+      url('assets/direction1-motif.svg') center/cover no-repeat,
+      radial-gradient(ellipse 58% 46% at 50% 30%, rgba(29, 185, 84, 0.22), transparent 64%),
+      radial-gradient(ellipse 52% 42% at 82% 78%, rgba(255, 231, 163, 0.12), transparent 64%),
+      linear-gradient(180deg, rgba(10, 14, 20, 0.70) 0%, rgba(10, 14, 20, 0.46) 48%, rgba(10, 11, 13, 0.88) 100%),
+      url('assets/nye-horizon.jpg') center/cover no-repeat;
+  }
+  .stage {
+    position: absolute; top: 148px; left: 96px; right: 96px; bottom: 128px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  }
+  .eyebrow { font-size: 22px; letter-spacing: 0.22em; text-transform: uppercase; color: #ffe7a3; }
+  .logo-row { display: flex; align-items: center; gap: 22px; }
+  .logo {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: #1db954; display: grid; place-items: center;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  }
+  .logo svg { width: 64px; height: 64px; fill: #0a0b0d; }
+  .title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 118px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.9;
+  }
+  .handle { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; color: #ffe7a3; letter-spacing: 0.06em; }
+  .code-card {
+    margin-top: 8px; width: 1480px; padding: 36px 48px 32px; border-radius: 36px;
+    background: #000000; border: 1.5px solid rgba(255, 231, 163, 0.28);
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .code-card img { width: 1280px; height: 320px; }
+  .scan { font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: #1db954; }
+  .url { font-size: 26px; color: #d7dee4; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="stage">
+      <div class="eyebrow">Listen · Follow</div>
+      <div class="logo-row">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>
+        </div>
+        <div class="title">Spotify</div>
+      </div>
+      <div class="handle">FrequentSuspicion</div>
+      <div class="code-card">
+        <div class="scan">Scan Spotify Code</div>
+        <img src="assets/spotify-code-frequentsuspicion.png" width="1280" height="320" alt="Spotify Code for FrequentSuspicion artist 4AMImD2SP1mFEEtcnLqxCJ" />
+        <div class="url">open.spotify.com/artist/4AMImD2SP1mFEEtcnLqxCJ</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
